@@ -144,7 +144,11 @@ public class DeployModalComponent extends BaseComponent {
         return successNotification.isVisible(DEFAULT_TIMEOUT_MS);
     }
     public String getSuccessNotificationText() {
-        successNotification.waitForVisible(DEFAULT_TIMEOUT_MS);
+        return waitForSuccessNotificationText(DEFAULT_TIMEOUT_MS);
+    }
+
+    public String waitForSuccessNotificationText(int timeoutMs) {
+        successNotification.waitForVisible(timeoutMs);
         return successNotification.getText().trim();
     }
 

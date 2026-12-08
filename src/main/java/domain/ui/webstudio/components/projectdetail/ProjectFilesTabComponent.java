@@ -29,6 +29,7 @@ public class ProjectFilesTabComponent extends BaseComponent {
     private static final String CLOSED_ROW = TREE + "//div[contains(@class,'ant-tree-treenode-switcher-close')]";
     private static final String NODE_BY_NAME = TREE + "//span[starts-with(@data-testid,'tree-file-%1$s-') "
             + "or starts-with(@data-testid,'tree-folder-%1$s-')][span[1][normalize-space()='%2$s']]";
+    private static final String PREVIEW_OF_FILE = "//*[@data-testid='file-preview'][./div[1]/span[1][normalize-space()='%s']]";
 
     private final WebElement tree;
     private final WebElement shownTooltip;
@@ -60,6 +61,11 @@ public class ProjectFilesTabComponent extends BaseComponent {
     private final WebElement uploadSubmitBtn;
     private final WebElement folderPathInput;
     private final WebElement folderSubmitBtn;
+    private final WebElement textFileNameInput;
+    private final WebElement textFileSubmitBtn;
+    private final WebElement fileEditBtn;
+    private final WebElement fileSaveBtn;
+    private final WebElement fileEditorText;
     private final WebElement filePane;
     private final WebElement filePreviewEmpty;
     private final WebElement filePreviewError;
@@ -109,6 +115,12 @@ public class ProjectFilesTabComponent extends BaseComponent {
         uploadSubmitBtn = new WebElement(page, "xpath=//*[@data-testid='files-upload-submit']", "filesUploadSubmitBtn");
         folderPathInput = new WebElement(page, "xpath=//*[@data-testid='files-folder-path']//input", "folderPathInput");
         folderSubmitBtn = new WebElement(page, "xpath=//*[@data-testid='files-folder-submit']", "folderSubmitBtn");
+        textFileNameInput = new WebElement(page, "xpath=//input[@data-testid='files-text-file-name']", "textFileNameInput");
+        textFileSubmitBtn = new WebElement(page, "xpath=//*[@data-testid='files-text-file-submit']", "textFileSubmitBtn");
+        fileEditBtn = new WebElement(page, "xpath=" + PREVIEW_OF_FILE + "//*[@data-testid='file-edit']", "fileEditBtn");
+        fileSaveBtn = new WebElement(page, "xpath=" + PREVIEW_OF_FILE + "//*[@data-testid='file-save']", "fileSaveBtn");
+        fileEditorText = new WebElement(page, "xpath=" + PREVIEW_OF_FILE + "//div[contains(@class,'cm-content')]",
+                "fileEditorText");
         filePane = createScopedElement("xpath=.//*[@data-testid='project-file-pane']", "projectFilePane");
         filePreviewEmpty = createScopedElement("xpath=.//*[@data-testid='file-preview-empty']", "filePreviewEmpty");
         filePreviewError = createScopedElement("xpath=.//*[@data-testid='file-preview-error']", "filePreviewError");
@@ -343,6 +355,25 @@ public class ProjectFilesTabComponent extends BaseComponent {
         folderPathInput.fill(folderPath);
         folderSubmitBtn.click();
         waitUntilSpinnerLoaded();
+    }
+
+    public void createTextFile(String fileName) {
+        openAddMenuItem("files-new-text-file");
+        textFileNameInput.waitForVisible(DEFAULT_TIMEOUT_MS).fill(fileName);
+        textFileSubmitBtn.click();
+        textFileSubmitBtn.waitForHidden(FILE_DIALOG_TIMEOUT_MS);
+        reveal(presentNodeByName, fileName);
+    }
+
+    public void writeFileText(String filePath, String text) {
+        pickFileAt(filePath);
+        WebElement editBtn = fileEditBtn.format(filePath);
+        WebElement saveBtn = fileSaveBtn.format(filePath);
+        editBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();
+        fileEditorText.format(filePath).waitForVisible(DEFAULT_TIMEOUT_MS).fill(text);
+        saveBtn.click();
+        saveBtn.waitForHidden(FILE_DIALOG_TIMEOUT_MS);
+        editBtn.waitForVisible(DEFAULT_TIMEOUT_MS);
     }
 
     private void openAddMenuItem(String itemTestId) {

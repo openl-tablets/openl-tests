@@ -4,8 +4,11 @@ import configuration.appcontainer.AppContainerData;
 import configuration.appcontainer.AppContainerPool;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testcontainers.containers.Container;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.utility.MountableFile;
+
+import java.io.IOException;
 
 public class AppContainerFileService {
 
@@ -31,5 +34,18 @@ public class AppContainerFileService {
         GenericContainer<?> container = data.getAppContainer();
         LOGGER.info("Copying host file '{}' into container at '{}'", hostFilePath, containerPath);
         container.copyFileToContainer(MountableFile.forHostPath(hostFilePath, 0666), containerPath);
+    }
+
+    public static String execInContainer(String... command) throws IOException, InterruptedException {
+        AppContainerData data = AppContainerPool.get();
+        if (data == null) {
+            throw new IllegalStateException("App container is not initialized — cannot run a command in it");
+        }
+        Container.ExecResult result = data.getAppContainer().execInContainer(command);
+        if (result.getExitCode() != 0) {
+            throw new IllegalStateException("The command '" + String.join(" ", command) + "' failed in the container: "
+                    + result.getStderr());
+        }
+        return result.getStdout();
     }
 }
