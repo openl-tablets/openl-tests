@@ -3,6 +3,7 @@ package tests.ui.webstudio.rules_editor;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
+import configuration.driver.DriverPool;
 import domain.serviceclasses.constants.User;
 import domain.ui.webstudio.components.editortabcomponents.leftmenu.EditorLeftRulesTreeComponent;
 import domain.ui.webstudio.pages.mainpages.EditorPage;
@@ -19,8 +20,8 @@ public class TestOrderingModeTableList extends BaseTest {
 
     private static final String SHEET_1 = "Sheet1";
     private static final String A_SHEET = "Asheet";
-    private static final String MOVED_TABLE = "_MyRules2";
-    private static final List<String> SHEET_1_AFTER_MOVE = List.of("MyRules1", "MyRules1", MOVED_TABLE);
+    private static final String GROWN_TABLE = "_MyRules2";
+    private static final List<String> SHEET_1_AFTER_GROWTH = List.of(GROWN_TABLE, "MyRules1", "MyRules1");
     private static final long TREE_SETTLE_TIMEOUT_MS = 30000;
     private static final long TREE_SETTLE_POLL_MS = 500;
 
@@ -44,18 +45,21 @@ public class TestOrderingModeTableList extends BaseTest {
                 .containsExactly(SHEET_1, A_SHEET, "すsupersheet");
         assertThat(rulesTree.getTablesOfFolder(SHEET_1))
                 .as("The tables of Sheet1 should be listed top to bottom as the sheet holds them")
-                .containsExactly(MOVED_TABLE, "MyRules1", "MyRules1");
+                .containsExactly(GROWN_TABLE, "MyRules1", "MyRules1");
         assertThat(rulesTree.getTablesOfFolder(A_SHEET))
                 .as("The tables of Asheet should be listed top to bottom as the sheet holds them")
                 .containsExactly("тест123", "はsomeRules", "_someRules", "étudiantomeRules", "トsomeRules");
 
-        insertRowIntoMovedTableAndSave(editorPage, rulesTree);
+        insertRowIntoGrownTableAndSave(editorPage, rulesTree);
+        DriverPool.getPage().reload();
+        editorPage.waitUntilSpinnerLoaded();
 
-        assertThat(tablesOfFolderOnceSettled(rulesTree, SHEET_1, SHEET_1_AFTER_MOVE))
-                .as("_MyRules2 outgrew its place and was written below the other tables, so Sheet1 should list it last")
-                .containsExactlyElementsOf(SHEET_1_AFTER_MOVE);
+        assertThat(tablesOfFolderOnceSettled(rulesTree, SHEET_1, SHEET_1_AFTER_GROWTH))
+                .as("_MyRules2 grew in place and the rows under it moved down, so Sheet1 should still list it first "
+                        + "(EPBDS-17360)")
+                .containsExactlyElementsOf(SHEET_1_AFTER_GROWTH);
 
-        rulesTree.selectItemInFolder(SHEET_1, MOVED_TABLE);
+        rulesTree.selectItemInFolder(SHEET_1, GROWN_TABLE);
         assertThat(editorPage.getCenterTable().getCellText(5, 1))
                 .as("The row inserted into _MyRules2 should have been saved")
                 .isEqualTo("1");
@@ -87,7 +91,7 @@ public class TestOrderingModeTableList extends BaseTest {
     @Test
     @TestCaseId("IPBQA-32507")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
-    public void testSavedTableStaysOpenAfterItMoves() {
+    public void testSavedTableStaysOpenAfterItGrows() {
         String projectName = WorkflowService.loginCreateProjectFromExcelFile(User.ADMIN, "sortingtesting.xlsx");
         EditorPage editorPage = new EditorPage();
         EditorLeftRulesTreeComponent rulesTree = editorPage.getEditorLeftRulesTreeComponent();
@@ -96,21 +100,21 @@ public class TestOrderingModeTableList extends BaseTest {
                 .selectModule(projectName, "sortingtesting");
         rulesTree.setViewFilter(EditorLeftRulesTreeComponent.FilterOptions.BY_EXCEL_SHEET);
 
-        insertRowIntoMovedTableAndSave(editorPage, rulesTree);
+        insertRowIntoGrownTableAndSave(editorPage, rulesTree);
 
-        WaitUtil.requireCondition(() -> folderLists(rulesTree, SHEET_1, SHEET_1_AFTER_MOVE),
+        WaitUtil.requireCondition(() -> folderLists(rulesTree, SHEET_1, SHEET_1_AFTER_GROWTH),
                 TREE_SETTLE_TIMEOUT_MS, TREE_SETTLE_POLL_MS,
-                "Waiting for Sheet1 to list the saved _MyRules2 below the other tables");
+                "Waiting for Sheet1 to list the saved _MyRules2 above the other tables");
         WaitUtil.waitForCondition(() -> !rulesTree.getSelectedItemText().isEmpty(),
                 TREE_SETTLE_TIMEOUT_MS, TREE_SETTLE_POLL_MS, "Waiting for a table to be selected in the tree");
 
         assertThat(rulesTree.getSelectedItemText())
-                .as("After Save the Rules Editor should keep the saved _MyRules2 open, although saving moved it "
-                        + "below the other tables and gave it a new id (OpenL Studio 6.4.0 keeps it open)")
-                .isEqualTo(MOVED_TABLE);
+                .as("After Save the Rules Editor should keep the saved _MyRules2 open, the table grown in place by "
+                        + "the inserted row (EPBDS-17360)")
+                .isEqualTo(GROWN_TABLE);
         assertThat(editorPage.getCenterTable().getCellText(1, 1))
                 .as("The table shown after Save should be the saved _MyRules2")
-                .contains(MOVED_TABLE);
+                .contains(GROWN_TABLE);
     }
 
     @Test
@@ -137,8 +141,8 @@ public class TestOrderingModeTableList extends BaseTest {
                 .containsExactly("_MyRules", "Test123", "MyRules", "MyRules", "Test123", "Atable");
     }
 
-    private void insertRowIntoMovedTableAndSave(EditorPage editorPage, EditorLeftRulesTreeComponent rulesTree) {
-        rulesTree.selectItemInFolder(SHEET_1, MOVED_TABLE);
+    private void insertRowIntoGrownTableAndSave(EditorPage editorPage, EditorLeftRulesTreeComponent rulesTree) {
+        rulesTree.selectItemInFolder(SHEET_1, GROWN_TABLE);
         editorPage.getEditorToolbarPanelComponent().getEditTableBtn().click();
         editorPage.getCenterTable().clickCell(4, 2);
         editorPage.getEditorTableActionsPanelComponent().clickInsertRowAfter();

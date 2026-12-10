@@ -3,7 +3,9 @@ package domain.ui.webstudio.components.admincomponents;
 import configuration.core.ui.WebElement;
 import configuration.driver.DriverPool;
 import domain.serviceclasses.constants.User;
+import domain.serviceclasses.models.UserData;
 import domain.ui.webstudio.components.BaseComponent;
+import domain.ui.webstudio.pages.mainpages.EditorPage;
 import domain.ui.webstudio.pages.mainpages.LoginPage;
 import helpers.service.UserService;
 
@@ -131,8 +133,12 @@ public class SystemSettingsPageComponent extends BaseComponent {
     }
 
     public void applySettingsAndRelogin(User user) {
+        applySettingsAndRelogin(UserService.getUser(user));
+    }
+
+    public EditorPage applySettingsAndRelogin(UserData user) {
         clickApplyButton();
-        new LoginPage().login(UserService.getUser(user), RESTART_TIMEOUT_MS);
+        return new LoginPage().login(user, RESTART_TIMEOUT_MS);
     }
 
     public String getDatabaseUrl() {

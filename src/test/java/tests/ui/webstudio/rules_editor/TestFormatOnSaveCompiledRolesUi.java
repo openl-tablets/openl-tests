@@ -10,7 +10,7 @@ import domain.serviceclasses.constants.User;
 import domain.serviceclasses.models.UserData;
 import domain.ui.webstudio.components.admincomponents.SystemSettingsPageComponent;
 import domain.ui.webstudio.components.admincomponents.UsersPageComponent;
-import domain.ui.webstudio.components.common.ThemeMenuComponent;
+import domain.ui.webstudio.components.common.SettingsMenuComponent;
 import domain.ui.webstudio.components.editortabcomponents.CreateTableDialogComponent;
 import domain.ui.webstudio.pages.mainpages.EditorPage;
 import helpers.service.LoginService;
@@ -55,6 +55,8 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
             new TableEdit("Constants", new CellEdit(2, 3, "2.5")),
             new TableEdit("Defaults", new CellEdit(3, 2, "Home")));
 
+    private String projectName;
+
     @Test
     @TestCaseId({"IPBQA-33075", "EPBDS-17222"})
     @Description("EPBDS-17222: with Format tables on save, an edit in the table editor that changes how a table is "
@@ -74,7 +76,8 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
                     .isEqualTo(looks.afterReformat().get(edit.table()));
         }
 
-        new ThemeMenuComponent().setExcelFormatting(true);
+        editorPage = turnOffFormatTablesOnSave(editorPage);
+        new SettingsMenuComponent().set(SettingsMenuComponent.Setting.EXCEL_FORMATTING, true);
         openTable(editorPage, "Quote");
         assertThat(editorPage.getCenterTable().getCell(3, 1).getCssValue("font-weight"))
                 .as("With Excel Formatting on, the step Doubled* is drawn bold, as the Excel file holds it")
@@ -210,11 +213,23 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
         editorPage.openUserMenu().signOut();
 
         editorPage = new LoginService(DriverPool.getPage()).login(RULES_AUTHOR);
-        String projectName = WorkflowService.createProjectFromExcelFile(WORKBOOK);
+        projectName = WorkflowService.createProjectFromExcelFile(WORKBOOK);
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(projectName, MODULE);
         editorPage.getProblemsPanelComponent().checkNoProblems();
         reformat(editorPage);
         return editorPage;
+    }
+
+    private EditorPage turnOffFormatTablesOnSave(EditorPage editorPage) {
+        editorPage.openUserMenu().signOut();
+        EditorPage adminPage = new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
+        SystemSettingsPageComponent systemSettings = adminPage.openUserMenu()
+                .navigateToAdministration()
+                .navigateToSystemSettingsPage();
+        systemSettings.setFormatTablesOnSave(false);
+        EditorPage authorPage = systemSettings.applySettingsAndRelogin(RULES_AUTHOR);
+        authorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(projectName, MODULE);
+        return authorPage;
     }
 
     private void addRulesAuthor(EditorPage editorPage) {

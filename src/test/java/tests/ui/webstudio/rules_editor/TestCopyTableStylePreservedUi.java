@@ -7,7 +7,7 @@ import configuration.appcontainer.AppContainerStartParameters;
 import domain.serviceclasses.constants.User;
 import domain.ui.webstudio.components.admincomponents.SystemSettingsPageComponent;
 import domain.ui.webstudio.components.common.TableComponent;
-import domain.ui.webstudio.components.common.ThemeMenuComponent;
+import domain.ui.webstudio.components.common.SettingsMenuComponent;
 import domain.ui.webstudio.components.editortabcomponents.leftmenu.EditorLeftRulesTreeComponent;
 import domain.ui.webstudio.pages.mainpages.EditorPage;
 import helpers.service.WorkflowService;
@@ -37,7 +37,7 @@ public class TestCopyTableStylePreservedUi extends BaseTest {
                 .navigateToSystemSettingsPage();
         systemSettings.setFormatTablesOnSave(false);
         systemSettings.applySettingsAndRelogin(User.ADMIN);
-        new ThemeMenuComponent().setExcelFormatting(true);
+        new SettingsMenuComponent().set(SettingsMenuComponent.Setting.EXCEL_FORMATTING, true);
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(projectName, MODULE);
         openTableInTree(editorPage, TABLE_NAME);
         String originalHeaderBackground = headerBackground(editorPage.getCenterTable());

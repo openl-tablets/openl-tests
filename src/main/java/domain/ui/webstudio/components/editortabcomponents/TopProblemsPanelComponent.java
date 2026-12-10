@@ -8,7 +8,13 @@ import java.util.List;
 
 public class TopProblemsPanelComponent extends BaseComponent {
 
-    private List<WebElement> errorItems;
+    private static final String PANEL_WITH_ERRORS = "xpath=//section[@data-testid='compile-problems']"
+            + "[.//span[@data-testid='compile-problems-errors']]";
+    private static final String MESSAGE_LIST = PANEL_WITH_ERRORS + "//div[@data-testid='compile-problems-body']/ul[1]";
+
+    private WebElement errorsCounter;
+    private WebElement messageList;
+    private List<WebElement> messageRows;
 
     public TopProblemsPanelComponent() {
         super(DriverPool.getPage());
@@ -21,33 +27,35 @@ public class TopProblemsPanelComponent extends BaseComponent {
     }
 
     private void initializeElements() {
-        // The errors the project reports are listed in the compilation problems panel; a project that
-        // compiles clean carries no panel at all.
-        errorItems = createElementList("xpath=//section[@data-testid='compile-problems']"
-                + "[.//span[@data-testid='compile-problems-errors']]"
-                + "//div[@data-testid='compile-problems-body']/ul[1]/li", "errorItems");
+        errorsCounter = new WebElement(page, PANEL_WITH_ERRORS + "//span[@data-testid='compile-problems-errors']",
+                "errorsCounter");
+        messageList = new WebElement(page, MESSAGE_LIST, "messageList");
+        messageRows = createElementList(MESSAGE_LIST + "/li", "messageRows");
     }
 
     public String getText() {
-        if (errorItems.isEmpty()) {
-            return "";
-        }
-        return CompileMessageReader.textOf(errorItems.getFirst().getLocator());
+        List<String> errors = getAllErrors();
+        return errors.isEmpty() ? "" : errors.getFirst();
     }
 
     public boolean isVisible() {
-        return !errorItems.isEmpty();
+        return !messageRows.isEmpty();
     }
 
     public boolean isAbsent() {
-        return errorItems.isEmpty();
+        return messageRows.isEmpty();
     }
 
     public boolean containsError(String errorText) {
-        return errorItems.stream().anyMatch(item -> CompileMessageReader.textOf(item.getLocator()).contains(errorText));
+        return getAllErrors().stream().anyMatch(error -> error.contains(errorText));
     }
 
     public List<String> getAllErrors() {
-        return errorItems.stream().map(item -> CompileMessageReader.textOf(item.getLocator())).toList();
+        if (messageRows.isEmpty()) {
+            return List.of();
+        }
+        String digits = errorsCounter.getText().replaceAll("\\D+", "");
+        int errors = digits.isEmpty() ? 0 : Integer.parseInt(digits);
+        return CompileMessageReader.textsOf(messageList.getLocator(), 0, errors);
     }
 }
