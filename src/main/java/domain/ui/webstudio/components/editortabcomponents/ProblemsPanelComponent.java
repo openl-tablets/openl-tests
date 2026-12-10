@@ -28,7 +28,7 @@ public class ProblemsPanelComponent extends BaseComponent {
     private WebElement body;
     private WebElement compileState;
     private WebElement compilingScreen;
-    private List<WebElement> messageLists;
+    private WebElement messageList;
     private WebElement showMoreBtn;
 
     public ProblemsPanelComponent() {
@@ -49,7 +49,7 @@ public class ProblemsPanelComponent extends BaseComponent {
         body = new WebElement(page, BODY, "problemsPanelBody");
         compileState = new WebElement(page, "xpath=//span[@data-testid='module-compile-state']", "compileStateIndicator");
         compilingScreen = new WebElement(page, "xpath=//div[@data-testid='module-compiling']", "moduleCompilingScreen");
-        messageLists = createElementList(BODY + "/ul", "problemLists");
+        messageList = new WebElement(page, BODY + "/ul[1]", "problemList");
         showMoreBtn = new WebElement(page, BODY + "//button[.//span[starts-with(normalize-space(),'Show')][contains(normalize-space(),'more')]]", "showMoreProblemsBtn");
     }
 
@@ -90,11 +90,7 @@ public class ProblemsPanelComponent extends BaseComponent {
     }
 
     private int counterValue(WebElement counter) {
-        if (!panel.isVisible(PROBE_MS) || !counter.isVisible(PROBE_MS)) {
-            return 0;
-        }
-        String text = counter.getText().replaceAll("\\D+", "");
-        return text.isEmpty() ? 0 : Integer.parseInt(text);
+        return panel.isVisible(PROBE_MS) ? CompileMessageReader.countIn(counter, PROBE_MS) : 0;
     }
 
     public boolean isCompilationInProgress() {
@@ -211,11 +207,12 @@ public class ProblemsPanelComponent extends BaseComponent {
         if ((errors && errorCount == 0) || (!errors && warningCount == 0)) {
             return List.of();
         }
-        int listIndex = errors || errorCount == 0 ? 0 : 1;
-        if (messageLists.size() <= listIndex) {
+        if (!messageList.isVisible(PROBE_MS)) {
             return List.of();
         }
-        return CompileMessageReader.textsOf(messageLists.get(listIndex).getLocator());
+        return errors
+                ? CompileMessageReader.textsOf(messageList.getLocator(), 0, errorCount)
+                : CompileMessageReader.textsOf(messageList.getLocator(), errorCount, warningCount);
     }
 
     private void expandAllPages() {

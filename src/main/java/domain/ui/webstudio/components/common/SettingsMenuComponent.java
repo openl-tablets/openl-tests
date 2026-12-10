@@ -133,6 +133,7 @@ public class SettingsMenuComponent extends BaseComponent {
     public enum Setting {
         SHOW_HEADER("showHeader"),
         SHOW_FORMULAS("showFormulas"),
+        EXCEL_FORMATTING("excelFormatting"),
         FAILURES_ONLY("testsFailuresOnly"),
         COMPOUND_RESULT("showComplexResult"),
         SHOW_NUMBERS_WITHOUT_FORMATTING("showRealNumbers"),

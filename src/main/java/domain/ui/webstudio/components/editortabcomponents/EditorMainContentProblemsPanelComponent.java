@@ -20,9 +20,8 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
     private WebElement markedParts;
     private WebElement errorsCounter;
     private WebElement warningsCounter;
-    private List<WebElement> errorMessages;
-    private List<WebElement> warningsAfterErrors;
-    private List<WebElement> warningsAlone;
+    private WebElement messageList;
+    private List<WebElement> messageRows;
 
     public EditorMainContentProblemsPanelComponent() {
         super(DriverPool.getPage());
@@ -41,9 +40,8 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
         errorsCounter = new WebElement(page, PANEL + "//span[@data-testid='table-problems-errors']", "tableProblemsErrors");
         warningsCounter = new WebElement(page, PANEL + "//span[@data-testid='table-problems-warnings']", "tableProblemsWarnings");
         markedParts = new WebElement(page, BODY + "//span[contains(@data-testid,'-code-marked')]", "tableProblemsMarkedParts");
-        errorMessages = createElementList(BODY + "/ul[1]/li", "tableErrorMessages");
-        warningsAfterErrors = createElementList(BODY + "/ul[2]/li", "tableWarningMessagesAfterErrors");
-        warningsAlone = createElementList(BODY + "/ul[1]/li", "tableWarningMessages");
+        messageList = new WebElement(page, BODY + "/ul[1]", "tableMessageList");
+        messageRows = createElementList(BODY + "/ul[1]/li", "tableMessageRows");
     }
 
     private void openPanel() {
@@ -97,10 +95,10 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
     public EditorMainContentProblemsPanelComponent expandProblemDescription(int elementPosition) {
         openPanel();
         WaitUtil.requireCondition(() -> {
-            if (errorMessages.size() <= elementPosition) {
+            if (messageRows.size() <= elementPosition) {
                 return false;
             }
-            Locator message = errorMessages.get(elementPosition).getLocator();
+            Locator message = messageRows.get(elementPosition).getLocator();
             if (isStacktraceShown(message)) {
                 return true;
             }
@@ -118,10 +116,10 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
     public EditorMainContentProblemsPanelComponent hideProblemDescription(int elementPosition) {
         openPanel();
         WaitUtil.requireCondition(() -> {
-            if (errorMessages.size() <= elementPosition) {
+            if (messageRows.size() <= elementPosition) {
                 return false;
             }
-            Locator message = errorMessages.get(elementPosition).getLocator();
+            Locator message = messageRows.get(elementPosition).getLocator();
             if (!isStacktraceShown(message)) {
                 return true;
             }
@@ -137,8 +135,8 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
 
     public boolean isProblemDescriptionVisible(int elementPosition) {
         return WaitUtil.waitForCondition(
-                () -> elementPosition < errorMessages.size()
-                        && isStacktraceShown(errorMessages.get(elementPosition).getLocator()),
+                () -> elementPosition < messageRows.size()
+                        && isStacktraceShown(messageRows.get(elementPosition).getLocator()),
                 PROBE_MS, 100, "Checking whether the description of problem " + elementPosition + " is open");
     }
 
@@ -149,7 +147,7 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
     public boolean isErrorMessageListPresent() {
         openPanel();
         return errorsCounter.isVisible(PROBE_MS)
-                && WaitUtil.isListNotEmpty(() -> errorMessages, DEFAULT_TIMEOUT_MS, 250,
+                && WaitUtil.isListNotEmpty(() -> messageRows, DEFAULT_TIMEOUT_MS, 250,
                         "Waiting for the errors of the table to be listed");
     }
 
@@ -158,17 +156,17 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
         if (!errorsCounter.isVisible(PROBE_MS)) {
             throw new AssertionError("The table reports no errors: " + problemsPanel.getText().trim());
         }
-        WaitUtil.waitForListNotEmpty(() -> errorMessages, DEFAULT_TIMEOUT_MS, 250,
+        WaitUtil.waitForListNotEmpty(() -> messageRows, DEFAULT_TIMEOUT_MS, 250,
                 "Waiting for the errors of the table to be listed");
-        return errorMessages.stream().map(e -> CompileMessageReader.textOf(e.getLocator())).toList();
+        return CompileMessageReader.textsOf(messageList.getLocator(), 0, countOf(errorsCounter));
     }
 
     public List<String> getWarningMessages() {
         openPanel();
-        List<WebElement> warnings = warningMessages();
-        WaitUtil.waitForListNotEmpty(this::warningMessages, DEFAULT_TIMEOUT_MS, 250,
+        WaitUtil.waitForListNotEmpty(() -> messageRows, DEFAULT_TIMEOUT_MS, 250,
                 "Waiting for the warnings of the table to be listed");
-        return warnings.stream().map(e -> CompileMessageReader.textOf(e.getLocator())).toList();
+        return CompileMessageReader.textsOf(messageList.getLocator(), countOf(errorsCounter),
+                countOf(warningsCounter));
     }
 
     public List<String> getMarkedParts() {
@@ -176,7 +174,7 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
         return markedParts.getLocator().allInnerTexts().stream().map(String::trim).toList();
     }
 
-    private List<WebElement> warningMessages() {
-        return errorsCounter.isVisible(PROBE_MS / 4) ? warningsAfterErrors : warningsAlone;
+    private int countOf(WebElement counter) {
+        return CompileMessageReader.countIn(counter, PROBE_MS / 4);
     }
 }

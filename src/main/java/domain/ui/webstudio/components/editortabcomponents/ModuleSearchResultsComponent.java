@@ -56,11 +56,12 @@ public class ModuleSearchResultsComponent extends BaseComponent {
                 "moduleSearchGroups");
     }
 
-    public ModuleSearchResultsComponent searchModule(String text) {
+    public ModuleSearchResultsComponent searchProject(String text) {
         closeResults();
         tablesSearch.typeLikeUser(text);
         tablesSearch.pressEnter();
         waitForResultsOf(text);
+        waitForScope(PROJECT_SCOPE_TEXT);
         return this;
     }
 
@@ -69,12 +70,6 @@ public class ModuleSearchResultsComponent extends BaseComponent {
         tablesSearch.search(text);
         tablesSearch.pressEnter();
         waitForSettled();
-        return this;
-    }
-
-    public ModuleSearchResultsComponent searchWholeProject() {
-        tablesSearch.pressEnter();
-        waitForScope(PROJECT_SCOPE_TEXT);
         return this;
     }
 
