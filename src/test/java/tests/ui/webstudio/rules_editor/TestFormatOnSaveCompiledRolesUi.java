@@ -8,7 +8,6 @@ import configuration.driver.DriverPool;
 import domain.api.ProjectsMethod;
 import domain.serviceclasses.constants.User;
 import domain.serviceclasses.models.UserData;
-import domain.ui.webstudio.components.admincomponents.SystemSettingsPageComponent;
 import domain.ui.webstudio.components.admincomponents.UsersPageComponent;
 import domain.ui.webstudio.components.common.SettingsMenuComponent;
 import domain.ui.webstudio.components.editortabcomponents.CreateTableDialogComponent;
@@ -204,11 +203,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
         EditorPage editorPage = new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
         addRulesAuthor(editorPage);
         if (!formatTablesOnSave) {
-            SystemSettingsPageComponent systemSettings = editorPage.openUserMenu()
-                    .navigateToAdministration()
-                    .navigateToSystemSettingsPage();
-            systemSettings.setFormatTablesOnSave(false);
-            systemSettings.applySettingsAndRelogin(User.ADMIN);
+            WorkflowService.setFormatTablesOnSave(User.ADMIN, false);
         }
         editorPage.openUserMenu().signOut();
 
@@ -222,12 +217,8 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
 
     private EditorPage turnOffFormatTablesOnSave(EditorPage editorPage) {
         editorPage.openUserMenu().signOut();
-        EditorPage adminPage = new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
-        SystemSettingsPageComponent systemSettings = adminPage.openUserMenu()
-                .navigateToAdministration()
-                .navigateToSystemSettingsPage();
-        systemSettings.setFormatTablesOnSave(false);
-        EditorPage authorPage = systemSettings.applySettingsAndRelogin(RULES_AUTHOR);
+        new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
+        EditorPage authorPage = WorkflowService.setFormatTablesOnSave(RULES_AUTHOR, false);
         authorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(projectName, MODULE);
         return authorPage;
     }

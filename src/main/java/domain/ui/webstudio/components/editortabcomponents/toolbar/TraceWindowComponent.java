@@ -179,7 +179,7 @@ public class TraceWindowComponent extends BasePage implements ITraceWindow {
     }
 
     private int countSimpleCalls(String stepKey) {
-        Locator calls = getPage().locator("xpath=//*[starts-with(@data-testid,'simple-node-" + stepKey + "#')]");
+        Locator calls = simpleCalls(stepKey);
         int counted = countWalkingTree(calls);
         for (int walk = 1; walk < MAX_WALKS; walk++) {
             int recounted = countWalkingTree(calls);
@@ -207,7 +207,7 @@ public class TraceWindowComponent extends BasePage implements ITraceWindow {
         Locator more = simpleMoreCalls(stepKey);
         walkSimpleTree(() -> more.count() > 0);
         more.click();
-        WaitUtil.requireCondition(() -> countSimpleCalls(stepKey) > shown, CALL_TREE_TIMEOUT_MS, 250,
+        WaitUtil.requireCondition(() -> countWalkingTree(simpleCalls(stepKey)) > shown, CALL_TREE_TIMEOUT_MS, 250,
                 "Waiting for the further calls of the step " + step + " to be listed");
         return this;
     }
@@ -288,6 +288,10 @@ public class TraceWindowComponent extends BasePage implements ITraceWindow {
         for (int screen = 0; screen < MAX_SCREENS && moved && !found.getAsBoolean(); screen++) {
             moved = Boolean.TRUE.equals(tree.evaluate(SCROLL_TREE_ONE_SCREEN));
         }
+    }
+
+    private Locator simpleCalls(String stepKey) {
+        return getPage().locator("xpath=//*[starts-with(@data-testid,'simple-node-" + stepKey + "#')]");
     }
 
     private Locator simpleMoreCalls(String stepKey) {

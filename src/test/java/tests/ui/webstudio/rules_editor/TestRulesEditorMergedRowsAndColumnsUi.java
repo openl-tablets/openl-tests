@@ -7,7 +7,6 @@ import configuration.appcontainer.AppContainerStartParameters;
 import configuration.core.ui.WebElement;
 import configuration.driver.DriverPool;
 import domain.serviceclasses.constants.User;
-import domain.ui.webstudio.components.admincomponents.SystemSettingsPageComponent;
 import domain.ui.webstudio.components.common.SettingsMenuComponent;
 import domain.ui.webstudio.components.common.SettingsMenuComponent.Setting;
 import domain.ui.webstudio.components.common.TableComponent;
@@ -466,11 +465,7 @@ public class TestRulesEditorMergedRowsAndColumnsUi extends BaseTest {
     public void indentsAreDrawnAndMergedRowsKeepTheirHeight() {
         String projectName = WorkflowService.loginCreateProjectFromExcelFile(User.ADMIN, LAYOUT_WORKBOOK);
         EditorPage editorPage = new EditorPage();
-        SystemSettingsPageComponent systemSettings = editorPage.openUserMenu()
-                .navigateToAdministration()
-                .navigateToSystemSettingsPage();
-        systemSettings.setFormatTablesOnSave(false);
-        systemSettings.applySettingsAndRelogin(User.ADMIN);
+        WorkflowService.setFormatTablesOnSave(User.ADMIN, false);
         new SettingsMenuComponent().set(Setting.EXCEL_FORMATTING, true);
         selectWorkbookTable(editorPage, projectName, LAYOUT_WORKBOOK, DECISION, "Hello");
         TableComponent table = editorPage.getCenterTable();

@@ -3,7 +3,6 @@ package tests.ui.webstudio.rules_editor;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
-import configuration.driver.DriverPool;
 import domain.serviceclasses.constants.User;
 import domain.ui.webstudio.components.editortabcomponents.leftmenu.EditorLeftRulesTreeComponent;
 import domain.ui.webstudio.pages.mainpages.EditorPage;
@@ -51,8 +50,7 @@ public class TestOrderingModeTableList extends BaseTest {
                 .containsExactly("тест123", "はsomeRules", "_someRules", "étudiantomeRules", "トsomeRules");
 
         insertRowIntoGrownTableAndSave(editorPage, rulesTree);
-        DriverPool.getPage().reload();
-        editorPage.waitUntilSpinnerLoaded();
+        editorPage.reloadPage();
 
         assertThat(tablesOfFolderOnceSettled(rulesTree, SHEET_1, SHEET_1_AFTER_GROWTH))
                 .as("_MyRules2 grew in place and the rows under it moved down, so Sheet1 should still list it first "

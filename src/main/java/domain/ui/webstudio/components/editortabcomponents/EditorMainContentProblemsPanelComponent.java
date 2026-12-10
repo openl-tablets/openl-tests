@@ -175,10 +175,6 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
     }
 
     private int countOf(WebElement counter) {
-        if (!counter.isVisible(PROBE_MS / 4)) {
-            return 0;
-        }
-        String digits = counter.getText().replaceAll("\\D+", "");
-        return digits.isEmpty() ? 0 : Integer.parseInt(digits);
+        return CompileMessageReader.countIn(counter, PROBE_MS / 4);
     }
 }

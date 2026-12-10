@@ -12,7 +12,8 @@ public final class DrawnRows {
                     const box = scroller.getBoundingClientRect();
                     const rows = [...scroller.querySelectorAll('[data-index]')].map(row => row.getBoundingClientRect());
                     const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
-                    return rows.length === 0 || (Math.min(...rows.map(row => row.top)) <= box.top + 1
+                    const atTop = scroller.scrollTop <= 0 && scroller.querySelector('[data-index="0"]') !== null;
+                    return rows.length === 0 || ((atTop || Math.min(...rows.map(row => row.top)) <= box.top + 1)
                             && (atBottom || Math.max(...rows.map(row => row.bottom)) >= box.bottom - 1));
                 };
                 let frames = 0;

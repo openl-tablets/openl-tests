@@ -132,8 +132,8 @@ public class SystemSettingsPageComponent extends BaseComponent {
         getModalOkBtn().waitForVisible().click();
     }
 
-    public void applySettingsAndRelogin(User user) {
-        applySettingsAndRelogin(UserService.getUser(user));
+    public EditorPage applySettingsAndRelogin(User user) {
+        return applySettingsAndRelogin(UserService.getUser(user));
     }
 
     public EditorPage applySettingsAndRelogin(UserData user) {

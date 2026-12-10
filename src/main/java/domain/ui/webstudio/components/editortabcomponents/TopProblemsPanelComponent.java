@@ -8,6 +8,7 @@ import java.util.List;
 
 public class TopProblemsPanelComponent extends BaseComponent {
 
+    private static final int PROBE_MS = 250;
     private static final String PANEL_WITH_ERRORS = "xpath=//section[@data-testid='compile-problems']"
             + "[.//span[@data-testid='compile-problems-errors']]";
     private static final String MESSAGE_LIST = PANEL_WITH_ERRORS + "//div[@data-testid='compile-problems-body']/ul[1]";
@@ -34,8 +35,8 @@ public class TopProblemsPanelComponent extends BaseComponent {
     }
 
     public String getText() {
-        List<String> errors = getAllErrors();
-        return errors.isEmpty() ? "" : errors.getFirst();
+        List<String> first = readErrors(1);
+        return first.isEmpty() ? "" : first.getFirst();
     }
 
     public boolean isVisible() {
@@ -51,11 +52,14 @@ public class TopProblemsPanelComponent extends BaseComponent {
     }
 
     public List<String> getAllErrors() {
+        return readErrors(Integer.MAX_VALUE);
+    }
+
+    private List<String> readErrors(int limit) {
         if (messageRows.isEmpty()) {
             return List.of();
         }
-        String digits = errorsCounter.getText().replaceAll("\\D+", "");
-        int errors = digits.isEmpty() ? 0 : Integer.parseInt(digits);
+        int errors = Math.min(limit, CompileMessageReader.countIn(errorsCounter, PROBE_MS));
         return CompileMessageReader.textsOf(messageList.getLocator(), 0, errors);
     }
 }

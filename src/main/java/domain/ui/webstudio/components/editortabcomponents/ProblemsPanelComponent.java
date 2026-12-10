@@ -90,11 +90,7 @@ public class ProblemsPanelComponent extends BaseComponent {
     }
 
     private int counterValue(WebElement counter) {
-        if (!panel.isVisible(PROBE_MS) || !counter.isVisible(PROBE_MS)) {
-            return 0;
-        }
-        String text = counter.getText().replaceAll("\\D+", "");
-        return text.isEmpty() ? 0 : Integer.parseInt(text);
+        return panel.isVisible(PROBE_MS) ? CompileMessageReader.countIn(counter, PROBE_MS) : 0;
     }
 
     public boolean isCompilationInProgress() {
