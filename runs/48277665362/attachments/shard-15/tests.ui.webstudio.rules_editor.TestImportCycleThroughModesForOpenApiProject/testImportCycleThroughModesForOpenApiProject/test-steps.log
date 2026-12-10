@@ -1,0 +1,927 @@
+2026-12-09 10:19:32.544 [main] [INFO] BaseTest - Initializing test with Playwright Docker: testImportCycleThroughModesForOpenApiProject
+2026-12-09 10:19:32.550 [main] [INFO] BaseTest - [user.mode] -> [multi]
+2026-12-09 10:19:32.551 [main] [INFO] BaseTest - [security.administrators] -> [admin]
+2026-12-09 10:19:32.551 [main] [INFO] BaseTest - [JAVA_OPTS] -> [-Xms32m -XX:MaxRAMPercentage=50.0]
+2026-12-09 10:19:32.577 [main] [INFO] AppContainerFactory - Starting app container: appcontainer-686027 (startup timeout: PT10M)
+2026-12-09 10:19:46.764 [main] [INFO] AppContainerFactory - App Localhost accessible url for appcontainer-686027: http://localhost:32791
+2026-12-09 10:19:46.764 [main] [INFO] AppContainerFactory - App Url accessible from the Browser container: http://appcontainer-686027:8080
+2026-12-09 10:19:46.765 [main] [INFO] WaitUtil - Sleeping for 3000ms: Wait 3 seconds for DNS propagation in Docker's embedded DNS server
+2026-12-09 10:19:49.766 [main] [INFO] WaitUtil - Waiting for condition (timeout: 10000ms, polling: 250ms): Waiting for the app container to be running before Playwright container starts
+2026-12-09 10:19:49.769 [main] [INFO] WaitUtil - Condition met after 2ms: Waiting for the app container to be running before Playwright container starts
+2026-12-09 10:19:49.770 [main] [INFO] WaitUtil - Sleeping for 1000ms: Letting Docker DNS propagate the app container hostname across the network
+2026-12-09 10:19:50.771 [main] [INFO] DockerDriverPool - Initializing Playwright Docker container with browser: chrome
+2026-12-09 10:19:50.774 [main] [INFO] DockerDriverPool - npm cache of the Playwright Server container is shared from /home/runner/work/_temp/playwright-npm-cache
+2026-12-09 10:19:50.775 [main] [INFO] DockerDriverPool - Creating Playwright Server Docker container with image: mcr.microsoft.com/playwright:v1.64.0-noble
+2026-12-09 10:19:50.775 [main] [INFO] DockerDriverPool - Volume mapping configured: src/test/resources (host) -> /test_resources (container)
+2026-12-09 10:19:50.775 [main] [INFO] DockerDriverPool - Starting container and waiting for Playwright Server (startup timeout 300 s)...
+2026-12-09 10:19:51.718 [main] [INFO] DockerDriverPool - Playwright Server container started in 943 ms
+2026-12-09 10:19:51.719 [main] [INFO] DockerDriverPool - Container started - ID: 46d3eac2272aff1ed480cd35d1ed4453e446c7c12d93df0e9e9bc58ea48472e9
+2026-12-09 10:19:51.719 [main] [INFO] DockerDriverPool - Mapped Playwright Server port: localhost:32792 -> 3000
+2026-12-09 10:19:51.719 [main] [INFO] DockerDriverPool - Container is attached to network for service discovery
+2026-12-09 10:19:51.732 [main] [INFO] DockerDriverPool - Container startup logs:
+Listening on ws://0.0.0.0:3000/
+
+2026-12-09 10:19:51.732 [main] [INFO] DockerDriverPool - Playwright Server ready: http://localhost:32792
+2026-12-09 10:19:52.875 [main] [INFO] DockerDriverPool - Created Playwright instance for server connection
+2026-12-09 10:19:53.009 [main] [INFO] DockerDriverPool - Connected to Playwright Server via WebSocket on attempt 1: ws://localhost:32792/
+2026-12-09 10:19:53.011 [main] [INFO] DockerDriverPool - Video recording enabled for Docker container with temp directory: /tmp/playwright-videos
+2026-12-09 10:19:53.045 [main] [INFO] PlaywrightTracing - Playwright tracing started (DOM snapshots, network, console, sources)
+2026-12-09 10:19:53.078 [main] [INFO] DockerDriverPool - Browser container initialized successfully for thread: main
+2026-12-09 10:19:53.078 [main] [INFO] DriverPool - Playwright initialized in PLAYWRIGHT_DOCKER mode
+2026-12-09 10:19:53.693 [main] [WARN] RestAssuredFilter - 
+
+
+-=HTTP REQUEST=-
+GET http://localhost:32791/web/public/info/openl.json
+Header: Accept : */*
+
+2026-12-09 10:19:53.693 [main] [WARN] RestAssuredFilter - 
+
+
+-=HTTP RESPONSE=-
+200 HTTP/1.1 200 OKHeader: Server : Jetty(12.1.16)
+Header: Date : Wed, 09 Dec 2026 10:19:53 GMT
+Header: Content-Type : text/html;charset=utf-8
+Header: Cache-Control : no-store
+Header: X-Content-Type-Options : nosniff
+Header: X-XSS-Protection : 0
+Header: X-Frame-Options : DENY
+Header: Content-Length : 1701
+Body: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OpenL Studio</title>
+    <meta name="description" content="For creation, editing, testing and deploying of OpenL Tablets rules"/>
+    <base href="/"/>
+    <link rel="icon" href="favicon.ico?v=studio" sizes="48x48"/>
+    <link rel="icon" href="favicon.svg?v=studio" sizes="any" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=studio"/>
+    <link rel="manifest" href="icons/site.webmanifest?v=studio"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script>
+        // Paints the page in the remembered appearance before the bundle arrives, so a dark reader sees no
+        // white flash. The key mirrors THEME_MODE_KEY in src/utils/themeMode.ts; the bundle takes over from here.
+        (function () {
+            try {
+                var mode = localStorage.getItem('openl.theme.mode') || 'auto'
+                var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+                document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+            } catch (e) {
+                // a browser that refuses storage is painted by the bundle alone
+            }
+        })()
+    </script>
+  <script type="module" crossorigin src="./assets/index-EdEiH9OP.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-CVTio_QZ.js">
+</head>
+<body>
+<div id="appRoot" style="min-height: 48.5px"></div>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+</body>
+</html>
+
+
+2026-12-09 10:19:53.722 [main] [INFO] BaseTest - Application info unavailable: Failed to parse the JSON document
+2026-12-09 10:19:53.730 [main] [INFO] DriverPool - App URL (DOCKER): http://appcontainer-686027:8080
+2026-12-09 10:19:53.731 [main] [INFO] LoginService - Logging in with user: admin
+2026-12-09 10:19:53.731 [main] [INFO] WaitUtil - Sleeping for 500ms: Waiting for possible redirects to finish
+2026-12-09 10:19:54.593 [main] [INFO] LoginService - Navigated to login page: http://appcontainer-686027:8080
+2026-12-09 10:19:54.602 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.LoginPage was opened.
+2026-12-09 10:19:54.606 [main] [INFO] WebElement - Waiting for usernameField to be visible (timeout: 15000ms)
+2026-12-09 10:19:54.679 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:54.689 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:54.689 [main] [INFO] WebElement - Waiting for usernameField to be visible (timeout: 250ms)
+2026-12-09 10:19:54.703 [main] [INFO] WebElement - Filling usernameField with text: 'admin'
+2026-12-09 10:19:54.727 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:54.732 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:54.732 [main] [INFO] WebElement - Waiting for passwordField to be visible (timeout: 250ms)
+2026-12-09 10:19:54.742 [main] [INFO] WebElement - Filling passwordField with text: 'admin'
+2026-12-09 10:19:54.759 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:54.764 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:54.764 [main] [INFO] WebElement - Waiting for loginButton to be visible (timeout: 250ms)
+2026-12-09 10:19:54.773 [main] [INFO] WebElement - Clicking loginButton 
+2026-12-09 10:19:55.668 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 20000ms)
+2026-12-09 10:19:55.713 [main] [INFO] CorePage - Filling the Complete Your Profile modal, attempt 1
+2026-12-09 10:19:55.868 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:55.887 [main] [INFO] WaitUtil - Condition met after 19ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:55.887 [main] [INFO] WebElement - Waiting for firstNameField to be visible (timeout: 250ms)
+2026-12-09 10:19:55.899 [main] [INFO] WebElement - Filling firstNameField with text: 'Jed'
+2026-12-09 10:19:55.924 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:55.933 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:55.933 [main] [INFO] WebElement - Waiting for lastNameField to be visible (timeout: 250ms)
+2026-12-09 10:19:55.943 [main] [INFO] WebElement - Filling lastNameField with text: 'Gutkowski'
+2026-12-09 10:19:56.005 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:56.018 [main] [INFO] WaitUtil - Condition met after 13ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:56.018 [main] [INFO] WebElement - Waiting for emailField to be visible (timeout: 250ms)
+2026-12-09 10:19:56.027 [main] [INFO] WebElement - Filling emailField with text: 'inell.cruickshank@hotmail.com'
+2026-12-09 10:19:56.070 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:56.079 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:56.079 [main] [INFO] WebElement - Waiting for displayNameField to be visible (timeout: 250ms)
+2026-12-09 10:19:56.088 [main] [INFO] WebElement - Filling displayNameField with text: 'Mrs. Floyd Schowalter'
+2026-12-09 10:19:56.127 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:19:56.143 [main] [INFO] WaitUtil - Condition met after 15ms: Waiting for the loading overlay to disappear
+2026-12-09 10:19:56.143 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 250ms)
+2026-12-09 10:19:56.171 [main] [INFO] WebElement - Clicking saveBtn 
+2026-12-09 10:19:56.270 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the Complete Your Profile modal to close
+2026-12-09 10:19:56.273 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 500ms)
+2026-12-09 10:19:56.288 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the Complete Your Profile modal to close
+2026-12-09 10:19:56.539 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 500ms)
+2026-12-09 10:19:57.048 [main] [INFO] WaitUtil - Condition met after 775ms: Waiting for the Complete Your Profile modal to close
+2026-12-09 10:19:57.048 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 3000ms)
+2026-12-09 10:20:00.054 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.EditorPage was opened.
+2026-12-09 10:20:00.071 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Going to 'Projects'
+2026-12-09 10:20:00.071 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-09 10:20:01.581 [main] [INFO] WebElement - Waiting for selectedTabLabel to be visible (timeout: 1500ms)
+2026-12-09 10:20:01.607 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:01.611 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:01.611 [main] [INFO] WebElement - Waiting for selectedTabLabel to be visible (timeout: 3000ms)
+2026-12-09 10:20:01.615 [main] [INFO] WebElement - Clicking with increased timeout selectedTabLabel 
+2026-12-09 10:20:01.642 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-09 10:20:02.072 [main] [INFO] WaitUtil - Condition met after 2001ms: Going to 'Projects'
+2026-12-09 10:20:02.073 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:02.084 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.090 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.090 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.RepositoryPage was opened.
+2026-12-09 10:20:02.095 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.101 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.102 [main] [INFO] WebElement - Waiting for createProjectLink to be visible (timeout: 250ms)
+2026-12-09 10:20:02.109 [main] [INFO] WebElement - Clicking createProjectLink 
+2026-12-09 10:20:02.217 [main] [INFO] WaitUtil - Retrying action with polling (timeout: 40000ms, polling: 250ms): Opening the 'From OpenAPI' step of the Create project wizard
+2026-12-09 10:20:02.218 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.230 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.230 [main] [INFO] WebElement - Waiting for methodOpenApi to be visible (timeout: 250ms)
+2026-12-09 10:20:02.239 [main] [INFO] WebElement - Clicking methodOpenApi 
+2026-12-09 10:20:02.369 [main] [INFO] WaitUtil - Waiting for condition (timeout: 3000ms, polling: 250ms): Waiting for the 'From OpenAPI' step to render
+2026-12-09 10:20:02.379 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the 'From OpenAPI' step to render
+2026-12-09 10:20:02.379 [main] [INFO] WaitUtil - Action succeeded after 161ms: Opening the 'From OpenAPI' step of the Create project wizard
+2026-12-09 10:20:02.397 [main] [INFO] WebElement - Setting input files [/home/runner/work/openl-tests/openl-tests/src/test/resources/test_data/TestOpenApiImport/openapi3.json] to openApiUpload
+2026-12-09 10:20:02.506 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 300ms): Waiting for the name field to hold only the requested project name
+2026-12-09 10:20:02.507 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.514 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.515 [main] [INFO] WebElement - Waiting for newProjectName to be visible (timeout: 250ms)
+2026-12-09 10:20:02.523 [main] [INFO] WebElement - Filling newProjectName with text: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:02.597 [main] [INFO] WebElement - Getting current input value from newProjectName: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:02.598 [main] [INFO] WaitUtil - Condition met after 91ms: Waiting for the name field to hold only the requested project name
+2026-12-09 10:20:02.598 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.608 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.608 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 250ms)
+2026-12-09 10:20:02.614 [main] [INFO] WebElement - Clicking newProjectSubmit 
+2026-12-09 10:20:02.921 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:02.951 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.974 [main] [INFO] WaitUtil - Condition met after 23ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:02.974 [main] [INFO] WebElement - Waiting for modalShade to be visible (timeout: 3000ms)
+2026-12-09 10:20:06.013 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:06.023 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.028 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.156 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:06.450 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.488 [main] [INFO] WaitUtil - Condition met after 38ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.489 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for project row actions
+2026-12-09 10:20:06.494 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for project row actions
+2026-12-09 10:20:06.511 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 4000ms)
+2026-12-09 10:20:06.517 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.521 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.521 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:06.525 [main] [INFO] WebElement - Clicking projectRowMoreBtn 
+2026-12-09 10:20:06.574 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the row overflow menu
+2026-12-09 10:20:06.579 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the row overflow menu
+2026-12-09 10:20:06.608 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.EditorPage was opened.
+2026-12-09 10:20:06.609 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:06.613 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.619 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:06.619 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:07.633 [main] [INFO] WebElement - Waiting for projectCrumb to be visible (timeout: 1000ms)
+2026-12-09 10:20:08.639 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Going to 'Projects'
+2026-12-09 10:20:08.639 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-09 10:20:08.644 [main] [INFO] WaitUtil - Condition met after 5ms: Going to 'Projects'
+2026-12-09 10:20:08.645 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:08.649 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:08.652 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:08.652 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.RepositoryPage was opened.
+2026-12-09 10:20:08.653 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the list of projects to be drawn
+2026-12-09 10:20:08.657 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the list of projects to be drawn
+2026-12-09 10:20:08.657 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 90000ms)
+2026-12-09 10:20:08.661 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:08.665 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:08.665 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 250ms)
+2026-12-09 10:20:08.669 [main] [INFO] WebElement - Clicking projectNameInRow 
+2026-12-09 10:20:08.691 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:20:08.691 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:09.030 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:20:09.096 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:20:09.112 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:09.112 [main] [INFO] WaitUtil - Condition met after 421ms: Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:20:09.112 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:09.117 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:09.123 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:09.151 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:20:09.160 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:09.161 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:10.169 [main] [INFO] WaitUtil - Condition met after 1008ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:10.170 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:10.183 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:10.184 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 3000ms)
+2026-12-09 10:20:10.190 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:10.199 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'Reconciliation'
+2026-12-09 10:20:10.223 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:10.224 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:11.229 [main] [INFO] WaitUtil - Condition met after 1005ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:11.229 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:11.241 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:11.241 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:11.252 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'openapi.json'
+2026-12-09 10:20:11.252 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:11.252 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:12.256 [main] [INFO] WaitUtil - Condition met after 1004ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:12.256 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:12.269 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:12.269 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 3000ms)
+2026-12-09 10:20:15.274 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:15.275 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:16.281 [main] [INFO] WaitUtil - Condition met after 1006ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:16.281 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:16.294 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:16.294 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 3000ms)
+2026-12-09 10:20:19.300 [main] [INFO] WebElement - Waiting for importOpenApiImg to be visible (timeout: 20000ms)
+2026-12-09 10:20:19.308 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:19.313 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:19.313 [main] [INFO] WebElement - Waiting for importOpenApiImg to be visible (timeout: 250ms)
+2026-12-09 10:20:19.319 [main] [INFO] WebElement - Clicking importOpenApiImg 
+2026-12-09 10:20:19.612 [main] [INFO] WaitUtil - Waiting for condition (timeout: 10000ms, polling: 250ms): Waiting for Import OpenAPI dialog to appear
+2026-12-09 10:20:19.612 [main] [INFO] WebElement - Waiting for cancelBtn to be visible (timeout: 3000ms)
+2026-12-09 10:20:19.629 [main] [INFO] WaitUtil - Condition met after 17ms: Waiting for Import OpenAPI dialog to appear
+2026-12-09 10:20:19.629 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:19.657 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:19.657 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 2000ms)
+2026-12-09 10:20:21.664 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:21.678 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:21.678 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:21.683 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:21.684 [main] [INFO] WebElement - Waiting for reconciliationMode to be visible (timeout: 250ms)
+2026-12-09 10:20:21.689 [main] [INFO] WebElement - Clicking reconciliationMode 
+2026-12-09 10:20:21.707 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:21.713 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:21.713 [main] [INFO] WebElement - Waiting for saveOverviewBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:21.720 [main] [INFO] WebElement - Clicking saveOverviewBtn 
+2026-12-09 10:20:21.829 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:21.858 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.011 [main] [INFO] WaitUtil - Condition met after 153ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.014 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:22.254 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.324 [main] [INFO] WaitUtil - Condition met after 69ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.324 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:22.331 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.341 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.342 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:22.347 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.353 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:22.353 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:22.360 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:20:22.368 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:20:22.380 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:22.416 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:20:22.422 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:22.423 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:23.427 [main] [INFO] WaitUtil - Condition met after 1004ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:23.427 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:23.441 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:23.442 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 3000ms)
+2026-12-09 10:20:23.448 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:23.459 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'Reconciliation'
+2026-12-09 10:20:23.459 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:23.459 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:24.464 [main] [INFO] WaitUtil - Condition met after 1005ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:24.465 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:24.475 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:24.476 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:24.485 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'openapi.json'
+2026-12-09 10:20:24.486 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:24.490 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:24.494 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:24.494 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 10000ms)
+2026-12-09 10:20:24.500 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 20000ms)
+2026-12-09 10:20:24.505 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:24.510 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:24.511 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:24.516 [main] [INFO] WebElement - Clicking saveBtn 
+2026-12-09 10:20:24.629 [main] [INFO] WebElement - Waiting for saveProjectComment to be visible
+2026-12-09 10:20:24.637 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:24.643 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:24.643 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be visible (timeout: 250ms)
+2026-12-09 10:20:24.650 [main] [INFO] WebElement - Clicking saveProjectSubmit 
+2026-12-09 10:20:25.070 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be hidden
+2026-12-09 10:20:26.195 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:26.200 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:26.205 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:26.205 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Going to 'Projects'
+2026-12-09 10:20:26.205 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-09 10:20:27.715 [main] [INFO] WebElement - Waiting for selectedTabLabel to be visible (timeout: 1500ms)
+2026-12-09 10:20:27.721 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:27.726 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:27.726 [main] [INFO] WebElement - Waiting for selectedTabLabel to be visible (timeout: 3000ms)
+2026-12-09 10:20:27.731 [main] [INFO] WebElement - Clicking with increased timeout selectedTabLabel 
+2026-12-09 10:20:27.774 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-09 10:20:27.857 [main] [INFO] WaitUtil - Condition met after 1652ms: Going to 'Projects'
+2026-12-09 10:20:27.857 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:27.863 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:27.867 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:27.867 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.RepositoryPage was opened.
+2026-12-09 10:20:28.162 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:28.317 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:28.326 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:28.326 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the list of projects to be drawn
+2026-12-09 10:20:28.331 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the list of projects to be drawn
+2026-12-09 10:20:28.331 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 90000ms)
+2026-12-09 10:20:28.336 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:28.339 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:28.339 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 250ms)
+2026-12-09 10:20:28.343 [main] [INFO] WebElement - Clicking projectNameInRow 
+2026-12-09 10:20:28.374 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.ProjectDetailPage was opened.
+2026-12-09 10:20:28.381 [main] [INFO] WebElement - Waiting for detailRoot to be visible (timeout: 20000ms)
+2026-12-09 10:20:28.704 [main] [INFO] WebElement - Waiting for addFilesBtn to be visible (timeout: 5000ms)
+2026-12-09 10:20:33.764 [main] [INFO] WebElement - Waiting for projectActionsMoreBtn to be visible (timeout: 5000ms)
+2026-12-09 10:20:33.771 [main] [INFO] WebElement - Checking if projectActionsMoreBtn is enabled
+2026-12-09 10:20:33.778 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:33.791 [main] [INFO] WaitUtil - Condition met after 13ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:33.791 [main] [INFO] WebElement - Waiting for projectActionsMoreBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:33.808 [main] [INFO] WebElement - Clicking projectActionsMoreBtn 
+2026-12-09 10:20:33.854 [main] [INFO] WebElement - Waiting for projectActionsMenu to be visible (timeout: 20000ms)
+2026-12-09 10:20:33.861 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:33.867 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:33.868 [main] [INFO] WebElement - Hovering over addFilesBtn
+2026-12-09 10:20:34.271 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:34.277 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:34.277 [main] [INFO] WebElement - Waiting for filesAddMenuItem to be visible (timeout: 250ms)
+2026-12-09 10:20:34.512 [main] [INFO] WebElement - Clicking filesAddMenuItem 
+2026-12-09 10:20:34.962 [main] [INFO] WebElement - Setting input files [/home/runner/work/openl-tests/openl-tests/src/test/resources/test_data/TestOpenApiImport/openapi2.json] to filesUploadInput
+2026-12-09 10:20:35.087 [main] [INFO] WebElement - Waiting for filesUploadNameField to be visible (timeout: 20000ms)
+2026-12-09 10:20:35.100 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:35.107 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:35.107 [main] [INFO] WebElement - Waiting for filesUploadNameField to be visible (timeout: 250ms)
+2026-12-09 10:20:35.116 [main] [INFO] WebElement - Filling filesUploadNameField with text: 'openapi2.json'
+2026-12-09 10:20:35.126 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:35.134 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:35.134 [main] [INFO] WebElement - Waiting for filesUploadSubmitBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:35.145 [main] [INFO] WebElement - Clicking filesUploadSubmitBtn 
+2026-12-09 10:20:35.591 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:35.609 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:35.626 [main] [INFO] WaitUtil - Condition met after 17ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:35.964 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:36.215 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:36.283 [main] [INFO] WaitUtil - Condition met after 68ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:36.284 [main] [INFO] WebElement - Waiting for projectRowAction to be visible (timeout: 4000ms)
+2026-12-09 10:20:40.293 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.299 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.299 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:40.304 [main] [INFO] WebElement - Clicking projectRowMoreBtn 
+2026-12-09 10:20:40.339 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.344 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.344 [main] [INFO] WebElement - Waiting for overflowMenuItem to be visible (timeout: 10000ms)
+2026-12-09 10:20:40.424 [main] [INFO] WebElement - Clicking with increased timeout overflowMenuItem 
+2026-12-09 10:20:40.747 [main] [INFO] WebElement - Waiting for saveProjectComment to be visible
+2026-12-09 10:20:40.753 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.757 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.757 [main] [INFO] WebElement - Waiting for saveProjectComment to be visible (timeout: 250ms)
+2026-12-09 10:20:40.761 [main] [INFO] WebElement - Filling saveProjectComment with text: 'Uploaded openapi2.json'
+2026-12-09 10:20:40.776 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.784 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:40.784 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be visible (timeout: 250ms)
+2026-12-09 10:20:40.790 [main] [INFO] WebElement - Clicking saveProjectSubmit 
+2026-12-09 10:20:40.831 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be hidden
+2026-12-09 10:20:41.724 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:41.730 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:41.734 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:41.734 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.EditorPage was opened.
+2026-12-09 10:20:41.734 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:41.739 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:41.743 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:41.743 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:42.751 [main] [INFO] WebElement - Waiting for projectCrumb to be visible (timeout: 1000ms)
+2026-12-09 10:20:43.755 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Going to 'Projects'
+2026-12-09 10:20:43.756 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-09 10:20:43.761 [main] [INFO] WaitUtil - Condition met after 5ms: Going to 'Projects'
+2026-12-09 10:20:43.761 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:43.765 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:43.769 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:43.769 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.RepositoryPage was opened.
+2026-12-09 10:20:43.769 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the list of projects to be drawn
+2026-12-09 10:20:43.773 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the list of projects to be drawn
+2026-12-09 10:20:43.773 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 90000ms)
+2026-12-09 10:20:43.778 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:43.781 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:43.781 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 250ms)
+2026-12-09 10:20:43.785 [main] [INFO] WebElement - Clicking projectNameInRow 
+2026-12-09 10:20:43.821 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:20:43.821 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:44.163 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:20:44.228 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:20:44.242 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:44.243 [main] [INFO] WaitUtil - Condition met after 422ms: Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:20:44.243 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:44.248 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.262 [main] [INFO] WaitUtil - Condition met after 14ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.283 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:20:44.288 [main] [INFO] WebElement - Waiting for importOpenApiImg to be visible (timeout: 20000ms)
+2026-12-09 10:20:44.293 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.298 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.298 [main] [INFO] WebElement - Waiting for importOpenApiImg to be visible (timeout: 250ms)
+2026-12-09 10:20:44.304 [main] [INFO] WebElement - Clicking importOpenApiImg 
+2026-12-09 10:20:44.560 [main] [INFO] WaitUtil - Waiting for condition (timeout: 10000ms, polling: 250ms): Waiting for Import OpenAPI dialog to appear
+2026-12-09 10:20:44.560 [main] [INFO] WebElement - Waiting for cancelBtn to be visible (timeout: 3000ms)
+2026-12-09 10:20:44.571 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for Import OpenAPI dialog to appear
+2026-12-09 10:20:44.571 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:44.593 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:44.593 [main] [INFO] WebElement - Waiting for openApiFilePathInput to be visible (timeout: 20000ms)
+2026-12-09 10:20:44.608 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Picking 'openapi2.json' from the list
+2026-12-09 10:20:44.616 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiFilePathInput: 'false'
+2026-12-09 10:20:44.616 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.624 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.624 [main] [INFO] WebElement - Waiting for openApiFilePathInput to be visible (timeout: 250ms)
+2026-12-09 10:20:44.630 [main] [INFO] WebElement - Clicking openApiFilePathInput 
+2026-12-09 10:20:44.724 [main] [INFO] WebElement - Getting attribute 'readonly' from openApiFilePathInput: 'null'
+2026-12-09 10:20:44.724 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.734 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.735 [main] [INFO] WebElement - Waiting for openApiFilePathInput to be visible (timeout: 250ms)
+2026-12-09 10:20:44.746 [main] [INFO] WebElement - Filling openApiFilePathInput with text: ''
+2026-12-09 10:20:44.814 [main] [INFO] WebElement - Waiting for selectOption[openapi2.json][1] to be visible (timeout: 500ms)
+2026-12-09 10:20:44.821 [main] [INFO] WebElement - Waiting for selectOption[openapi2.json][1] to be visible (timeout: 2000ms)
+2026-12-09 10:20:44.828 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.834 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:44.834 [main] [INFO] WebElement - Waiting for selectOption[openapi2.json][1] to be visible (timeout: 250ms)
+2026-12-09 10:20:44.840 [main] [INFO] WebElement - Clicking selectOption[openapi2.json][1] 
+2026-12-09 10:20:45.161 [main] [INFO] WaitUtil - Condition met after 553ms: Picking 'openapi2.json' from the list
+2026-12-09 10:20:45.161 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 2000ms)
+2026-12-09 10:20:47.173 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:47.185 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:47.186 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:47.191 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:47.191 [main] [INFO] WebElement - Waiting for generationMode to be visible (timeout: 250ms)
+2026-12-09 10:20:47.196 [main] [INFO] WebElement - Clicking generationMode 
+2026-12-09 10:20:47.293 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 2000ms)
+2026-12-09 10:20:49.299 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:49.312 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:49.313 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.317 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.318 [main] [INFO] WebElement - Waiting for generationMode to be visible (timeout: 250ms)
+2026-12-09 10:20:49.323 [main] [INFO] WebElement - Clicking generationMode 
+2026-12-09 10:20:49.338 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.343 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.343 [main] [INFO] WebElement - Waiting for saveOverviewBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:49.349 [main] [INFO] WebElement - Clicking saveOverviewBtn 
+2026-12-09 10:20:49.456 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:49.722 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.828 [main] [INFO] WaitUtil - Condition met after 106ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.828 [main] [INFO] WebElement - Waiting for generateTablesBtn to be visible (timeout: 20000ms)
+2026-12-09 10:20:49.849 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.864 [main] [INFO] WaitUtil - Condition met after 15ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.864 [main] [INFO] WebElement - Waiting for generateTablesBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:49.888 [main] [INFO] WebElement - Clicking generateTablesBtn 
+2026-12-09 10:20:49.976 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:49.983 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.989 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:49.989 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 20000ms)
+2026-12-09 10:20:50.003 [main] [INFO] WebElement - Getting attribute 'class' from openApiPlanNotice_algorithm: 'ant-typography ant-typography-warning css-1rwa7y7 css-var-_r_9_'
+2026-12-09 10:20:50.003 [main] [INFO] WebElement - Waiting for openApiPlanNotice_algorithm to be visible (timeout: 250ms)
+2026-12-09 10:20:50.017 [main] [INFO] WebElement - Getting text from openApiPlanNotice_algorithm: 'Warning! This module already exists and all of its content is going to be overwritten.'
+2026-12-09 10:20:50.017 [main] [INFO] WebElement - Waiting for openApiPlanName_algorithm to be visible (timeout: 250ms)
+2026-12-09 10:20:50.028 [main] [INFO] WebElement - Getting text from openApiPlanName_algorithm: 'Algorithms'
+2026-12-09 10:20:50.029 [main] [INFO] WebElement - Waiting for openApiPlanName_algorithm to be visible (timeout: 20000ms)
+2026-12-09 10:20:50.041 [main] [INFO] WebElement - Waiting for openApiPlanWorkbook_algorithm to be visible (timeout: 250ms)
+2026-12-09 10:20:50.056 [main] [INFO] WebElement - Getting text from openApiPlanWorkbook_algorithm: 'rules/Algorithms.xlsx'
+2026-12-09 10:20:50.066 [main] [INFO] WebElement - Getting attribute 'class' from openApiPlanNotice_model: 'ant-typography ant-typography-warning css-1rwa7y7 css-var-_r_9_'
+2026-12-09 10:20:50.066 [main] [INFO] WebElement - Waiting for openApiPlanNotice_model to be visible (timeout: 250ms)
+2026-12-09 10:20:50.077 [main] [INFO] WebElement - Getting text from openApiPlanNotice_model: 'Warning! This module already exists and all of its content is going to be overwritten.'
+2026-12-09 10:20:50.077 [main] [INFO] WebElement - Waiting for openApiPlanName_model to be visible (timeout: 250ms)
+2026-12-09 10:20:50.094 [main] [INFO] WebElement - Getting text from openApiPlanName_model: 'Models'
+2026-12-09 10:20:50.094 [main] [INFO] WebElement - Waiting for openApiPlanName_model to be visible (timeout: 20000ms)
+2026-12-09 10:20:50.106 [main] [INFO] WebElement - Waiting for openApiPlanWorkbook_model to be visible (timeout: 250ms)
+2026-12-09 10:20:50.116 [main] [INFO] WebElement - Getting text from openApiPlanWorkbook_model: 'rules/Models.xlsx'
+2026-12-09 10:20:50.116 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:50.127 [main] [INFO] WebElement - Getting text from openApiGenerateBtn: 'Generate and overwrite'
+2026-12-09 10:20:50.148 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 20000ms)
+2026-12-09 10:20:50.154 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:50.158 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:50.159 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:50.165 [main] [INFO] WebElement - Clicking openApiGenerateBtn 
+2026-12-09 10:20:50.484 [main] [INFO] WaitUtil - Waiting for condition (timeout: 40000ms, polling: 250ms): Waiting for the tables the specification describes to be written
+2026-12-09 10:20:50.509 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:50.536 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the tables the specification describes to be written
+2026-12-09 10:20:50.810 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:50.824 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the tables the specification describes to be written
+2026-12-09 10:20:51.089 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:51.106 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the tables the specification describes to be written
+2026-12-09 10:20:51.373 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:51.387 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the tables the specification describes to be written
+2026-12-09 10:20:51.807 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:52.062 [main] [INFO] WaitUtil - Condition met after 1578ms: Waiting for the tables the specification describes to be written
+2026-12-09 10:20:52.062 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:52.068 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.072 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.072 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:52.077 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.081 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.081 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 10000ms)
+2026-12-09 10:20:52.086 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 20000ms)
+2026-12-09 10:20:52.091 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.095 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.095 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 250ms)
+2026-12-09 10:20:52.100 [main] [INFO] WebElement - Clicking saveBtn 
+2026-12-09 10:20:52.315 [main] [INFO] WebElement - Waiting for saveProjectComment to be visible
+2026-12-09 10:20:52.326 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.338 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:52.338 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be visible (timeout: 250ms)
+2026-12-09 10:20:52.352 [main] [INFO] WebElement - Clicking saveProjectSubmit 
+2026-12-09 10:20:52.766 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be hidden
+2026-12-09 10:20:53.737 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:53.743 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:53.748 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:53.748 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:53.753 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:53.757 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:53.757 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:53.761 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:53.765 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:53.766 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:53.771 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:20:53.775 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:20:53.785 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:53.807 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:20:53.812 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:53.812 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:54.816 [main] [INFO] WaitUtil - Condition met after 1004ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:54.816 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:54.826 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:54.826 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 3000ms)
+2026-12-09 10:20:54.831 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:54.841 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'Tables generation'
+2026-12-09 10:20:54.841 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:54.841 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:55.845 [main] [INFO] WaitUtil - Condition met after 1004ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:55.845 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:55.855 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:55.855 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:55.867 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'openapi2.json'
+2026-12-09 10:20:55.867 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:55.867 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:56.873 [main] [INFO] WaitUtil - Condition met after 1006ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:56.873 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:56.884 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:56.885 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:56.895 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'Algorithms'
+2026-12-09 10:20:56.895 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project settings to be kept and read back
+2026-12-09 10:20:56.895 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 1000ms)
+2026-12-09 10:20:57.900 [main] [INFO] WaitUtil - Condition met after 1005ms: Waiting for the project settings to be kept and read back
+2026-12-09 10:20:57.901 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:20:57.912 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:20:57.913 [main] [INFO] WebElement - Waiting for openApiPropertyValueTemplate to be visible (timeout: 250ms)
+2026-12-09 10:20:57.922 [main] [INFO] WebElement - Getting text from openApiPropertyValueTemplate: 'Models'
+2026-12-09 10:20:57.923 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:20:57.927 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:57.932 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:57.932 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:20:57.937 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:20:57.942 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:20:57.953 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:20:57.973 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:20:57.978 [main] [INFO] WebElement - Waiting for moduleOpenLink to be visible (timeout: 20000ms)
+2026-12-09 10:20:57.983 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:20:57.987 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:20:57.987 [main] [INFO] WebElement - Waiting for moduleOpenLink to be visible (timeout: 250ms)
+2026-12-09 10:20:57.991 [main] [INFO] WebElement - Clicking moduleOpenLink 
+2026-12-09 10:20:58.021 [main] [INFO] WebElement - Waiting for moduleWorkspace to be visible (timeout: 20000ms)
+2026-12-09 10:20:58.226 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the module to finish compiling
+2026-12-09 10:20:58.226 [main] [INFO] WebElement - Waiting for moduleCompiling to be visible (timeout: 250ms)
+2026-12-09 10:20:58.285 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the module to finish compiling
+2026-12-09 10:20:58.535 [main] [INFO] WebElement - Waiting for moduleCompiling to be visible (timeout: 250ms)
+2026-12-09 10:20:58.547 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the module to finish compiling
+2026-12-09 10:20:58.797 [main] [INFO] WebElement - Waiting for moduleCompiling to be visible (timeout: 250ms)
+2026-12-09 10:20:58.822 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the module to finish compiling
+2026-12-09 10:20:59.072 [main] [INFO] WebElement - Waiting for moduleCompiling to be visible (timeout: 250ms)
+2026-12-09 10:20:59.331 [main] [INFO] WaitUtil - Condition met after 1105ms: Waiting for the module to finish compiling
+2026-12-09 10:20:59.331 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the module tables tree to be drawn
+2026-12-09 10:20:59.331 [main] [INFO] WebElement - Waiting for moduleTablesTree to be visible (timeout: 250ms)
+2026-12-09 10:20:59.589 [main] [INFO] WebElement - Waiting for moduleTablesEmpty to be visible (timeout: 250ms)
+2026-12-09 10:20:59.850 [main] [INFO] WebElement - Waiting for moduleCompileFailed to be visible (timeout: 250ms)
+2026-12-09 10:21:00.116 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the module tables tree to be drawn
+2026-12-09 10:21:00.373 [main] [INFO] WebElement - Waiting for moduleTablesTree to be visible (timeout: 250ms)
+2026-12-09 10:21:00.640 [main] [INFO] WebElement - Waiting for moduleTablesEmpty to be visible (timeout: 250ms)
+2026-12-09 10:21:00.931 [main] [INFO] WebElement - Waiting for moduleCompileFailed to be visible (timeout: 250ms)
+2026-12-09 10:21:01.213 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the module tables tree to be drawn
+2026-12-09 10:21:01.466 [main] [INFO] WebElement - Waiting for moduleTablesTree to be visible (timeout: 250ms)
+2026-12-09 10:21:01.476 [main] [INFO] WaitUtil - Condition met after 2145ms: Waiting for the module tables tree to be drawn
+2026-12-09 10:21:01.476 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:01.484 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:01.489 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:01.490 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 250ms): Waiting for the project compilation to complete
+2026-12-09 10:21:01.490 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:01.744 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:01.998 [main] [INFO] WaitUtil - Condition met after 508ms: Waiting for the project compilation to complete
+2026-12-09 10:21:01.998 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 250ms): Waiting for the project compilation to complete
+2026-12-09 10:21:01.998 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:02.251 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:02.506 [main] [INFO] WaitUtil - Condition met after 508ms: Waiting for the project compilation to complete
+2026-12-09 10:21:02.506 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 500ms): Waiting for the problems panel to settle
+2026-12-09 10:21:02.506 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:02.760 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:03.014 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:03.020 [main] [INFO] WebElement - Waiting for errorsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:04.025 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:04.033 [main] [INFO] WebElement - Waiting for warningsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:05.041 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:05.298 [main] [INFO] WaitUtil - Sleeping for 500ms: Polling for condition (attempt): Waiting for the problems panel to settle
+2026-12-09 10:21:05.798 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:06.053 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:06.307 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:06.313 [main] [INFO] WebElement - Waiting for errorsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:07.318 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:07.325 [main] [INFO] WebElement - Waiting for warningsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:08.330 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:08.585 [main] [INFO] WaitUtil - Condition met after 6079ms: Waiting for the problems panel to settle
+2026-12-09 10:21:08.586 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Waiting for the problems panel to report no errors and no warnings
+2026-12-09 10:21:08.586 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:08.598 [main] [INFO] WebElement - Waiting for errorsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:09.610 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:09.617 [main] [INFO] WebElement - Waiting for warningsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:10.623 [main] [INFO] WaitUtil - Condition met after 2037ms: Waiting for the problems panel to report no errors and no warnings
+2026-12-09 10:21:10.623 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:10.629 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:10.635 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:10.635 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:10.640 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:10.645 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:10.645 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:21:11.655 [main] [INFO] WebElement - Waiting for projectCrumb to be visible (timeout: 1000ms)
+2026-12-09 10:21:11.661 [main] [INFO] WebElement - Waiting for projectCrumb to be visible (timeout: 250ms)
+2026-12-09 10:21:11.671 [main] [INFO] WebElement - Getting text from projectCrumb: 'TestCycleModes_1796811593728'
+2026-12-09 10:21:11.671 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:11.677 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:11.677 [main] [INFO] WebElement - Waiting for projectCrumbFollow to be visible (timeout: 250ms)
+2026-12-09 10:21:11.682 [main] [INFO] WebElement - Clicking projectCrumbFollow 
+2026-12-09 10:21:11.712 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:21:11.712 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:21:12.090 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:21:12.181 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:21:12.194 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:21:12.194 [main] [INFO] WaitUtil - Condition met after 482ms: Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:21:12.194 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:12.200 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.206 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.226 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:21:12.231 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:12.236 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.240 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.240 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:21:12.245 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:21:12.251 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:21:12.263 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:21:12.294 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:21:12.301 [main] [INFO] WebElement - Waiting for moduleOpenLink to be visible (timeout: 20000ms)
+2026-12-09 10:21:12.307 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.312 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.312 [main] [INFO] WebElement - Waiting for moduleOpenLink to be visible (timeout: 250ms)
+2026-12-09 10:21:12.317 [main] [INFO] WebElement - Clicking moduleOpenLink 
+2026-12-09 10:21:12.337 [main] [INFO] WebElement - Waiting for moduleWorkspace to be visible (timeout: 20000ms)
+2026-12-09 10:21:12.528 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the module to finish compiling
+2026-12-09 10:21:12.529 [main] [INFO] WebElement - Waiting for moduleCompiling to be visible (timeout: 250ms)
+2026-12-09 10:21:12.817 [main] [INFO] WaitUtil - Condition met after 288ms: Waiting for the module to finish compiling
+2026-12-09 10:21:12.817 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the module tables tree to be drawn
+2026-12-09 10:21:12.817 [main] [INFO] WebElement - Waiting for moduleTablesTree to be visible (timeout: 250ms)
+2026-12-09 10:21:12.824 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the module tables tree to be drawn
+2026-12-09 10:21:12.824 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:12.829 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.836 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:12.836 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 250ms): Waiting for the project compilation to complete
+2026-12-09 10:21:12.836 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:13.092 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:13.347 [main] [INFO] WaitUtil - Condition met after 511ms: Waiting for the project compilation to complete
+2026-12-09 10:21:13.347 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 250ms): Waiting for the project compilation to complete
+2026-12-09 10:21:13.347 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:13.601 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:13.856 [main] [INFO] WaitUtil - Condition met after 509ms: Waiting for the project compilation to complete
+2026-12-09 10:21:13.856 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 500ms): Waiting for the problems panel to settle
+2026-12-09 10:21:13.856 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:14.110 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:14.364 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:14.369 [main] [INFO] WebElement - Waiting for errorsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:15.373 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:15.378 [main] [INFO] WebElement - Waiting for warningsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:16.382 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:16.636 [main] [INFO] WaitUtil - Sleeping for 500ms: Polling for condition (attempt): Waiting for the problems panel to settle
+2026-12-09 10:21:17.136 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:17.391 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:17.646 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:17.653 [main] [INFO] WebElement - Waiting for errorsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:18.659 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:18.666 [main] [INFO] WebElement - Waiting for warningsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:19.671 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:19.926 [main] [INFO] WaitUtil - Condition met after 6070ms: Waiting for the problems panel to settle
+2026-12-09 10:21:19.926 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Waiting for the problems panel to report no errors and no warnings
+2026-12-09 10:21:19.926 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:19.931 [main] [INFO] WebElement - Waiting for errorsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:20.935 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:20.941 [main] [INFO] WebElement - Waiting for warningsCounter to be visible (timeout: 1000ms)
+2026-12-09 10:21:21.946 [main] [INFO] WaitUtil - Condition met after 2020ms: Waiting for the problems panel to report no errors and no warnings
+2026-12-09 10:21:21.946 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:21.953 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:21.958 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:21.958 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:21.963 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:21.967 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:21.968 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:21:22.977 [main] [INFO] WebElement - Waiting for projectCrumb to be visible (timeout: 1000ms)
+2026-12-09 10:21:22.982 [main] [INFO] WebElement - Waiting for projectCrumb to be visible (timeout: 250ms)
+2026-12-09 10:21:22.993 [main] [INFO] WebElement - Getting text from projectCrumb: 'TestCycleModes_1796811593728'
+2026-12-09 10:21:22.993 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:22.998 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:22.998 [main] [INFO] WebElement - Waiting for projectCrumbFollow to be visible (timeout: 250ms)
+2026-12-09 10:21:23.004 [main] [INFO] WebElement - Clicking projectCrumbFollow 
+2026-12-09 10:21:23.027 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:21:23.027 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:21:23.364 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:21:23.382 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:21:23.398 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:21:23.399 [main] [INFO] WaitUtil - Condition met after 372ms: Waiting for the card of project 'TestCycleModes_1796811593728' to open
+2026-12-09 10:21:23.399 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:23.408 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:23.413 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:23.443 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:21:23.450 [main] [INFO] WebElement - Waiting for importOpenApiImg to be visible (timeout: 20000ms)
+2026-12-09 10:21:23.458 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:23.465 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:23.465 [main] [INFO] WebElement - Waiting for importOpenApiImg to be visible (timeout: 250ms)
+2026-12-09 10:21:23.473 [main] [INFO] WebElement - Clicking importOpenApiImg 
+2026-12-09 10:21:24.034 [main] [INFO] WaitUtil - Waiting for condition (timeout: 10000ms, polling: 250ms): Waiting for Import OpenAPI dialog to appear
+2026-12-09 10:21:24.035 [main] [INFO] WebElement - Waiting for cancelBtn to be visible (timeout: 3000ms)
+2026-12-09 10:21:24.082 [main] [INFO] WaitUtil - Condition met after 47ms: Waiting for Import OpenAPI dialog to appear
+2026-12-09 10:21:24.082 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:21:24.101 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:21:24.101 [main] [INFO] WebElement - Waiting for openApiFilePathInput to be visible (timeout: 20000ms)
+2026-12-09 10:21:24.108 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Picking 'openapi.json' from the list
+2026-12-09 10:21:24.118 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiFilePathInput: 'false'
+2026-12-09 10:21:24.118 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:24.128 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:24.128 [main] [INFO] WebElement - Waiting for openApiFilePathInput to be visible (timeout: 250ms)
+2026-12-09 10:21:24.137 [main] [INFO] WebElement - Clicking openApiFilePathInput 
+2026-12-09 10:21:24.202 [main] [INFO] WebElement - Getting attribute 'readonly' from openApiFilePathInput: 'null'
+2026-12-09 10:21:24.202 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:24.212 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:24.212 [main] [INFO] WebElement - Waiting for openApiFilePathInput to be visible (timeout: 250ms)
+2026-12-09 10:21:24.224 [main] [INFO] WebElement - Filling openApiFilePathInput with text: ''
+2026-12-09 10:21:24.296 [main] [INFO] WebElement - Waiting for selectOption[openapi.json][1] to be visible (timeout: 500ms)
+2026-12-09 10:21:24.311 [main] [INFO] WebElement - Waiting for selectOption[openapi.json][1] to be visible (timeout: 2000ms)
+2026-12-09 10:21:24.324 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:24.335 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:24.335 [main] [INFO] WebElement - Waiting for selectOption[openapi.json][1] to be visible (timeout: 250ms)
+2026-12-09 10:21:24.342 [main] [INFO] WebElement - Clicking selectOption[openapi.json][1] 
+2026-12-09 10:21:24.749 [main] [INFO] WaitUtil - Condition met after 640ms: Picking 'openapi.json' from the list
+2026-12-09 10:21:24.749 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 2000ms)
+2026-12-09 10:21:26.767 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:21:26.783 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:21:26.784 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:26.790 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:26.790 [main] [INFO] WebElement - Waiting for generationMode to be visible (timeout: 250ms)
+2026-12-09 10:21:26.798 [main] [INFO] WebElement - Clicking generationMode 
+2026-12-09 10:21:26.826 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 2000ms)
+2026-12-09 10:21:28.833 [main] [INFO] WebElement - Waiting for openApiSectionHeader to be visible (timeout: 20000ms)
+2026-12-09 10:21:28.847 [main] [INFO] WebElement - Getting attribute 'aria-expanded' from openApiSectionHeader: 'true'
+2026-12-09 10:21:28.847 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:28.853 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:28.853 [main] [INFO] WebElement - Waiting for generationMode to be visible (timeout: 250ms)
+2026-12-09 10:21:28.860 [main] [INFO] WebElement - Clicking generationMode 
+2026-12-09 10:21:28.887 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:28.893 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:28.893 [main] [INFO] WebElement - Waiting for saveOverviewBtn to be visible (timeout: 250ms)
+2026-12-09 10:21:28.900 [main] [INFO] WebElement - Clicking saveOverviewBtn 
+2026-12-09 10:21:29.069 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:29.398 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.507 [main] [INFO] WaitUtil - Condition met after 109ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.507 [main] [INFO] WebElement - Waiting for generateTablesBtn to be visible (timeout: 20000ms)
+2026-12-09 10:21:29.525 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.537 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.537 [main] [INFO] WebElement - Waiting for generateTablesBtn to be visible (timeout: 250ms)
+2026-12-09 10:21:29.543 [main] [INFO] WebElement - Clicking generateTablesBtn 
+2026-12-09 10:21:29.633 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:29.642 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.650 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.650 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 20000ms)
+2026-12-09 10:21:29.662 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 20000ms)
+2026-12-09 10:21:29.667 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.672 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:29.672 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:21:29.677 [main] [INFO] WebElement - Clicking openApiGenerateBtn 
+2026-12-09 10:21:30.107 [main] [INFO] WaitUtil - Waiting for condition (timeout: 40000ms, polling: 250ms): Waiting for the tables the specification describes to be written
+2026-12-09 10:21:30.121 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:21:30.134 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the tables the specification describes to be written
+2026-12-09 10:21:30.538 [main] [INFO] WebElement - Waiting for openApiGenerateBtn to be visible (timeout: 250ms)
+2026-12-09 10:21:30.805 [main] [INFO] WaitUtil - Condition met after 698ms: Waiting for the tables the specification describes to be written
+2026-12-09 10:21:30.806 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:30.814 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:30.821 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:30.821 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:30.826 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:30.834 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:30.834 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 10000ms)
+2026-12-09 10:21:30.842 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 20000ms)
+2026-12-09 10:21:30.851 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:30.856 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:30.856 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 250ms)
+2026-12-09 10:21:30.862 [main] [INFO] WebElement - Clicking saveBtn 
+2026-12-09 10:21:31.095 [main] [INFO] WebElement - Waiting for saveProjectComment to be visible
+2026-12-09 10:21:31.108 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:31.119 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:31.119 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be visible (timeout: 250ms)
+2026-12-09 10:21:31.126 [main] [INFO] WebElement - Clicking saveProjectSubmit 
+2026-12-09 10:21:31.539 [main] [INFO] WebElement - Waiting for saveProjectSubmit to be hidden
+2026-12-09 10:21:32.555 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:32.562 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:32.566 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:32.566 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:32.570 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:32.575 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:32.575 [main] [INFO] WebElement - Waiting for projectDetail to be visible (timeout: 1000ms)
+2026-12-09 10:21:32.580 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 1000ms)
+2026-12-09 10:21:32.585 [main] [INFO] WebElement - Waiting for projectCardName to be visible (timeout: 250ms)
+2026-12-09 10:21:32.594 [main] [INFO] WebElement - Getting text from projectCardName: 'TestCycleModes_1796811593728'
+2026-12-09 10:21:32.615 [main] [INFO] WebElement - Waiting for moduleOpenLinks_0 to be visible (timeout: 1000ms)
+2026-12-09 10:21:32.619 [main] [INFO] WebElement - Waiting for moduleOpenLink to be visible (timeout: 20000ms)
+2026-12-09 10:21:32.624 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:32.628 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:32.628 [main] [INFO] WebElement - Waiting for moduleOpenLink to be visible (timeout: 250ms)
+2026-12-09 10:21:32.634 [main] [INFO] WebElement - Clicking moduleOpenLink 
+2026-12-09 10:21:32.670 [main] [INFO] WebElement - Waiting for moduleWorkspace to be visible (timeout: 20000ms)
+2026-12-09 10:21:32.862 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the module to finish compiling
+2026-12-09 10:21:32.862 [main] [INFO] WebElement - Waiting for moduleCompiling to be visible (timeout: 250ms)
+2026-12-09 10:21:33.214 [main] [INFO] WaitUtil - Condition met after 352ms: Waiting for the module to finish compiling
+2026-12-09 10:21:33.214 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 250ms): Waiting for the module tables tree to be drawn
+2026-12-09 10:21:33.214 [main] [INFO] WebElement - Waiting for moduleTablesTree to be visible (timeout: 250ms)
+2026-12-09 10:21:33.232 [main] [INFO] WaitUtil - Condition met after 18ms: Waiting for the module tables tree to be drawn
+2026-12-09 10:21:33.232 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:33.237 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.248 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.248 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 250ms): Waiting for the project compilation to complete
+2026-12-09 10:21:33.248 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:33.504 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:33.759 [main] [INFO] WaitUtil - Condition met after 511ms: Waiting for the project compilation to complete
+2026-12-09 10:21:33.759 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:33.763 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.768 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.773 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 200ms): Applying the 'Type' view to the tables tree
+2026-12-09 10:21:33.773 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:33.777 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.781 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.781 [main] [INFO] WebElement - Waiting for viewSelectValue to be visible (timeout: 250ms)
+2026-12-09 10:21:33.793 [main] [INFO] WebElement - Getting text from viewSelectValue: 'Excel Sheet'
+2026-12-09 10:21:33.793 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.798 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.798 [main] [INFO] WebElement - Waiting for viewSelect to be visible (timeout: 250ms)
+2026-12-09 10:21:33.802 [main] [INFO] WebElement - Clicking viewSelect 
+2026-12-09 10:21:33.844 [main] [INFO] WebElement - Waiting for viewOption to be visible (timeout: 1000ms)
+2026-12-09 10:21:33.850 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.855 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:33.855 [main] [INFO] WebElement - Waiting for viewOption to be visible (timeout: 250ms)
+2026-12-09 10:21:33.859 [main] [INFO] WebElement - Clicking viewOption 
+2026-12-09 10:21:34.277 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:34.284 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:34.291 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:34.291 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-09 10:21:34.298 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-09 10:21:34.308 [main] [INFO] WaitUtil - Condition met after 10ms: Waiting for the loading overlay to disappear
+2026-12-09 10:21:34.308 [main] [INFO] WebElement - Waiting for viewSelectValue to be visible (timeout: 250ms)
+2026-12-09 10:21:34.320 [main] [INFO] WebElement - Getting text from viewSelectValue: 'Type'
+2026-12-09 10:21:34.320 [main] [INFO] WaitUtil - Condition met after 547ms: Applying the 'Type' view to the tables tree
+2026-12-09 10:21:34.321 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 200ms): Checking if folder 'Spreadsheet' exists in the tables tree
+2026-12-09 10:21:34.321 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 200ms): Waiting for the module tables tree to be drawn
+2026-12-09 10:21:34.321 [main] [INFO] WebElement - Waiting for tablesTree to be visible (timeout: 200ms)
+2026-12-09 10:21:34.327 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the module tables tree to be drawn
+2026-12-09 10:21:34.517 [main] [INFO] WaitUtil - Condition met after 196ms: Checking if folder 'Spreadsheet' exists in the tables tree
+2026-12-09 10:21:34.517 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 200ms): Checking if folder 'Configuration' exists in the tables tree
+2026-12-09 10:21:34.517 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 200ms): Waiting for the module tables tree to be drawn
+2026-12-09 10:21:34.517 [main] [INFO] WebElement - Waiting for tablesTree to be visible (timeout: 200ms)
+2026-12-09 10:21:34.525 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the module tables tree to be drawn
+2026-12-09 10:21:34.711 [main] [INFO] WaitUtil - Condition met after 194ms: Checking if folder 'Configuration' exists in the tables tree
+2026-12-09 10:21:34.711 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 250ms): Waiting for the project compilation to complete
+2026-12-09 10:21:34.711 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:34.965 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:35.219 [main] [INFO] WaitUtil - Condition met after 508ms: Waiting for the project compilation to complete
+2026-12-09 10:21:35.219 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 500ms): Waiting for the problems panel to settle
+2026-12-09 10:21:35.219 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:35.474 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:35.728 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:36.733 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:37.737 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:37.992 [main] [INFO] WaitUtil - Sleeping for 500ms: Polling for condition (attempt): Waiting for the problems panel to settle
+2026-12-09 10:21:38.492 [main] [INFO] WebElement - Waiting for moduleCompilingScreen to be visible (timeout: 250ms)
+2026-12-09 10:21:38.749 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:39.004 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:40.010 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:41.014 [main] [INFO] WebElement - Waiting for compileStateIndicator to be visible (timeout: 250ms)
+2026-12-09 10:21:41.269 [main] [INFO] WaitUtil - Condition met after 6050ms: Waiting for the problems panel to settle
+2026-12-09 10:21:41.269 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Waiting for the problems panel to report no errors and no warnings
+2026-12-09 10:21:41.269 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:42.273 [main] [INFO] WebElement - Waiting for problemsPanel to be visible (timeout: 1000ms)
+2026-12-09 10:21:43.278 [main] [INFO] WaitUtil - Condition met after 2009ms: Waiting for the problems panel to report no errors and no warnings
+2026-12-09 10:21:43.289 [main] [INFO] DockerDriverPool - Closing Playwright Docker for thread: main
+2026-12-09 10:21:43.868 [main] [INFO] WaitUtil - Sleeping for 2000ms: Waiting for Docker daemon to complete resource cleanup
