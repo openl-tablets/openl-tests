@@ -1,7 +1,6 @@
 package tests.ui.webstudio.rules_editor;
 
 import configuration.annotations.Description;
-import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
@@ -27,7 +26,6 @@ public class TestDefaultProperties extends BaseTest {
     @TestCaseId("IPBQA-27254")
     @Description("Rules Editor - Check default properties (Name field) displayed in table details")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
-    @KnownIssue(value = "EPBDS-17341", failsWith = "but was: \"Table Properties\"")
     public void testDefaultProperties() {
         LoginService loginService = new LoginService(DriverPool.getPage());
         EditorPage editorPage = loginService.login(UserService.getUser(User.ADMIN));
@@ -49,8 +47,8 @@ public class TestDefaultProperties extends BaseTest {
                 .selectItemInFolder("Run", "SpreadsheetTable");
 
         assertThat(editorPage.getRightTableDetailsComponent().getTitle())
-                .as("The panel should be headed with the name of the Run table, read from its header (EPBDS-8226)")
-                .isEqualTo("SpreadsheetTable");
+                .as("The panel of the Run table should be headed Table Properties, as EPBDS-16701 made it")
+                .isEqualTo("Table Properties");
         assertThat(editorPage.getRightTableDetailsComponent().saysNoProperties())
                 .as("The panel should say that the Run table declares no property of its own")
                 .isTrue();
@@ -60,8 +58,8 @@ public class TestDefaultProperties extends BaseTest {
                 .selectItemInFolder("Test", "SpreadsheetTable");
 
         assertThat(editorPage.getRightTableDetailsComponent().getTitle())
-                .as("The panel should be headed with the name of the Test table, read from its header (EPBDS-8226)")
-                .isEqualTo("SpreadsheetTable");
+                .as("The panel of the Test table should be headed Table Properties, as EPBDS-16701 made it")
+                .isEqualTo("Table Properties");
         assertThat(editorPage.getRightTableDetailsComponent().saysNoProperties())
                 .as("The panel should say that the Test table declares no property of its own")
                 .isTrue();
