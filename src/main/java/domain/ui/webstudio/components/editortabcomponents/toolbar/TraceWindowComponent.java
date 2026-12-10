@@ -3,12 +3,16 @@ package domain.ui.webstudio.components.editortabcomponents.toolbar;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import configuration.core.ui.WebElement;
+import domain.ui.webstudio.components.editortabcomponents.DrawnRows;
 import domain.ui.webstudio.pages.BasePage;
 import helpers.utils.WaitUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 public class TraceWindowComponent extends BasePage implements ITraceWindow {
 
@@ -16,6 +20,11 @@ public class TraceWindowComponent extends BasePage implements ITraceWindow {
 
     private static final int CALL_TREE_TIMEOUT_MS = DEFAULT_TIMEOUT_MS * 3;
     private static final int DETAILS_TIMEOUT_MS = 5000;
+    private static final int MAX_SCREENS = 1000;
+    private static final int MAX_WALKS = 10;
+    private static final String SCROLL_TREE_TO_TOP = "tree => (" + DrawnRows.SCROLL + ")(tree, 0)";
+    private static final String SCROLL_TREE_ONE_SCREEN = "tree => (" + DrawnRows.SCROLL + ")(tree, "
+            + "tree.scrollTop + tree.clientHeight)";
     private static final String TREE_NODE = "//*[@data-testid='trace-tree']//div[starts-with(@data-testid,'tree-frame-') or starts-with(@data-testid,'tree-step-')]";
     private static final String HIGHLIGHTED_CELLS = """
             cells => cells.filter(cell => {
@@ -166,20 +175,39 @@ public class TraceWindowComponent extends BasePage implements ITraceWindow {
 
     @Override
     public int getSimpleCallsCount(String step) {
-        return getPage().locator("xpath=//*[starts-with(@data-testid,'simple-node-" + simpleStepKey(step) + "#')]").count();
+        return countSimpleCalls(simpleStepKey(step));
+    }
+
+    private int countSimpleCalls(String stepKey) {
+        Locator calls = simpleCalls(stepKey);
+        int counted = countWalkingTree(calls);
+        for (int walk = 1; walk < MAX_WALKS; walk++) {
+            int recounted = countWalkingTree(calls);
+            if (recounted == counted) {
+                return counted;
+            }
+            counted = recounted;
+        }
+        return counted;
     }
 
     @Override
     public String getSimpleMoreCallsText(String step) {
-        Locator more = simpleMoreCalls(step);
-        return more.count() == 0 ? "" : more.innerText().trim();
+        Locator more = simpleMoreCalls(simpleStepKey(step));
+        walkSimpleTree(() -> more.count() > 0);
+        String text = more.count() == 0 ? "" : more.innerText().trim();
+        simpleTree.getLocator().evaluate(SCROLL_TREE_TO_TOP);
+        return text;
     }
 
     @Override
     public ITraceWindow showMoreSimpleCalls(String step) {
-        int shown = getSimpleCallsCount(step);
-        simpleMoreCalls(step).click();
-        WaitUtil.requireCondition(() -> getSimpleCallsCount(step) > shown, CALL_TREE_TIMEOUT_MS, 250,
+        String stepKey = simpleStepKey(step);
+        int shown = countSimpleCalls(stepKey);
+        Locator more = simpleMoreCalls(stepKey);
+        walkSimpleTree(() -> more.count() > 0);
+        more.click();
+        WaitUtil.requireCondition(() -> countWalkingTree(simpleCalls(stepKey)) > shown, CALL_TREE_TIMEOUT_MS, 250,
                 "Waiting for the further calls of the step " + step + " to be listed");
         return this;
     }
@@ -243,8 +271,31 @@ public class TraceWindowComponent extends BasePage implements ITraceWindow {
                 + " | (" + SIMPLE_ROW + ")[last()]/following-sibling::*").count() == 0;
     }
 
-    private Locator simpleMoreCalls(String step) {
-        return getPage().locator("xpath=//*[@data-testid='simple-more-" + simpleStepKey(step) + "/more']");
+    private int countWalkingTree(Locator calls) {
+        Set<Object> seen = new HashSet<>();
+        walkSimpleTree(() -> {
+            seen.addAll((List<?>) calls.evaluateAll("calls => calls.map(call => call.dataset.testid)"));
+            return false;
+        });
+        simpleTree.getLocator().evaluate(SCROLL_TREE_TO_TOP);
+        return seen.size();
+    }
+
+    private void walkSimpleTree(BooleanSupplier found) {
+        Locator tree = simpleTree.getLocator();
+        tree.evaluate(SCROLL_TREE_TO_TOP);
+        boolean moved = true;
+        for (int screen = 0; screen < MAX_SCREENS && moved && !found.getAsBoolean(); screen++) {
+            moved = Boolean.TRUE.equals(tree.evaluate(SCROLL_TREE_ONE_SCREEN));
+        }
+    }
+
+    private Locator simpleCalls(String stepKey) {
+        return getPage().locator("xpath=//*[starts-with(@data-testid,'simple-node-" + stepKey + "#')]");
+    }
+
+    private Locator simpleMoreCalls(String stepKey) {
+        return getPage().locator("xpath=//*[@data-testid='simple-more-" + stepKey + "/more']");
     }
 
     private String simpleStepKey(String step) {

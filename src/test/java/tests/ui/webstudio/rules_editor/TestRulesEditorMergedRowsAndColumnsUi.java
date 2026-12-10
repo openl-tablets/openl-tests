@@ -10,7 +10,6 @@ import domain.serviceclasses.constants.User;
 import domain.ui.webstudio.components.common.SettingsMenuComponent;
 import domain.ui.webstudio.components.common.SettingsMenuComponent.Setting;
 import domain.ui.webstudio.components.common.TableComponent;
-import domain.ui.webstudio.components.common.ThemeMenuComponent;
 import domain.ui.webstudio.components.editortabcomponents.EditorTableActionsPanelComponent;
 import domain.ui.webstudio.components.editortabcomponents.RightTableDetailsComponent;
 import domain.ui.webstudio.components.editortabcomponents.leftmenu.EditorLeftRulesTreeComponent;
@@ -466,7 +465,8 @@ public class TestRulesEditorMergedRowsAndColumnsUi extends BaseTest {
     public void indentsAreDrawnAndMergedRowsKeepTheirHeight() {
         String projectName = WorkflowService.loginCreateProjectFromExcelFile(User.ADMIN, LAYOUT_WORKBOOK);
         EditorPage editorPage = new EditorPage();
-        new ThemeMenuComponent().setExcelFormatting(true);
+        WorkflowService.setFormatTablesOnSave(User.ADMIN, false);
+        new SettingsMenuComponent().set(Setting.EXCEL_FORMATTING, true);
         selectWorkbookTable(editorPage, projectName, LAYOUT_WORKBOOK, DECISION, "Hello");
         TableComponent table = editorPage.getCenterTable();
 
@@ -498,7 +498,7 @@ public class TestRulesEditorMergedRowsAndColumnsUi extends BaseTest {
                 .as("EPBDS-13609: a2 merged over two rules must be as tall as a1")
                 .isCloseTo(merged.getCellHeight(3, 1), within(1.5));
 
-        new ThemeMenuComponent().setExcelFormatting(false);
+        new SettingsMenuComponent().set(Setting.EXCEL_FORMATTING, false);
         assertThat(merged.getCell(3, 1).getCssValue("border-bottom-style"))
                 .as("EPBDS-17039: with Excel Formatting off the line between the groups a1 and a2 must be dotted")
                 .isEqualTo("dotted");

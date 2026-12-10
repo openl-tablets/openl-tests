@@ -25,9 +25,9 @@ public class TestSearchOnProjectLevel extends BaseTest {
 
     @Test
     @TestCaseId({"IPBQA-32590", "EPBDS-14069"})
-    @Description("Search of the cells of the tables on module and project level. Enter in the Tables search field of the "
-            + "top bar searches every cell of the module and lists the tables found in place of the table; Enter again "
-            + "searches the whole project, including its other modules, and a third time the projects it depends on. "
+    @Description("Search of the cells of the tables of the project. Enter in the Tables search field of the top bar "
+            + "searches every cell of the project, its other modules included, and lists the tables found by module in "
+            + "place of the table; Enter again searches the projects it depends on too. "
             + "EPBDS-14069: a text of 33,009 characters typed into the field ends in a message to shorten it, with no "
             + "Oops screen.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
@@ -53,57 +53,46 @@ public class TestSearchOnProjectLevel extends BaseTest {
         ModuleSearchResultsComponent search = new ModuleSearchResultsComponent();
 
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectFirstModule(nameProjectSpreadsheetSalary);
-        search.searchModule("median");
+        search.searchProject("median");
         assertThat(search.getSummary())
-                .as("The band of the results tells how many tables of the module contain the text")
+                .as("The band of the results tells how many tables of the project contain the text")
                 .contains("1 table contains “median”");
         assertThat(search.getFoundTableNames()).containsExactly("SalaryCalc");
         assertThat(search.getGroupNames())
-                .as("In a search of the module the tables are listed by the sheet they are written on")
-                .containsExactly("Sheet2");
+                .as("In a search of the project the tables are listed by their module")
+                .containsExactly("spreadsheet salary");
 
-        search.searchModule("step1");
+        search.searchProject("step1");
         assertThat(search.getFoundTableNames())
-                .as("A cell of the table holds the text, whatever the case of the letters")
-                .containsExactly("SalaryInfo");
-
-        search.searchModule("SalaryCalc");
-        assertThat(search.getFoundTableNames())
-                .as("A table is found by the cells that call it too")
-                .containsExactlyInAnyOrder("SalaryCalc", "SalaryInfo");
-
-        search.searchModule("Spreadsheet Double SalaryInfo ( String name, Double [] salary )");
-        assertThat(search.getFoundTableNames())
-                .as("The header of a table is searched like any other cell")
-                .containsExactly("SalaryInfo");
-
-        search.searchModule("resul");
-        assertThat(search.getFoundTableNames()).containsExactly("SalaryCalc");
-
-        search.searchModule("step1");
-        assertThat(search.getFoundTableNames()).containsExactly("SalaryInfo");
-        assertThat(search.isWiderSearchOffered())
-                .as("The band offers pressing Enter again to search the whole project")
-                .isTrue();
-        search.searchWholeProject();
-        assertThat(search.getFoundTableNames())
-                .as("Enter again lists the tables of the other module of the project too")
+                .as("A cell of a table of any module of the project holds the text, whatever the case of the letters")
                 .containsExactlyInAnyOrder("SalaryInfo", "RulesName");
         assertThat(search.getGroupNames())
                 .as("In a search of the project the tables are listed by their module")
                 .containsExactlyInAnyOrder("spreadsheet salary", "tag search");
 
-        search.searchModule("balance");
-        assertThat(search.isNothingFoundShown())
-                .as("No table of this module holds the text")
+        search.searchProject("SalaryCalc");
+        assertThat(search.getFoundTableNames())
+                .as("A table is found by the cells that call it too")
+                .containsExactlyInAnyOrder("SalaryCalc", "SalaryInfo");
+
+        search.searchProject("Spreadsheet Double SalaryInfo ( String name, Double [] salary )");
+        assertThat(search.getFoundTableNames())
+                .as("The header of a table is searched like any other cell")
+                .containsExactly("SalaryInfo");
+
+        search.searchProject("resul");
+        assertThat(search.getFoundTableNames()).containsExactly("SalaryCalc");
+        assertThat(search.isWiderSearchOffered())
+                .as("The band offers pressing Enter again to search the projects it depends on too")
                 .isTrue();
-        search.searchWholeProject();
+
+        search.searchProject("balance");
         assertThat(search.isNothingFoundShown())
                 .as("No table of this project holds the text")
                 .isTrue();
         search.searchDependenciesToo();
         assertThat(search.getFoundTableNames())
-                .as("A third Enter lists the tables of the projects it depends on")
+                .as("Enter again lists the tables of the projects it depends on")
                 .contains("BalanceDynamicIndexCalculation", "BalanceQualityIndexCalculation");
         assertThat(search.getGroupNames())
                 .as("In a wider search the tables are listed by their project and module")
@@ -115,11 +104,11 @@ public class TestSearchOnProjectLevel extends BaseTest {
         search.closeResults();
         editorPage.getEditorToolbarPanelComponent().navigateToProjectsInBreadcrumbs();
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectFirstModule(nameProjectExample1BankRating);
-        search.searchModule("MONEY");
+        search.searchProject("MONEY");
         assertThat(search.getFoundTableNames())
                 .containsExactlyInAnyOrder("BalanceQualityIndexCalculation", "NetMoneyMarketLiabilitiesScore");
 
-        search.searchModule("Balance");
+        search.searchProject("Balance");
         assertThat(search.getFoundTableNames())
                 .contains("BalanceDynamicIndexCalculation", "BalanceQualityIndexCalculation");
 
@@ -136,26 +125,26 @@ public class TestSearchOnProjectLevel extends BaseTest {
         search.closeResults();
         editorPage.getEditorToolbarPanelComponent().navigateToProjectsInBreadcrumbs();
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectFirstModule(nameProjectSearchingByTag);
-        search.searchModule("testingFirst");
+        search.searchProject("testingFirst");
         assertThat(search.getFoundTableNames()).containsExactly("RulesName");
         search.openTable("RulesName");
         assertThat(editorPage.getEditorLeftRulesTreeComponent().getSelectedItemText())
                 .as("Opening a table from the results must open that very table")
                 .isEqualTo("RulesName");
 
-        search.searchModule("money");
+        search.searchProject("money");
         assertThat(search.getFoundTablesCount()).isZero();
         assertThat(search.getNothingFoundMessage())
                 .as("The search should say that nothing matched")
                 .contains("No cell holds this text");
 
-        search.searchModule("''");
+        search.searchProject("''");
         assertThat(search.getFoundTablesCount()).isZero();
         assertThat(search.getNothingFoundMessage())
                 .as("The search should say that nothing matched")
                 .contains("No cell holds this text");
 
-        search.searchModule(" alert(\"zzz\") ");
+        search.searchProject(" alert(\"zzz\") ");
         assertThat(search.getFoundTablesCount()).isZero();
         assertThat(search.getNothingFoundMessage())
                 .as("The search should say that nothing matched")
@@ -164,8 +153,7 @@ public class TestSearchOnProjectLevel extends BaseTest {
         search.closeResults();
         editorPage.getEditorToolbarPanelComponent().navigateToProjectsInBreadcrumbs();
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectFirstModule(nameProjectSpreadsheetSalary);
-        search.searchModule("balance");
-        search.searchWholeProject();
+        search.searchProject("balance");
         search.searchDependenciesToo();
         search.openTable("BalanceQualityIndexCalculation");
         assertThat(editorPage.getEditorLeftRulesTreeComponent().getSelectedItemText())
@@ -206,29 +194,25 @@ public class TestSearchOnProjectLevel extends BaseTest {
         ModuleSearchResultsComponent search = new ModuleSearchResultsComponent();
 
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectFirstModule(nameProjectTechnicalDateTags);
-        search.searchModule("xxx");
-        search.searchWholeProject();
+        search.searchProject("xxx");
         assertThat(search.getFoundTableNames())
                 .as("A tag value searched for in the cells at project scope must find the table tagged with it and "
                         + "no table tagged with another value (EPBDS-1656)")
                 .containsExactly("TaggedSecond");
         assertThat(search.isTableFound("TaggedFirst")).isFalse();
 
-        search.searchModule("xx");
-        search.searchWholeProject();
+        search.searchProject("xx");
         assertThat(search.getFoundTableNames())
                 .as("A tag value contained in the values of other tables finds those tables too (EPBDS-1656)")
                 .containsExactlyInAnyOrder("TaggedFirst", "TaggedSecond");
         assertThat(search.isTableFound("DatedGreeting")).isFalse();
 
-        search.searchModule("3/12/2014");
-        search.searchWholeProject();
+        search.searchProject("3/12/2014");
         assertThat(search.getFoundTableNames())
                 .as("A date typed in the field must find the table whose property holds that day (EPBDS-5111)")
                 .containsExactly("DatedGreeting");
 
-        search.searchModule("Technical");
-        search.searchWholeProject();
+        search.searchProject("Technical");
         assertThat(search.getHiddenByTypeFilterMessage())
                 .as("The search must tell that a utility table matched but is hidden by the type filter (EPBDS-16932)")
                 .contains("1 table hidden by the type filter");

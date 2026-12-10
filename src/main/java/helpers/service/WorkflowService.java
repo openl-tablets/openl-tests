@@ -2,6 +2,7 @@ package helpers.service;
 
 import configuration.driver.DriverPool;
 import domain.serviceclasses.constants.User;
+import domain.serviceclasses.models.UserData;
 import domain.ui.webstudio.components.admincomponents.SystemSettingsPageComponent;
 import domain.ui.webstudio.components.common.CreateNewProjectComponent;
 import domain.ui.webstudio.components.common.SettingsMenuComponent;
@@ -45,6 +46,18 @@ public class WorkflowService {
                 .navigateToSystemSettingsPage();
         systemSettings.setDetectProjectsByExcelFiles(enable);
         systemSettings.applySettingsAndRelogin(user);
+    }
+
+    public static EditorPage setFormatTablesOnSave(User reloginAs, boolean enable) {
+        return setFormatTablesOnSave(UserService.getUser(reloginAs), enable);
+    }
+
+    public static EditorPage setFormatTablesOnSave(UserData reloginAs, boolean enable) {
+        SystemSettingsPageComponent systemSettings = new RepositoryPage().openUserMenu()
+                .navigateToAdministration()
+                .navigateToSystemSettingsPage();
+        systemSettings.setFormatTablesOnSave(enable);
+        return systemSettings.applySettingsAndRelogin(reloginAs);
     }
 
     public static String loginCreateProjectWithoutDescriptor(User user, String templateName) {

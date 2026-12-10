@@ -10,7 +10,6 @@ public class ThemeMenuComponent extends BaseComponent {
 
     private WebElement themeSwitchBtn;
     private WebElement appearanceSwitch;
-    private WebElement excelFormattingSwitch;
     private WebElement pageBody;
 
     public ThemeMenuComponent() {
@@ -22,16 +21,6 @@ public class ThemeMenuComponent extends BaseComponent {
         themeSwitchBtn = new WebElement(page, "xpath=//button[@data-testid='theme-switch']", "Theme Switch Button");
         appearanceSwitch = new WebElement(page, "xpath=//button[@data-testid='theme-appearance']", "Appearance Switch");
         pageBody = new WebElement(page, "xpath=//body", "Page Body");
-        excelFormattingSwitch = new WebElement(page, "xpath=//button[@data-testid='theme-excel-formatting']", "Excel Formatting Switch");
-    }
-
-    public void setExcelFormatting(boolean enable) {
-        themeSwitchBtn.click();
-        if (enable != excelFormattingSwitch.isChecked()) {
-            excelFormattingSwitch.click();
-        }
-        themeSwitchBtn.click();
-        excelFormattingSwitch.waitForHidden(MENU_CLOSED_MS);
     }
 
     public void setDarkAppearance(boolean enable) {
