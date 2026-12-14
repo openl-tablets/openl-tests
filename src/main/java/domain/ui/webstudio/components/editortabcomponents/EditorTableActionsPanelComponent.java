@@ -1,6 +1,7 @@
 package domain.ui.webstudio.components.editortabcomponents;
 
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.BoundingBox;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.ViewportSize;
@@ -16,9 +17,8 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
     private static final int SAVE_PROBE_MS = 1000;
     private static final long SAVE_SETTLE_MS = 10000;
     private static final int DISCARD_PROBE_MS = 3000;
-    private static final String SAVE_REFUSED_TITLE = "Failed to save the table";
-    private static final String SAVE_REFUSED = "xpath=(//div[contains(concat(' ',normalize-space(@class),' '),' ant-notification-notice-wrapper ')]"
-            + "[.//*[normalize-space()='" + SAVE_REFUSED_TITLE + "']])[1]";
+    private static final String SAVE_REFUSED = "xpath=//div[contains(concat(' ',normalize-space(@class),' '),' ant-notification-notice-wrapper ')]"
+            + "[.//*[normalize-space()='Failed to save the table']]";
 
     private WebElement saveChangesBtn;
     private WebElement undoChangesBtn;
@@ -111,9 +111,11 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
     public String clickSaveChangesAndReadRefusal() {
         saveChangesBtn.click();
         WebElement refusal = new WebElement(page, SAVE_REFUSED, "tableSaveRefused");
-        if (!refusal.isVisible((int) SAVE_SETTLE_MS)) {
-            throw new AssertionError("Saving the table was expected to be refused with '" + SAVE_REFUSED_TITLE + "', "
-                    + "but instead: " + refusalSaid());
+        try {
+            refusal.waitForVisible(SAVE_SETTLE_MS);
+        } catch (TimeoutError notRefused) {
+            throw new AssertionError("Saving the table was expected to be refused with 'Failed to save the table', "
+                    + "but instead: " + refusalSaid(), notRefused);
         }
         return flatText(refusal);
     }
