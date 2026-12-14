@@ -16,8 +16,9 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
     private static final int SAVE_PROBE_MS = 1000;
     private static final long SAVE_SETTLE_MS = 10000;
     private static final int DISCARD_PROBE_MS = 3000;
-    private static final String SAVE_REFUSED = "xpath=//div[contains(concat(' ',normalize-space(@class),' '),' ant-notification-notice-wrapper ')]"
-            + "[.//*[normalize-space()='Failed to save the table']]";
+    private static final String SAVE_REFUSED_TITLE = "Failed to save the table";
+    private static final String SAVE_REFUSED = "xpath=(//div[contains(concat(' ',normalize-space(@class),' '),' ant-notification-notice-wrapper ')]"
+            + "[.//*[normalize-space()='" + SAVE_REFUSED_TITLE + "']])[1]";
 
     private WebElement saveChangesBtn;
     private WebElement undoChangesBtn;
@@ -88,7 +89,7 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
                 "xpath=(//div[contains(concat(' ',normalize-space(@class),' '),' ant-notification-notice-wrapper ')]"
                         + " | //div[contains(concat(' ',normalize-space(@class),' '),' ant-message-notice ')])[1]",
                 "saveRefusal");
-        return notice.isVisible(SAVE_PROBE_MS) ? notice.getInnerText().trim().replace("\n", " ")
+        return notice.isVisible(SAVE_PROBE_MS) ? flatText(notice)
                 : "the screen says nothing";
     }
 
@@ -102,20 +103,30 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
                     ? String.valueOf(saveChangesBtn.getAttribute("title"))
                     : "";
             throw new AssertionError("Leaving the table was questioned, so something written into it was "
-                    + "never kept: " + discardDialog.getInnerText().trim().replace("\n", " ")
+                    + "never kept: " + flatText(discardDialog)
                     + (why.isEmpty() || "null".equals(why) ? "" : "; keeping it is offered as: " + why));
         }
     }
 
     public String clickSaveChangesAndReadRefusal() {
         saveChangesBtn.click();
-        return new WebElement(page, SAVE_REFUSED, "tableSaveRefused").waitForVisible(SAVE_SETTLE_MS).getInnerText()
-                .trim().replace("\n", " ");
+        WebElement refusal = new WebElement(page, SAVE_REFUSED, "tableSaveRefused");
+        if (!refusal.isVisible((int) SAVE_SETTLE_MS)) {
+            throw new AssertionError("Saving the table was expected to be refused with '" + SAVE_REFUSED_TITLE + "', "
+                    + "but instead: " + refusalSaid());
+        }
+        return flatText(refusal);
+    }
+
+    private static String flatText(WebElement element) {
+        return element.getInnerText().trim().replace("\n", " ");
     }
 
     public void discardChanges() {
         closeEditorBtn.click();
         discardDialog.child("xpath=.//button[@data-testid='table-edit-discard']").click();
+        WaitUtil.requireCondition(() -> !discardDialog.isVisible() && !saveChangesBtn.isVisible(), SAVE_SETTLE_MS, 250,
+                "Waiting for the discarded changes to close the table editor");
     }
 
     public boolean isInView() {
