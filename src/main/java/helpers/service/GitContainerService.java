@@ -51,6 +51,7 @@ public class GitContainerService {
     private final Map<String, byte[]> replacedFiles = new LinkedHashMap<>();
     private String externalLfsUrl;
     private boolean archived;
+    private String protectedBranch;
     private String owner = DEFAULT_OWNER;
     private String ownerPassword = OWNER_PASSWORD;
     private GenericContainer<?> container;
@@ -91,6 +92,11 @@ public class GitContainerService {
         return this;
     }
 
+    public GitContainerService withProtectedBranch(String branchName) {
+        protectedBranch = branchName;
+        return this;
+    }
+
     public GitContainerService withFile(String path, byte[] content) {
         replacedFiles.put(path, content);
         return this;
@@ -124,6 +130,9 @@ public class GitContainerService {
         }
         createRepository();
         commitFixture();
+        if (protectedBranch != null) {
+            protectBranch();
+        }
         if (archived) {
             archiveRepository();
         }
@@ -221,6 +230,15 @@ public class GitContainerService {
         body.put("private", false);
         Response response = ownerRequest().body(body).post(hostBaseUrl() + "/api/v1/user/repos");
         requireStatus(response, 201, "create the repository " + repoName);
+    }
+
+    private void protectBranch() {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("rule_name", protectedBranch);
+        body.put("enable_push", false);
+        Response response = ownerRequest().body(body)
+                .post(hostBaseUrl() + "/api/v1/repos/" + owner + "/" + repoName + "/branch_protections");
+        requireStatus(response, 201, "protect the branch " + protectedBranch + " in " + repoName);
     }
 
     private void archiveRepository() {
