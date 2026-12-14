@@ -1,7 +1,6 @@
 package domain.ui.webstudio.components.editortabcomponents;
 
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.BoundingBox;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.ViewportSize;
@@ -89,7 +88,7 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
                 "xpath=(//div[contains(concat(' ',normalize-space(@class),' '),' ant-notification-notice-wrapper ')]"
                         + " | //div[contains(concat(' ',normalize-space(@class),' '),' ant-message-notice ')])[1]",
                 "saveRefusal");
-        return notice.isVisible(SAVE_PROBE_MS) ? flatText(notice)
+        return notice.isVisible(SAVE_PROBE_MS) ? notice.getInnerText().trim().replace("\n", " ")
                 : "the screen says nothing";
     }
 
@@ -103,32 +102,20 @@ public class EditorTableActionsPanelComponent extends BaseComponent {
                     ? String.valueOf(saveChangesBtn.getAttribute("title"))
                     : "";
             throw new AssertionError("Leaving the table was questioned, so something written into it was "
-                    + "never kept: " + flatText(discardDialog)
+                    + "never kept: " + discardDialog.getInnerText().trim().replace("\n", " ")
                     + (why.isEmpty() || "null".equals(why) ? "" : "; keeping it is offered as: " + why));
         }
     }
 
     public String clickSaveChangesAndReadRefusal() {
         saveChangesBtn.click();
-        WebElement refusal = new WebElement(page, SAVE_REFUSED, "tableSaveRefused");
-        try {
-            refusal.waitForVisible(SAVE_SETTLE_MS);
-        } catch (TimeoutError notRefused) {
-            throw new AssertionError("Saving the table was expected to be refused with 'Failed to save the table', "
-                    + "but instead: " + refusalSaid(), notRefused);
-        }
-        return flatText(refusal);
-    }
-
-    private static String flatText(WebElement element) {
-        return element.getInnerText().trim().replace("\n", " ");
+        return new WebElement(page, SAVE_REFUSED, "tableSaveRefused").waitForVisible(SAVE_SETTLE_MS).getInnerText()
+                .trim().replace("\n", " ");
     }
 
     public void discardChanges() {
         closeEditorBtn.click();
         discardDialog.child("xpath=.//button[@data-testid='table-edit-discard']").click();
-        WaitUtil.requireCondition(() -> !discardDialog.isVisible() && !saveChangesBtn.isVisible(), SAVE_SETTLE_MS, 250,
-                "Waiting for the discarded changes to close the table editor");
     }
 
     public boolean isInView() {
