@@ -15,11 +15,13 @@ public class SyncUpdatesDialogComponent extends BaseComponent {
     private static final String SCOPE_PROJECT = MODAL_ROOT + "//div[@data-testid='merge-scope-project']";
     private static final String CHANGED_IN_BOTH = SCOPE_PROJECT + "//*[@data-testid='merge-scope-changed-in-both-file']";
     private static final long SCOPE_SHOWN_MS = 15000;
+    private static final long ERROR_SHOWN_MS = 30000;
 
     private WebElement modalTitle;
     private WebElement receiveBtn;
     private WebElement sendBtn;
     private WebElement closeBtn;
+    private WebElement errorAlert;
 
     public SyncUpdatesDialogComponent() {
         super(DriverPool.getPage());
@@ -35,6 +37,8 @@ public class SyncUpdatesDialogComponent extends BaseComponent {
                 "xpath=" + MODAL_ROOT + "//button[.//span[normalize-space()='Send your updates'] or normalize-space()='Send your updates']", "syncSendBtn");
         closeBtn = new WebElement(DriverPool.getPage(),
                 "xpath=" + MODAL_ROOT + "//button[contains(@class,'ant-modal-close')]", "syncCloseBtn");
+        errorAlert = new WebElement(DriverPool.getPage(),
+                "xpath=" + MODAL_ROOT + "//div[contains(@class,'ant-alert-error')]", "syncErrorAlert");
     }
 
     public SyncUpdatesDialogComponent waitForVisible() {
@@ -158,6 +162,10 @@ public class SyncUpdatesDialogComponent extends BaseComponent {
 
     public void clickSend() {
         sendBtn.click();
+    }
+
+    public String waitForErrorMessage() {
+        return errorAlert.waitForVisible(ERROR_SHOWN_MS).getInnerText().replaceAll("\\s+", " ").trim();
     }
 
     public void close() {
