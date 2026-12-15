@@ -29,7 +29,7 @@ public class ProjectFilesTabComponent extends BaseComponent {
     private static final String CLOSED_ROW = TREE + "//div[contains(@class,'ant-tree-treenode-switcher-close')]";
     private static final String NODE_BY_NAME = TREE + "//span[starts-with(@data-testid,'tree-file-%1$s-') "
             + "or starts-with(@data-testid,'tree-folder-%1$s-')][span[1][normalize-space()='%2$s']]";
-    private static final String PREVIEW_OF_FILE = "//*[@data-testid='file-preview'][./div[1]/span[1][normalize-space()='%s']]";
+    private static final String PREVIEW_OF_FILE = "//*[@data-testid='file-preview'][./div/span[normalize-space()='%s']]";
 
     private final WebElement tree;
     private final WebElement shownTooltip;
