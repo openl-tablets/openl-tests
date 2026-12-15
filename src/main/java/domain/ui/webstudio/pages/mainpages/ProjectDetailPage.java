@@ -893,6 +893,18 @@ public class ProjectDetailPage extends BasePage {
         return this;
     }
 
+    public ProjectDetailPage createTextFile(String fileName) {
+        openFilesTab();
+        files.createTextFile(fileName);
+        return this;
+    }
+
+    public ProjectDetailPage writeFileText(String filePath, String text) {
+        openFilesTab();
+        files.writeFileText(filePath, text);
+        return this;
+    }
+
     public boolean isFolderPresent(String folderName) {
         openFilesTab();
         return files.isNodePresent(folderName);

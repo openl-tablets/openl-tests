@@ -3,9 +3,11 @@ package domain.api;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.http.Method;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -37,16 +39,35 @@ public class StudioMcpMethod extends ApiBaseMethod {
                 .jsonPath().getList("result.tools.name");
     }
 
+    public String callTool(String personalAccessToken, String toolName, Map<String, Object> arguments) {
+        JsonPath answer = call(withToken(personalAccessToken).header("Mcp-Name", toolName), "tools/call",
+                Map.of("name", toolName, "arguments", arguments)).then().statusCode(200).extract().jsonPath();
+        if (answer.get("error") != null) {
+            throw new IllegalStateException("The MCP server refused " + toolName + ": " + answer.getMap("error"));
+        }
+        List<String> texts = answer.getList("result.content.text");
+        if (texts == null || Boolean.TRUE.equals(answer.get("result.isError"))) {
+            throw new IllegalStateException("The MCP tool " + toolName + " answered an error: " + texts);
+        }
+        return String.join("\n", texts);
+    }
+
     private RequestSpecification withToken(String personalAccessToken) {
         return RestAssured.given().header("Authorization", "Token " + personalAccessToken);
     }
 
     private Response call(RequestSpecification specification, String method) {
+        return call(specification, method, Map.of());
+    }
+
+    private Response call(RequestSpecification specification, String method, Map<String, Object> params) {
+        Map<String, Object> allParams = new HashMap<>(params);
+        allParams.put("_meta", META);
         Map<String, Object> body = Map.of(
                 "jsonrpc", "2.0",
                 "id", 1,
                 "method", method,
-                "params", Map.of("_meta", META));
+                "params", allParams);
         specification.contentType(ContentType.JSON)
                 .accept("application/json, text/event-stream")
                 .header("MCP-Protocol-Version", PROTOCOL_VERSION)
