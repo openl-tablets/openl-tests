@@ -7,6 +7,8 @@ import domain.ui.webstudio.components.BaseComponent;
 import helpers.utils.WaitUtil;
 import lombok.Getter;
 
+import java.util.List;
+
 public class SettingsMenuComponent extends BaseComponent {
 
     private static final int ALL_TESTS_ON_A_PAGE = -1;
@@ -25,6 +27,8 @@ public class SettingsMenuComponent extends BaseComponent {
     private WebElement switchTemplate;
     private WebElement testsPerPageTitle;
     private WebElement testsPerPageOptionTemplate;
+    private WebElement showHiddenFilesLabel;
+    private WebElement showHiddenFilesTooltipLines;
 
     public SettingsMenuComponent() {
         super(DriverPool.getPage());
@@ -40,6 +44,11 @@ public class SettingsMenuComponent extends BaseComponent {
                 "Tests Per Page Submenu");
         testsPerPageOptionTemplate = new WebElement(page, "xpath=//ul[contains(concat(' ',normalize-space(@class),' '),' ant-dropdown-menu-sub ')]"
                 + "//li[@role='menuitem'][normalize-space(.)='%s']", "Tests Per Page Option");
+        showHiddenFilesLabel = new WebElement(page, "xpath=" + MENU
+                + "//li[@role='menuitem'][.//button[@data-testid='settings-showHiddenFiles']]//span[not(*)][normalize-space()='Show All Files']",
+                "Show All Files Label");
+        showHiddenFilesTooltipLines = new WebElement(page, "xpath=//*[@data-testid='settings-showHiddenFiles-files']",
+                "Show All Files Tooltip");
     }
 
     private void open() {
@@ -87,6 +96,18 @@ public class SettingsMenuComponent extends BaseComponent {
         }
         close();
         return this;
+    }
+
+    public List<String> getShowHiddenFilesTooltipLines() {
+        open();
+        try {
+            showHiddenFilesLabel.hover();
+            showHiddenFilesTooltipLines.waitForVisible(MENU_TIMEOUT_MS);
+            return showHiddenFilesTooltipLines.getLocator().locator("xpath=./div").allInnerTexts();
+        } finally {
+            close();
+            showHiddenFilesTooltipLines.waitForHidden(MENU_TIMEOUT_MS);
+        }
     }
 
     public int getTestsPerPage() {
