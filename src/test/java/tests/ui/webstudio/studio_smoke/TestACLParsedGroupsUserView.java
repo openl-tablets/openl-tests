@@ -1,6 +1,7 @@
 package tests.ui.webstudio.studio_smoke;
 
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
@@ -13,21 +14,17 @@ import helpers.utils.StringUtil;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestACLParsedGroupsUserView extends BaseTest {
-
-    // BRD FR3.5: Successfully parsed and applied group permissions must be
-    // visually indicated in the user profile Access Management view.
-    // This test verifies that assigned roles are correctly displayed
-    // in the Admin → Users → Edit User form.
 
     @Test
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Verify assigned roles are displayed in user edit form — Design repo role")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testDesignRepoRolesVisibleInUserEditForm() {
-        // ============ Admin setup: create project and users with different roles ============
         WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -35,7 +32,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .navigateToAdministration()
                 .navigateToUsersPage();
 
-        // Create user with Manager role
         String managerUser = StringUtil.generateUniqueName("mgr_view");
         usersComponent.clickAddUser()
                 .setUsername(managerUser)
@@ -48,7 +44,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .setRole(0, "Manager")
                 .saveUser();
 
-        // Create user with Contributor role
         String contributorUser = StringUtil.generateUniqueName("contrib_view");
         usersComponent.clickAddUser()
                 .setUsername(contributorUser)
@@ -61,7 +56,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .setRole(0, "Contributor")
                 .saveUser();
 
-        // Create user with Viewer role
         String viewerUser = StringUtil.generateUniqueName("viewer_view");
         usersComponent.clickAddUser()
                 .setUsername(viewerUser)
@@ -74,9 +68,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .setRole(0, "Viewer")
                 .saveUser();
 
-        // ============ Verify roles are persisted and visible when reopening edit form ============
-
-        // Check Manager
         usersComponent.clickEditUser(managerUser);
         assertThat(usersComponent.getRoleRepository(0))
                 .as("Manager user should have Design repository assigned")
@@ -86,7 +77,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .isEqualTo("Manager");
         usersComponent.cancelUser();
 
-        // Check Contributor
         usersComponent.clickEditUser(contributorUser);
         assertThat(usersComponent.getRoleRepository(0))
                 .as("Contributor user should have Design repository assigned")
@@ -96,7 +86,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .isEqualTo("Contributor");
         usersComponent.cancelUser();
 
-        // Check Viewer
         usersComponent.clickEditUser(viewerUser);
         assertThat(usersComponent.getRoleRepository(0))
                 .as("Viewer user should have Design repository assigned")
@@ -111,8 +100,8 @@ public class TestACLParsedGroupsUserView extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Verify project-level roles are displayed in user edit form")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testProjectLevelRolesVisibleInUserEditForm() {
-        // ============ Admin setup ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -120,7 +109,6 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .navigateToAdministration()
                 .navigateToUsersPage();
 
-        // Create user with project-level Contributor role
         String username = StringUtil.generateUniqueName("projrole_view");
         usersComponent.clickAddUser()
                 .setUsername(username)
@@ -134,11 +122,9 @@ public class TestACLParsedGroupsUserView extends BaseTest {
                 .setProjectRole(0, "Contributor")
                 .saveUser();
 
-        // ============ Verify project-level role is persisted ============
         usersComponent.clickEditUser(username);
         usersComponent.clickProjectsTab();
 
-        // Verify project role is displayed using the project selector template
         String projectValue = DriverPool.getPage()
                 .locator("xpath=//input[@id='projects_0_id']/..").getAttribute("title");
         String roleValue = DriverPool.getPage()

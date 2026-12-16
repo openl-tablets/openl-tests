@@ -2,6 +2,7 @@ package tests.ui.webstudio.repository;
 
 import configuration.annotations.AppContainerConfig;
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.appcontainer.AppContainerStartParameters;
 import configuration.driver.DriverPool;
@@ -19,6 +20,7 @@ import helpers.service.WorkflowService;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestCopyProjectToOtherRepositoryUi extends BaseTest {
@@ -36,6 +38,7 @@ public class TestCopyProjectToOtherRepositoryUi extends BaseTest {
             + "with 'Cannot copy the project: null' (EPBDS-13668; EPBDS-13866 is covered with these nearest current roles "
             + "and shows the same symptom).")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testCopyProjectIntoEmptyRepositoryAsViewerAndContributor() {
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, SOURCE_PROJECT_TEMPLATE);
         EditorPage editorPage = new EditorPage();

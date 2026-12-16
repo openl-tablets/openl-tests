@@ -1,6 +1,7 @@
 package tests.ui.webstudio.studio_smoke;
 
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
@@ -23,6 +24,7 @@ import tests.BaseTest;
 
 import java.util.List;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestACLContributorRole extends BaseTest {
@@ -31,10 +33,10 @@ public class TestACLContributorRole extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Contributor role on repository level — verify V+C+E+D permissions, no Manage, no Deploy")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testACLContributorRoleOnRepositoryLevel() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create project and contributor user ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -47,39 +49,32 @@ public class TestACLContributorRole extends BaseTest {
                 .setPassword("contributor")
                 .saveUser();
 
-        // Assign Contributor role on Design repository
         usersComponent.clickEditUser("contributor")
                 .clickAddRoleBtn()
                 .setRoleRepository(0, "Design")
                 .setRole(0, "Contributor")
                 .saveUser();
 
-        // Verify role was saved
         usersComponent.clickEditUser("contributor");
         assertThat(usersComponent.getRole(0)).as("Role should be saved as Contributor").isEqualTo("Contributor");
         usersComponent.cancelUser();
 
-        // ============ Login as contributor user ============
         editorPage.openUserMenu().signOut();
         UserData contributorUser = new UserData("contributor", "contributor");
         editorPage = loginService.login(contributorUser);
 
-        // ============ Verify project is visible (V permission) ============
         RepositoryPage repositoryPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
         List<String> visibleProjects = repositoryPage.getAllVisibleProjectsInTable();
         assertThat(visibleProjects)
                 .as("Contributor should see project with assigned Contributor role")
                 .contains(projectName);
 
-        // ============ Verify Contributor's React row actions (Copy+Export+Delete, no Deploy/Save) ============
         List<String> contributorActions = repositoryPage.getProjectActionLabels(projectName);
         assertThat(contributorActions)
                 .as("Contributor should see Copy/Export/Delete (C+V+D), not Deploy/Save. Actual: %s", contributorActions)
                 .contains("Copy", "Export", "Delete")
                 .doesNotContain("Deploy", "Save");
 
-        // ============ Verify Contributor CAN edit tables in Editor (E permission) ============
-        // A freshly-logged-in user has the project CLOSED in their workspace, so open it before the editor.
         repositoryPage.openProject(projectName);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent()
@@ -98,10 +93,10 @@ public class TestACLContributorRole extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Contributor vs Viewer comparison — Contributor has Edit+Delete+Copy, Viewer has Export only")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testACLContributorVsViewerComparison() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create project and two users ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -109,7 +104,6 @@ public class TestACLContributorRole extends BaseTest {
                 .navigateToAdministration()
                 .navigateToUsersPage();
 
-        // Create contributor_cmp user
         String contributorUsername = StringUtil.generateUniqueName("contributor");
         usersComponent.clickAddUser()
                 .setUsername(contributorUsername)
@@ -122,7 +116,6 @@ public class TestACLContributorRole extends BaseTest {
                 .setRole(0, "Contributor")
                 .saveUser();
 
-        // Create viewer_cmp user
         String viewerUsername = StringUtil.generateUniqueName("viewer");
         usersComponent.clickAddUser()
                 .setUsername(viewerUsername)
@@ -135,7 +128,6 @@ public class TestACLContributorRole extends BaseTest {
                 .setRole(0, "Viewer")
                 .saveUser();
 
-        // ============ Check Contributor permissions ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(contributorUsername, contributorUsername));
         RepositoryPage repositoryPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
@@ -152,7 +144,6 @@ public class TestACLContributorRole extends BaseTest {
                 .contains("Copy", "Delete", "Export")
                 .doesNotContain("Deploy");
 
-        // Verify Contributor CAN edit in Editor
         repositoryPage.openProject(projectName);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(projectName, "Bank Rating");
@@ -164,7 +155,6 @@ public class TestACLContributorRole extends BaseTest {
 
         editorPage.openUserMenu().signOut();
 
-        // ============ Check Viewer permissions ============
         editorPage = loginService.login(new UserData(viewerUsername, viewerUsername));
         repositoryPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
 
@@ -180,7 +170,6 @@ public class TestACLContributorRole extends BaseTest {
                 .contains("Export")
                 .doesNotContain("Copy", "Delete", "Deploy");
 
-        // Verify Viewer CANNOT edit in Editor
         repositoryPage.openProject(projectName);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(projectName, "Bank Rating");
@@ -195,10 +184,10 @@ public class TestACLContributorRole extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Contributor role on project level — access scoped to permitted project only")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testACLContributorRoleOnProjectLevel() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create two projects ============
         EditorPage editorPage = loginService.login(UserService.getUser(User.ADMIN));
         RepositoryPage adminRepoPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
 
@@ -212,7 +201,6 @@ public class TestACLContributorRole extends BaseTest {
         String project2Name = StringUtil.generateUniqueName("ContribProject2");
         adminRepoPage.createProject(CreateNewProjectComponent.TabName.TEMPLATE, project2Name, "Sample Project");
 
-        // ============ Create contributor user and assign project-level Contributor role ============
         UsersPageComponent usersComponent = editorPage.openUserMenu()
                 .navigateToAdministration()
                 .navigateToUsersPage();
@@ -223,7 +211,6 @@ public class TestACLContributorRole extends BaseTest {
                 .setPassword(username)
                 .saveUser();
 
-        // Assign Contributor role only on project1 (not project2)
         usersComponent.clickEditUser(username)
                 .clickProjectsTab()
                 .clickAddRoleBtn()
@@ -231,7 +218,6 @@ public class TestACLContributorRole extends BaseTest {
                 .setProjectRole(0, "Contributor")
                 .saveUser();
 
-        // ============ Login as user and verify scoped access ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
         RepositoryPage repositoryPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
@@ -244,17 +230,12 @@ public class TestACLContributorRole extends BaseTest {
                 .as("User should NOT see project2 (no role assigned)")
                 .doesNotContain(project2Name);
 
-        // Verify project-level Contributor's React row actions. A PROJECT-level Contributor gets only
-        // A project-scoped role may branch the project, and 6.4.0 gates Copy on either canCopy OR
-        // canManageBranches (the Copy dialog does both), so Copy/Sync/Compare/Open Revision are offered.
-        // Deleting the project and deploying it stay repo-level and are not.
         List<String> projActions = repositoryPage.getProjectActionLabels(project1Name);
         assertThat(projActions)
                 .as("Project-level Contributor: Export visible, no Delete/Deploy. Actual: %s", projActions)
                 .contains("Export")
                 .doesNotContain("Delete", "Deploy");
 
-        // Verify Contributor CAN edit in Editor
         repositoryPage.openProject(project1Name);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent().selectModule(project1Name, "Bank Rating");

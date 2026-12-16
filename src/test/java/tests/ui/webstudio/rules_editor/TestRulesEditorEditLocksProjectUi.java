@@ -2,6 +2,7 @@ package tests.ui.webstudio.rules_editor;
 
 import configuration.annotations.AppContainerConfig;
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.appcontainer.AppContainerStartParameters;
 import configuration.driver.DriverPool;
@@ -19,6 +20,7 @@ import helpers.service.WorkflowService;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static domain.ui.webstudio.components.editortabcomponents.leftmenu.TableTypeFolders.DECISION;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -35,6 +37,7 @@ public class TestRulesEditorEditLocksProjectUi extends BaseTest {
             + "offered Edit on the same table before, sees it read-only while the first user edits, and the first "
             + "user's Save succeeds instead of being refused as locked by the other user.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void editLocksTheProjectForAnotherUser() {
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, TUTORIAL_1);
         EditorPage editorPage = new EditorPage();

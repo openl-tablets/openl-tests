@@ -43,9 +43,9 @@ public class TestDeploymentWorkspaceUi extends BaseTest {
 
     @Test
     @TestCaseId("IPBQA-33013")
-    @Description("EPBDS-16403: a well-formed deployment id that names no existing deployment must land on the "
-            + "application 404 page rather than a broken detail screen, and the Deployments list must keep "
-            + "working afterwards.")
+    @Description("EPBDS-16403: a well-formed deployment id that names no existing deployment must say in place "
+            + "that the deployment is not found rather than show a broken detail screen, offer the way back to "
+            + "the Deployments list, and the list must keep working afterwards.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEPLOY_STUDIO_PARAMS)
     public void testUnknownDeploymentIdShowsNotFoundPage() {
         new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
@@ -58,16 +58,19 @@ public class TestDeploymentWorkspaceUi extends BaseTest {
                 .encodeToString(UNKNOWN_DEPLOYMENT.getBytes(StandardCharsets.UTF_8));
         DeploymentWorkspacePage workspace = new DeploymentWorkspacePage().openById(unknownId);
 
-        assertThat(workspace.isNotFoundPageShown(10000))
-                .as("An unknown deployment id must render the application 404 page")
+        assertThat(workspace.isMissingDeploymentShown(10000))
+                .as("An unknown deployment id must say in place that the deployment is not found")
                 .isTrue();
-        assertThat(workspace.isNotFoundHomeButtonShown(5000))
-                .as("The 404 page must offer a way back to the application")
+        assertThat(workspace.getMissingDeploymentText())
+                .as("The message for an unknown deployment id")
+                .contains("Deployment not found.");
+        assertThat(workspace.isBackToDeploymentsShown(5000))
+                .as("The message must offer the way back to the Deployments list")
                 .isTrue();
 
-        deployments = new DeploymentsHomePage().open();
+        deployments = workspace.backToDeployments();
         assertThat(deployments.isEmptyShown(10000))
-                .as("The Deployments list must keep working after the 404")
+                .as("The Deployments list must keep working after the unknown deployment id")
                 .isTrue();
     }
 }

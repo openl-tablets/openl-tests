@@ -2,6 +2,7 @@ package tests.ui.webstudio.rules_editor;
 
 import configuration.annotations.AppContainerConfig;
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.appcontainer.AppContainerStartParameters;
 import configuration.driver.DriverPool;
@@ -27,6 +28,7 @@ import java.util.function.IntPredicate;
 import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
@@ -62,6 +64,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
             + "read gives the table at this save the look a Reformat gives: a step of a SpreadsheetResult marked *, "
             + "in a column or in a row, and a condition and a return of a Rules table changing places at one save.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void roleChangingEditTakesTheLookOfReformatAtThisSave() {
         EditorPage editorPage = openWorkbookAsNewAuthor(true);
         Looks looks = saveAndReformat(editorPage, ROLE_CHANGING_EDITS);
@@ -89,6 +92,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
             + "a SmartRules table whose column turns from a condition into a return, and a Data table given keys, "
             + "look to their last row as after a Reformat.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void bigTablesTakeTheLookOfReformatToTheirLastRow() {
         EditorPage editorPage = openWorkbookAsNewAuthor(true);
 
@@ -113,6 +117,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
     @Description("EPBDS-17222: a Rules, SmartRules, SimpleRules, SmartLookup, SimpleLookup, Spreadsheet, Test or Data "
             + "table created in the Create Table window looks after its first save as after a Reformat.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void createdTableTakesTheLookOfReformatAtItsFirstSave() {
         EditorPage editorPage = openWorkbookAsNewAuthor(true);
 
@@ -136,6 +141,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
     @Description("EPBDS-17222: a table copied right after a save of its workbook takes the style of the table it is "
             + "copied from and the look a Reformat gives.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void copiedTableTakesTheLookOfReformat() {
         EditorPage editorPage = openWorkbookAsNewAuthor(true);
 
@@ -161,6 +167,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
     @Description("EPBDS-17222 out of scope: an edit of a Method, Constants or Properties table changes no look in "
             + "the file, and the table still looks as after a Reformat.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void editOfMethodConstantsOrPropertiesKeepsTheLook() {
         EditorPage editorPage = openWorkbookAsNewAuthor(true);
         Looks looks = saveAndReformat(editorPage, EDITS_KEEPING_THE_LOOK);
@@ -178,6 +185,7 @@ public class TestFormatOnSaveCompiledRolesUi extends BaseTest {
     @Description("EPBDS-17222: with Format tables on save turned off, the save of a step marked * leaves the look "
             + "of the table as it was, and only a Reformat makes the step bold.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void editKeepsItsLookWithFormatTablesOnSaveOff() {
         EditorPage editorPage = openWorkbookAsNewAuthor(false);
         TableEdit markedStep = new TableEdit("Quote", new CellEdit(3, 1, "Doubled*"));

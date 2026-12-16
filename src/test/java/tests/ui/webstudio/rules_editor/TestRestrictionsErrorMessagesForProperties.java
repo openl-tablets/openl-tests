@@ -28,10 +28,13 @@ import static domain.ui.webstudio.components.editortabcomponents.leftmenu.TableT
 public class TestRestrictionsErrorMessagesForProperties extends BaseTest {
 
     private static final String PROJECT_NAME = "TestRestrictionsErrorMessagesForProperties";
+    private static final String ENVIRONMENT_PROPERTIES_IGNORED =
+            "Properties are not supported in an Environment table and are ignored.";
 
     @Test
     @TestCaseId("IPBQA-23780")
-    @Description("Rules Editor - Verify restrictions error messages for properties in different table types")
+    @Description("Rules Editor - Verify restrictions error messages for properties in different table types, "
+            + "and that the properties of an Environment table are ignored with a warning instead of errors")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
     public void testRestrictionsErrorMessagesForProperties() {
         LoginService loginService = new LoginService(DriverPool.getPage());
@@ -68,6 +71,18 @@ public class TestRestrictionsErrorMessagesForProperties extends BaseTest {
                         .isTrue();
             }
         }
+
+        editorPage.getEditorLeftRulesTreeComponent()
+                .setViewFilter(EditorLeftRulesTreeComponent.FilterOptions.BY_TYPE)
+                .expandFolderInTree(CONFIGURATION)
+                .selectItemInFolder(CONFIGURATION, "Environment");
+
+        assertThat(editorPage.getProblemsPanelComponent().isWarningPresent(ENVIRONMENT_PROPERTIES_IGNORED))
+                .as("The properties of the Environment table must be ignored with a warning")
+                .isTrue();
+        assertThat(editorPage.getProblemsPanelComponent().getAllErrors())
+                .as("No property of the Environment table may be reported as an error")
+                .noneMatch(error -> error.contains("in 'Environment' table"));
     }
 
     private Map<List<String>, String[]> getTableTypeWithErrorMessagesMap() {
@@ -177,19 +192,6 @@ public class TestRestrictionsErrorMessagesForProperties extends BaseTest {
                 "Property 'precision' cannot be defined in 'Method' table",
                 "Property 'datatypePackage' cannot be defined in 'Method' table",
                 "Property 'autoType' cannot be defined in 'Method' table"
-        });
-
-        testData.put(Arrays.asList(CONFIGURATION, "Environment"), new String[]{
-                "Property 'validateDT' cannot be defined in 'Environment' table",
-                "Property 'failOnMiss' cannot be defined in 'Environment' table",
-                "Property 'scope' cannot be defined in 'Environment' table",
-                "Property 'origin' cannot be defined in 'Environment' table",
-                "Property 'precision' cannot be defined in 'Environment' table",
-                "Property 'autoType' cannot be defined in 'Environment' table",
-                "Property 'datatypePackage' cannot be defined in 'Environment' table",
-                "Property 'active' cannot be defined in 'Environment' table",
-                "Property 'id' cannot be defined in 'Environment' table",
-                "Property 'version' cannot be defined in 'Environment' table"
         });
 
         return testData;

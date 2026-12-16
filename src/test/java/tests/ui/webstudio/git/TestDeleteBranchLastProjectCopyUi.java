@@ -1,6 +1,7 @@
 package tests.ui.webstudio.git;
 
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
@@ -18,6 +19,7 @@ import helpers.utils.WaitUtil;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestDeleteBranchLastProjectCopyUi extends BaseTest {
@@ -39,6 +41,7 @@ public class TestDeleteBranchLastProjectCopyUi extends BaseTest {
             + "branch together with the project while other projects survive. "
             + "EPBDS-16938 The access granted on the project does not pass to a new project created later with the same name.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testDeletingLastProjectBranchWarnsAndDeletesTheProject() {
         String anchorProject = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Sample Project");
         assertThat(new RepositoryProjectsMethod()

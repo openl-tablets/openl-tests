@@ -2,6 +2,7 @@ package tests.ui.webstudio.studio_smoke;
 
 import configuration.annotations.AppContainerConfig;
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.appcontainer.AppContainerStartParameters;
 import configuration.driver.DriverPool;
@@ -18,6 +19,7 @@ import tests.BaseTest;
 
 import java.util.List;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestStudioMcpServerUi extends BaseTest {
@@ -34,6 +36,7 @@ public class TestStudioMcpServerUi extends BaseTest {
             + "user names the version Studio publishes without sign-in and offers the tools that timed out with "
             + "OpenL MCP 1.2.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void newUserTokenReachesTheMcpServerBuiltIntoStudio() {
         String studioVersion = GetApplicationInfoMethod.restPublic().getOpenLVersion();
         assertThat(studioVersion)

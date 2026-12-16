@@ -1,6 +1,7 @@
 package tests.ui.webstudio.studio_smoke;
 
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
@@ -19,21 +20,19 @@ import helpers.utils.WaitUtil;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestACLRunBenchmarkSystemAction extends BaseTest {
-
-    // BRD TR2: Run and Benchmark are system actions — NOT permissions.
-    // They must be available for ALL users regardless of their role.
 
     @Test
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Run and Benchmark buttons visible for Viewer — system actions available to all users (BRD TR2)")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testRunAndBenchmarkVisibleForViewer() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create project and Viewer user ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -47,18 +46,15 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 .setPassword(username)
                 .saveUser();
 
-        // Assign Viewer role — minimum access level
         usersComponent.clickEditUser(username)
                 .clickAddRoleBtn()
                 .setRoleRepository(0, "Design")
                 .setRole(0, "Viewer")
                 .saveUser();
 
-        // ============ Login as Viewer ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
 
-        // ============ Open project and navigate to a rules table ============
         RepositoryPage repositoryPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
 
         WaitUtil.waitForCondition(
@@ -66,7 +62,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 10000, 500, "Waiting for project to appear for viewer"
         );
 
-        // A freshly-logged-in user has the project CLOSED in their workspace — open it so the editor tree shows it.
         repositoryPage.openProject(projectName);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent()
@@ -75,7 +70,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 .expandFolderInTree("Algorithm Tests")
                 .selectItemInFolder("Algorithm Tests", "BankRatingTest");
 
-        // ============ Verify Run and Benchmark are visible for Viewer ============
         EditorToolbarPanelComponent toolbar = editorPage.getEditorToolbarPanelComponent();
 
         assertThat(toolbar.isRunButtonVisible())
@@ -85,7 +79,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 .as("Viewer should see Benchmark button — Benchmark is a system action available to ALL users (BRD TR2)")
                 .isTrue();
 
-        // Verify Edit table is NOT visible (confirms Viewer has read-only, not broken environment)
         assertThat(toolbar.getEditTableBtn().isVisible(1000))
                 .as("Viewer should NOT see Edit button — confirms this is a genuine Viewer context")
                 .isFalse();
@@ -95,10 +88,10 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Run and Benchmark visible for Contributor — system actions available to all users (BRD TR2)")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testRunAndBenchmarkVisibleForContributor() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create project and Contributor user ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -118,7 +111,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 .setRole(0, "Contributor")
                 .saveUser();
 
-        // ============ Login as Contributor ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
 
@@ -129,7 +121,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 10000, 500, "Waiting for project to appear for contributor"
         );
 
-        // A freshly-logged-in user has the project CLOSED in their workspace — open it so the editor tree shows it.
         repositoryPage.openProject(projectName);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent()
@@ -146,7 +137,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
         assertThat(toolbar.isBenchmarkButtonVisible())
                 .as("Contributor should see Benchmark button (system action, available to all users)")
                 .isTrue();
-        // Contributor also has Edit
         assertThat(toolbar.getEditTableBtn().isVisible(2000))
                 .as("Contributor should also see Edit button (E permission)")
                 .isTrue();
@@ -156,10 +146,10 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Run and Benchmark visible for Manager — system actions available to all users (BRD TR2)")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testRunAndBenchmarkVisibleForManager() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create project and Manager user ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -179,7 +169,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 .setRole(0, "Manager")
                 .saveUser();
 
-        // ============ Login as Manager ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
 
@@ -190,7 +179,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
                 10000, 500, "Waiting for project to appear for manager"
         );
 
-        // A freshly-logged-in user has the project CLOSED in their workspace — open it so the editor tree shows it.
         repositoryPage.openProject(projectName);
         editorPage = new EditorPage();
         editorPage.getEditorLeftProjectModuleSelectorComponent()
@@ -207,7 +195,6 @@ public class TestACLRunBenchmarkSystemAction extends BaseTest {
         assertThat(toolbar.isBenchmarkButtonVisible())
                 .as("Manager should see Benchmark button (system action, available to all users)")
                 .isTrue();
-        // Manager also has Edit
         assertThat(toolbar.getEditTableBtn().isVisible(2000))
                 .as("Manager should also see Edit button (E permission)")
                 .isTrue();

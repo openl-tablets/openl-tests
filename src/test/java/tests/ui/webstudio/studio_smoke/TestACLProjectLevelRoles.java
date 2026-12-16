@@ -1,6 +1,7 @@
 package tests.ui.webstudio.studio_smoke;
 
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.annotations.AppContainerConfig;
 import configuration.appcontainer.AppContainerStartParameters;
@@ -26,6 +27,7 @@ import tests.BaseTest;
 
 import java.util.List;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
@@ -39,6 +41,7 @@ public class TestACLProjectLevelRoles extends BaseTest {
             + "The Username field of the Add access dialog on the Management tab of a project hints at a username, not at an email address (EPBDS-16598). "
             + "When the admin removes the project role of a user who has the project open, the project disappears from the user's list (EPBDS-14474)")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testACLProjectLevelRoles() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
@@ -257,6 +260,7 @@ public class TestACLProjectLevelRoles extends BaseTest {
     @Description("A Manager of a project grants another user a role on it from the Management tab, changes the role, and revokes it: "
             + "the user sees the project with the actions of the granted role and no longer sees it once the role is revoked (EPBDS-15723)")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testManagerGrantsChangesAndRevokesAccessToAnotherUser() {
         LoginService loginService = new LoginService(DriverPool.getPage());
         EditorPage editorPage = loginService.login(UserService.getUser(User.ADMIN));

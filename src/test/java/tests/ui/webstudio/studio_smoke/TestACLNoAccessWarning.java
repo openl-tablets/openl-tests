@@ -1,6 +1,7 @@
 package tests.ui.webstudio.studio_smoke;
 
 import configuration.annotations.Description;
+import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import com.microsoft.playwright.Locator;
 import configuration.annotations.AppContainerConfig;
@@ -20,21 +21,19 @@ import helpers.utils.WaitUtil;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import static domain.ui.webstudio.components.admincomponents.UsersPageComponent.SAVED_USER_DRAWER_STAYS_OPEN;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestACLNoAccessWarning extends BaseTest {
-
-    // BRD Use Case 1, Alternate Flow 1: If no group matches template,
-    // user sees warning that they have no rights to view any resources.
 
     @Test
     @TestCaseId("EPBDS-15712")
     @Description("ACL: User with no roles sees no projects and no Create Project link in Repository")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testNoAccessUserSeesEmptyRepositoryAndNoCreateLink() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup: create project and user with NO roles ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -47,13 +46,10 @@ public class TestACLNoAccessWarning extends BaseTest {
                 .setUsername(username)
                 .setPassword(username)
                 .saveUser();
-        // No role assigned — user has zero access
 
-        // ============ Login as no-roles user ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
 
-        // ============ STEP 1: Verify Repository tab — no projects, no Create Project link ============
         RepositoryPage repositoryPage = editorPage.getTabSwitcherComponent()
                 .selectTab(TabSwitcherComponent.TabName.REPOSITORY);
 
@@ -63,20 +59,16 @@ public class TestACLNoAccessWarning extends BaseTest {
                 .as("User with no roles should see no projects in Repository")
                 .isEmpty();
 
-        // The screen offers to create a project only where the reader may write to a repository, so a user
-        // who may write nowhere is offered nothing.
         Locator createProjectLink = DriverPool.getPage().locator("xpath=//*[@data-testid='projects-new']");
         assertThat(createProjectLink.count())
                 .as("User with no roles should NOT see 'Create Project' link")
                 .isZero();
 
-        // ============ STEP 2: The same screen says the workspace holds nothing ============
         Locator emptyWorkspaceMessage = DriverPool.getPage().locator("xpath=//*[@data-testid='projects-empty']");
         assertThat(emptyWorkspaceMessage.isVisible())
                 .as("Editor should show the empty-workspace message for a user with no roles")
                 .isTrue();
 
-        // ============ STEP 3: Verify no Administration menu item ============
         UserSlidingRightMenuComponent userMenu = editorPage.openUserMenu();
         assertThat(userMenu.isAdministrationMenuItemVisible())
                 .as("User with no roles should NOT see Administration menu item")
@@ -87,10 +79,10 @@ public class TestACLNoAccessWarning extends BaseTest {
     @TestCaseId("EPBDS-15712")
     @Description("ACL: Warning disappears after assigning a role and re-logging in")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
+    @KnownIssue(value = "EPBDS-17421", failsWith = SAVED_USER_DRAWER_STAYS_OPEN)
     public void testWarningDisappearsAfterRoleAssignment() {
         LoginService loginService = new LoginService(DriverPool.getPage());
 
-        // ============ Admin setup ============
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Example 1 - Bank Rating");
 
         EditorPage editorPage = new EditorPage();
@@ -104,7 +96,6 @@ public class TestACLNoAccessWarning extends BaseTest {
                 .setPassword(username)
                 .saveUser();
 
-        // ============ Verify no projects as no-roles user ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
         RepositoryPage repositoryPage = editorPage.getTabSwitcherComponent()
@@ -116,7 +107,6 @@ public class TestACLNoAccessWarning extends BaseTest {
                 .as("User with no roles should see no projects initially")
                 .isEmpty();
 
-        // ============ Admin assigns Viewer role ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData("admin", "admin"));
         usersComponent = editorPage.openUserMenu()
@@ -129,7 +119,6 @@ public class TestACLNoAccessWarning extends BaseTest {
                 .setRole(0, "Viewer")
                 .saveUser();
 
-        // ============ Re-login and verify projects are now visible ============
         editorPage.openUserMenu().signOut();
         editorPage = loginService.login(new UserData(username, username));
         repositoryPage = editorPage.getTabSwitcherComponent()

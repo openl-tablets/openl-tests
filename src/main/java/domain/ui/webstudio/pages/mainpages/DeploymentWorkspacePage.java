@@ -17,8 +17,8 @@ public class DeploymentWorkspacePage extends BasePage {
     private WebElement tabs;
     private WebElement projectsTable;
     private WebElement projectRowTemplate;
-    private WebElement notFoundPage;
-    private WebElement notFoundHomeButton;
+    private WebElement missingDeployment;
+    private WebElement backToDeploymentsButton;
 
     public DeploymentWorkspacePage() {
         super();
@@ -32,11 +32,10 @@ public class DeploymentWorkspacePage extends BasePage {
         projectsTable = new WebElement(page, "xpath=//*[@data-testid='deployment-projects-table']", "deploymentProjectsTable");
         projectRowTemplate = new WebElement(page,
                 "xpath=//tr[@data-testid='deployment-project-row-%s']", "deploymentProjectRow");
-        notFoundPage = new WebElement(page,
-                "xpath=//main[contains(normalize-space(.),'404')][contains(normalize-space(.),'Page not found.')]",
-                "notFoundPage");
-        notFoundHomeButton = new WebElement(page,
-                "xpath=//button[normalize-space()='Home'] | //a[normalize-space()='Home']", "notFoundHomeButton");
+        missingDeployment = new WebElement(page, "xpath=//*[@data-testid='deployment-missing']", "missingDeployment");
+        backToDeploymentsButton = new WebElement(page,
+                "xpath=//*[@data-testid='deployment-missing']//button[normalize-space()='Back to deployments']",
+                "backToDeploymentsButton");
     }
 
     public DeploymentWorkspacePage openById(String deploymentId) {
@@ -45,12 +44,21 @@ public class DeploymentWorkspacePage extends BasePage {
         return this;
     }
 
-    public boolean isNotFoundPageShown(int timeoutInMillis) {
-        return notFoundPage.isVisible(timeoutInMillis);
+    public boolean isMissingDeploymentShown(int timeoutInMillis) {
+        return missingDeployment.isVisible(timeoutInMillis);
     }
 
-    public boolean isNotFoundHomeButtonShown(int timeoutInMillis) {
-        return notFoundHomeButton.isVisible(timeoutInMillis);
+    public String getMissingDeploymentText() {
+        return missingDeployment.getText();
+    }
+
+    public boolean isBackToDeploymentsShown(int timeoutInMillis) {
+        return backToDeploymentsButton.isVisible(timeoutInMillis);
+    }
+
+    public DeploymentsHomePage backToDeployments() {
+        backToDeploymentsButton.click();
+        return new DeploymentsHomePage();
     }
 
     public DeploymentWorkspacePage waitForLoaded() {

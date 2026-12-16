@@ -12,6 +12,9 @@ import java.util.NoSuchElementException;
 
 public class UsersPageComponent extends BaseComponent {
 
+    public static final String SAVED_USER_DRAWER_STAYS_OPEN =
+            "waiting for locator(\"//div[contains(@class,'ant-drawer-open')]\") to be hidden";
+
     private static final int COL_USERNAME = 1;
     private static final int COL_FULLNAME = 2;
     private static final int COL_EMAIL = 3;
