@@ -48,6 +48,14 @@ public class WorkflowService {
         systemSettings.applySettingsAndRelogin(user);
     }
 
+    public static void setAllowProjectCreateDelete(User user, boolean allow) {
+        new RepositoryPage().openUserMenu()
+                .navigateToAdministration()
+                .navigateToSecurityPage()
+                .setAllowProjectCreateDelete(allow)
+                .clickApplyAndRelogin(user);
+    }
+
     public static EditorPage setFormatTablesOnSave(User reloginAs, boolean enable) {
         return setFormatTablesOnSave(UserService.getUser(reloginAs), enable);
     }

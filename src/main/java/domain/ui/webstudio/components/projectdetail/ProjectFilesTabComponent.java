@@ -51,6 +51,7 @@ public class ProjectFilesTabComponent extends BaseComponent {
     private final WebElement addMenuItem;
     private final WebElement fileActionsMenuItem;
     private final WebElement fileDeleteSubmitBtn;
+    private final WebElement fileDeleteWarning;
     private final WebElement errorNotification;
     private final WebElement updateFileInput;
     private final WebElement updateFileSubmitBtn;
@@ -105,6 +106,7 @@ public class ProjectFilesTabComponent extends BaseComponent {
         addMenuItem = new WebElement(page, "xpath=//div[contains(@class,'ant-dropdown')][not(contains(@class,'ant-dropdown-hidden'))]//li[contains(@class,'ant-dropdown-menu-item')][.//span[@data-testid='%s']]", "filesAddMenuItem");
         fileActionsMenuItem = new WebElement(page, "xpath=//div[contains(@class,'ant-dropdown')][not(contains(@class,'ant-dropdown-hidden'))]//li[contains(@class,'ant-dropdown-menu-item')][normalize-space()='%s']", "fileActionsMenuItem");
         fileDeleteSubmitBtn = new WebElement(page, "xpath=//*[@data-testid='file-delete-submit']", "fileDeleteSubmitBtn");
+        fileDeleteWarning = new WebElement(page, "xpath=//*[@data-testid='file-delete-last-files']", "fileDeleteWarning");
         errorNotification = new WebElement(page, "xpath=(//div[contains(@class,'ant-notification-notice-error')])[last()]", "errorNotification");
         updateFileInput = new WebElement(page, "xpath=//input[@data-testid='update-file-dragger']", "updateFileInput");
         updateFileSubmitBtn = new WebElement(page, "xpath=//*[@data-testid='update-file-submit']", "updateFileSubmitBtn");
@@ -139,21 +141,19 @@ public class ProjectFilesTabComponent extends BaseComponent {
         unfold("tree-project-" + projectId);
     }
 
-    public void deleteFile(String fileName) {
-        pickFile(fileName);
-        fileActionsBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();
-        fileActionsMenuItem.format("Delete").click();
+    public String deleteFile(String fileName) {
+        openDeleteConfirmation(fileName);
+        String warning = fileDeleteWarning.exists() ? fileDeleteWarning.getText().trim() : "";
         fileDeleteSubmitBtn.click();
         waitUntilSpinnerLoaded();
         WebElement present = presentNodeByName.format(shownProjectId(), fileName);
         WaitUtil.requireCondition(() -> !present.exists(), DEFAULT_TIMEOUT_MS, POLL_MS,
                 "The projects tree still lists '" + fileName + "' as not deleted");
+        return warning;
     }
 
     public String deleteFileExpectingRefusal(String fileName) {
-        pickFile(fileName);
-        fileActionsBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();
-        fileActionsMenuItem.format("Delete").click();
+        openDeleteConfirmation(fileName);
         fileDeleteSubmitBtn.click();
         errorNotification.waitForVisible(DEFAULT_TIMEOUT_MS);
         String refusal = errorNotification.getText().trim();
@@ -385,6 +385,13 @@ public class ProjectFilesTabComponent extends BaseComponent {
         }
         add.hover();
         addMenuItem.format(itemTestId).click();
+    }
+
+    private void openDeleteConfirmation(String fileName) {
+        pickFile(fileName);
+        fileActionsBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();
+        fileActionsMenuItem.format("Delete").click();
+        fileDeleteSubmitBtn.waitForVisible(DEFAULT_TIMEOUT_MS);
     }
 
     private void pickFile(String name) {

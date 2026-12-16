@@ -9,6 +9,8 @@ import helpers.service.UserService;
 import helpers.utils.WaitUtil;
 import lombok.Getter;
 
+import java.util.stream.Stream;
+
 @Getter
 public class SecurityPageComponent extends BaseComponent {
 
@@ -27,6 +29,7 @@ public class SecurityPageComponent extends BaseComponent {
     // EPBDS-15960 G: Allow Managers to bypass protected branches checkbox + info tooltip icon.
     private WebElement allowBypassCheckbox;
     private WebElement allowBypassTooltipIcon;
+    private WebElement allowProjectCreateDeleteCheckbox;
 
     // Buttons
     private WebElement applyBtn;
@@ -56,6 +59,7 @@ public class SecurityPageComponent extends BaseComponent {
 
         allowBypassCheckbox = createScopedElement("xpath=.//input[@id='allowBypassProtectedBranches']", "allowBypassCheckbox");
         allowBypassTooltipIcon = createScopedElement("xpath=.//label[@for='allowBypassProtectedBranches']//span[@aria-label='info-circle']", "allowBypassTooltipIcon");
+        allowProjectCreateDeleteCheckbox = createScopedElement("xpath=.//input[@id='allowProjectCreateDelete']", "allowProjectCreateDeleteCheckbox");
 
         // Buttons
         applyBtn = createScopedElement("xpath=.//button[./span[text()='Apply']]", "applyBtn");
@@ -76,6 +80,25 @@ public class SecurityPageComponent extends BaseComponent {
 
     public SecurityPageComponent toggleAllowBypass() {
         allowBypassCheckbox.click();
+        return this;
+    }
+
+    public boolean isAllowProjectCreateDeleteChecked() {
+        allowProjectCreateDeleteCheckbox.waitForVisible();
+        waitForSettingsLoaded();
+        return allowProjectCreateDeleteCheckbox.isChecked();
+    }
+
+    private void waitForSettingsLoaded() {
+        WaitUtil.requireCondition(() -> Stream.of(singleUserModeRadio, multiUserModeRadio, activeDirectoryModeRadio,
+                        samlModeRadio, oauth2ModeRadio).anyMatch(WebElement::isCheckedEvenIfHidden),
+                DEFAULT_TIMEOUT_MS, 250, "Waiting for the security settings to load");
+    }
+
+    public SecurityPageComponent setAllowProjectCreateDelete(boolean allow) {
+        if (allow != isAllowProjectCreateDeleteChecked()) {
+            allowProjectCreateDeleteCheckbox.click();
+        }
         return this;
     }
 

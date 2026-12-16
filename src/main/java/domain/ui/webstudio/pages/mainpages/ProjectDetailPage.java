@@ -766,6 +766,11 @@ public class ProjectDetailPage extends BasePage {
         return this;
     }
 
+    public String deleteFileReadingWarning(String fileName) {
+        openFilesTab();
+        return files.deleteFile(fileName);
+    }
+
     public String deleteFileExpectingRefusal(String fileName) {
         openFilesTab();
         return files.deleteFileExpectingRefusal(fileName);
