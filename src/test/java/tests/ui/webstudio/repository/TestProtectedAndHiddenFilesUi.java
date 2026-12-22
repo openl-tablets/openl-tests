@@ -2,7 +2,6 @@ package tests.ui.webstudio.repository;
 
 import configuration.annotations.AppContainerConfig;
 import configuration.annotations.Description;
-import configuration.annotations.KnownIssue;
 import configuration.annotations.TestCaseId;
 import configuration.appcontainer.AppContainerStartParameters;
 import configuration.driver.DriverPool;
@@ -56,8 +55,6 @@ public class TestProtectedAndHiddenFilesUi extends BaseTest {
                 <artifactId>protected-and-hidden-files</artifactId>
                 <version>%s</version>
             </project>""";
-
-    private static final String DEPLOYMENT_LEAVES_POM_OUT = "The deployment leaves pom.xml out";
 
     @Override
     protected Map<String, String> additionalContainerConfig() {
@@ -141,12 +138,10 @@ public class TestProtectedAndHiddenFilesUi extends BaseTest {
     }
 
     @Test
-    @TestCaseId({"IPBQA-33091", "EPBDS-17310"})
+    @TestCaseId({"IPBQA-33091", "EPBDS-17310", "EPBDS-17397"})
     @Description("A deployment to a file system repository leaves out the pom.xml of a project kept in the Git design "
-            + "repository and carries the manifest the deployment writes. Fails on EPBDS-17397: the deployment of a "
-            + "Git design repository with mapped folders carries pom.xml.")
+            + "repository, whose folders are mapped, and carries the manifest the deployment writes (EPBDS-17397)")
     @AppContainerConfig(startParams = AppContainerStartParameters.STUDIO_GIT)
-    @KnownIssue(value = "EPBDS-17397", failsWith = DEPLOYMENT_LEAVES_POM_OUT)
     public void testDeploymentLeavesTheProtectedFilesOut() throws IOException, InterruptedException {
         RepositoryPage repositoryPage = createProjectFromArchive();
         addPom(repositoryPage);
@@ -161,7 +156,7 @@ public class TestProtectedAndHiddenFilesUi extends BaseTest {
                 .contains("Implementation-Title: " + PROJECT)
                 .doesNotContain(ARCHIVE_MANIFEST_MARK);
         assertThat(listDeployedFiles(projectFolder))
-                .as(DEPLOYMENT_LEAVES_POM_OUT)
+                .as("The deployment leaves pom.xml out")
                 .containsExactlyInAnyOrder(MANIFEST, "rules.xml", "rules-deploy.xml", "tags.properties",
                         "rules/Main.xlsx");
     }
