@@ -4,6 +4,7 @@ import domain.ui.webstudio.components.common.MessageComponent;
 import com.microsoft.playwright.Page;
 import configuration.core.ui.WebElement;
 import domain.ui.webstudio.components.common.TabSwitcherComponent;
+import domain.ui.webstudio.components.editortabcomponents.toolbar.EditorBreadcrumbsComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.CompareGitRevisionsDialogComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.DeleteBranchModalComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.SyncUpdatesDialogComponent;
@@ -40,6 +41,8 @@ public class ProjectDetailPage extends BasePage {
 
     @Getter
     private TabSwitcherComponent tabSwitcherComponent;
+    @Getter
+    private EditorBreadcrumbsComponent breadcrumbs;
     private WebElement overviewTab;
     private WebElement missingProject;
     private WebElement historyTab;
@@ -91,6 +94,7 @@ public class ProjectDetailPage extends BasePage {
         notFoundCode = new WebElement(page,
                 "xpath=//div[normalize-space(text())='404'][following-sibling::div[contains(.,'Page not found')]]",
                 "notFoundCode");
+        breadcrumbs = new EditorBreadcrumbsComponent(page);
         headerActions = new ProjectHeaderActionsComponent(page);
         overview = new ProjectOverviewTabComponent(page);
         files = new ProjectFilesTabComponent(page);
