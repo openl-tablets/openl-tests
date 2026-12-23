@@ -32,6 +32,10 @@ public class ProjectModulesMethod extends AuthorizedApiMethod {
                 true);
     }
 
+    public Response compileModule(String moduleName) {
+        return callApi(Method.POST, authorizedRequest(), fullApiUrl + "/" + moduleName + "/compile", true);
+    }
+
     public Response removeModule(String moduleName, boolean keepFile) {
         return callApi(Method.DELETE, authorizedRequest(), fullApiUrl + "/" + moduleName + "?keepFile=" + keepFile, true);
     }
