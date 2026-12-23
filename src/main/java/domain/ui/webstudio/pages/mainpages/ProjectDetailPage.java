@@ -4,6 +4,7 @@ import domain.ui.webstudio.components.common.MessageComponent;
 import com.microsoft.playwright.Page;
 import configuration.core.ui.WebElement;
 import domain.ui.webstudio.components.common.TabSwitcherComponent;
+import domain.ui.webstudio.components.editortabcomponents.toolbar.EditorBreadcrumbsComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.CompareGitRevisionsDialogComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.DeleteBranchModalComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.SyncUpdatesDialogComponent;
@@ -40,9 +41,12 @@ public class ProjectDetailPage extends BasePage {
 
     @Getter
     private TabSwitcherComponent tabSwitcherComponent;
+    @Getter
+    private EditorBreadcrumbsComponent breadcrumbs;
     private WebElement overviewTab;
     private WebElement missingProject;
     private WebElement historyTab;
+    private WebElement selectedHistoryTab;
     private WebElement managementTab;
     private WebElement publishTab;
     private WebElement accessPanel;
@@ -78,6 +82,8 @@ public class ProjectDetailPage extends BasePage {
         overviewTab = new WebElement(page, "xpath=//div[@data-node-key='overview']", "overviewTab");
         missingProject = new WebElement(page, "xpath=//*[@data-testid='project-workspace-missing']", "missingProject");
         historyTab = new WebElement(page, "xpath=//div[@data-node-key='history']", "historyTab");
+        selectedHistoryTab = new WebElement(page,
+                "xpath=//div[@data-node-key='history']//*[@role='tab'][@aria-selected='true']", "selectedHistoryTab");
         managementTab = new WebElement(page, "xpath=//div[@data-node-key='access']", "managementTab");
         publishTab = new WebElement(page, "xpath=//div[@data-node-key='publish']", "publishTab");
         accessPanel = new WebElement(page, "xpath=//*[@data-testid='access-panel']", "accessPanel");
@@ -91,6 +97,7 @@ public class ProjectDetailPage extends BasePage {
         notFoundCode = new WebElement(page,
                 "xpath=//div[normalize-space(text())='404'][following-sibling::div[contains(.,'Page not found')]]",
                 "notFoundCode");
+        breadcrumbs = new EditorBreadcrumbsComponent(page);
         headerActions = new ProjectHeaderActionsComponent(page);
         overview = new ProjectOverviewTabComponent(page);
         files = new ProjectFilesTabComponent(page);
@@ -317,6 +324,11 @@ public class ProjectDetailPage extends BasePage {
     public boolean isHistoryTabOffered() {
         overviewTab.waitForVisible(DEFAULT_TIMEOUT_MS);
         return historyTab.isVisible();
+    }
+
+    public boolean isHistoryTabSelected() {
+        overviewTab.waitForVisible(DEFAULT_TIMEOUT_MS);
+        return selectedHistoryTab.isVisible();
     }
 
     public boolean isPageNotFound() {
