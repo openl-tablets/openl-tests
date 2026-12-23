@@ -9,16 +9,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-/**
- * The breadcrumb strip of the module screen: Projects / repository / project / branch / module.
- *
- * <p>Each of the project, the branch and the module is a switcher: a trigger that opens a list with a search
- * box above it. The lists are rendered into a body-level dropdown, so their items are located at page level.
- */
 public class EditorBreadcrumbsComponent extends BaseComponent {
 
-    // The breadcrumbs head both screens a project is read on: the module's, which names its header, and
-    // the project's own card, whose header is drawn inside the card and names nothing of its own.
     private static final String HEADER = "xpath=(//div[@data-testid='module-header']"
             + " | //div[@data-testid='project-detail'])[1]";
     private static final String OPEN_DROPDOWN = "xpath=//div[contains(@class,'ant-dropdown')][not(contains(@class,'ant-dropdown-hidden'))]";
@@ -58,8 +50,6 @@ public class EditorBreadcrumbsComponent extends BaseComponent {
         branchSwitchConfirm = new WebElement(page, "xpath=//button[@data-testid='crumb-branch-discard-switch-confirm']", "branchSwitchConfirm");
         moduleTrigger = new WebElement(page, HEADER + "//button[@data-testid='module-switcher-trigger']", "breadcrumbsModuleTrigger");
         moduleSearch = new WebElement(page, "xpath=//input[@data-testid='module-switcher-search']", "breadcrumbsModuleSearch");
-        // A branch is listed under its name with the marks it carries — Default, Protected — beside it, so
-        // the name is read from the part of the entry that holds it rather than from the whole entry.
         dropdownItemTemplate = new WebElement(page, OPEN_DROPDOWN
                 + "//li[contains(@class,'ant-dropdown-menu-item')]"
                 + "[normalize-space()='%1$s' or .//span[normalize-space()='%1$s']]", "breadcrumbsDropdownItem");
@@ -93,10 +83,6 @@ public class EditorBreadcrumbsComponent extends BaseComponent {
         confirmBranchSwitchIfAsked();
     }
 
-    /**
-     * Confirms losing the working copy's own changes, which the switch asks about before it goes ahead.
-     * A project with nothing unsaved is switched without asking, so the absence of the question is normal.
-     */
     private void confirmBranchSwitchIfAsked() {
         if (branchSwitchConfirm.isVisible(PROBE_MS)) {
             branchSwitchConfirm.click();
@@ -142,7 +128,8 @@ public class EditorBreadcrumbsComponent extends BaseComponent {
 
     private SwitcherList readSwitcherList(WebElement trigger, String switcher) {
         trigger.clickWhenSettled();
-        new WebElement(page, DROPDOWN_ITEMS + "[1]", switcher + "SwitcherFirstItem").waitForVisible(DEFAULT_TIMEOUT_MS);
+        WaitUtil.requireCondition(() -> page.locator(DROPDOWN_ITEMS).count() > 0, DEFAULT_TIMEOUT_MS, 200,
+                "Waiting for the " + switcher + " switcher list to open");
         WaitUtil.waitForStableSize(() -> page.locator(OPEN_DROPDOWN + "//li").count(), DEFAULT_TIMEOUT_MS, 300,
                 "Waiting for the " + switcher + " switcher list to settle");
         SwitcherList list = new SwitcherList(namesIn(DROPDOWN_ITEMS + "[not(preceding-sibling::li[" + DIVIDER + "])]"),
@@ -175,10 +162,6 @@ public class EditorBreadcrumbsComponent extends BaseComponent {
         }, 10000, 500, "Selecting module " + moduleName + " from the breadcrumbs");
     }
 
-    /**
-     * Goes to the project through the breadcrumb. A reader already on that project's own card is where the
-     * breadcrumb would take them, and the card carries no switcher to press.
-     */
     public void selectProjectInDropdown(String projectName) {
         if (!projectTrigger.isVisible(PROBE_MS)) {
             return;
@@ -190,7 +173,6 @@ public class EditorBreadcrumbsComponent extends BaseComponent {
         waitUntilSpinnerLoaded();
     }
 
-    /** Opens a switcher, narrows its list by the name and picks it, the way a reader does. */
     private void pickInSwitcher(WebElement trigger, WebElement search, String name) {
         trigger.clickWhenSettled();
         fillSearch(search, name);

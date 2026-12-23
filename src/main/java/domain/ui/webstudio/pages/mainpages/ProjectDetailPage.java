@@ -46,6 +46,7 @@ public class ProjectDetailPage extends BasePage {
     private WebElement overviewTab;
     private WebElement missingProject;
     private WebElement historyTab;
+    private WebElement selectedHistoryTab;
     private WebElement managementTab;
     private WebElement publishTab;
     private WebElement accessPanel;
@@ -81,6 +82,8 @@ public class ProjectDetailPage extends BasePage {
         overviewTab = new WebElement(page, "xpath=//div[@data-node-key='overview']", "overviewTab");
         missingProject = new WebElement(page, "xpath=//*[@data-testid='project-workspace-missing']", "missingProject");
         historyTab = new WebElement(page, "xpath=//div[@data-node-key='history']", "historyTab");
+        selectedHistoryTab = new WebElement(page,
+                "xpath=//div[@data-node-key='history']//*[@role='tab'][@aria-selected='true']", "selectedHistoryTab");
         managementTab = new WebElement(page, "xpath=//div[@data-node-key='access']", "managementTab");
         publishTab = new WebElement(page, "xpath=//div[@data-node-key='publish']", "publishTab");
         accessPanel = new WebElement(page, "xpath=//*[@data-testid='access-panel']", "accessPanel");
@@ -321,6 +324,11 @@ public class ProjectDetailPage extends BasePage {
     public boolean isHistoryTabOffered() {
         overviewTab.waitForVisible(DEFAULT_TIMEOUT_MS);
         return historyTab.isVisible();
+    }
+
+    public boolean isHistoryTabSelected() {
+        overviewTab.waitForVisible(DEFAULT_TIMEOUT_MS);
+        return selectedHistoryTab.isVisible();
     }
 
     public boolean isPageNotFound() {

@@ -45,9 +45,9 @@ public class TestRecentProjectsAndBranchesUi extends BaseTest {
     @TestCaseId({"IPBQA-33098", "EPBDS-16701"})
     @Description("EPBDS-16701: the project in the trail is a switcher whose list starts with the projects opened most "
             + "recently in this browser, the latest first, the one shown included, and goes on with the others by name "
-            + "after a line. Picking the project shown keeps its page, Find a project narrows the list, and a project "
-            + "picked opens its page and leads the list. The switcher of a module screen opens the page of the project "
-            + "picked. Switcher Delta, created in another browser, was never opened in this one.")
+            + "after a line. Picking the project shown keeps its page and the tab open on it, Find a project narrows the "
+            + "list, and a project picked opens its page and leads the list. The switcher of a module screen opens the "
+            + "page of the project picked. Switcher Delta, created in another browser, was never opened in this one.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
     public void testProjectSwitcherListsTheRecentProjectsFirst() {
         RepositoryPage repositoryPage = loginToProjects();
@@ -56,20 +56,28 @@ public class TestRecentProjectsAndBranchesUi extends BaseTest {
 
         openProjectPage(repositoryPage, GAMMA);
         openProjectPage(repositoryPage, ALPHA);
-        EditorBreadcrumbsComponent trail = openProjectPage(repositoryPage, BETA).getBreadcrumbs();
+        ProjectDetailPage beta = openProjectPage(repositoryPage, BETA);
+        EditorBreadcrumbsComponent trail = beta.getBreadcrumbs();
 
         assertThat(trail.getProjectSwitcherList())
                 .as("Opened in the order Gamma, Alpha, Beta, the projects must lead the list from the latest, "
                         + "the one shown first, and Delta, never opened here, must follow them after a line")
                 .isEqualTo(new SwitcherList(List.of(BETA, ALPHA, GAMMA), List.of(DELTA)));
 
+        beta.openHistoryTab();
+        WaitUtil.requireCondition(() -> DriverPool.getPage().url().contains("tab=history"), PAGE_SHOWN_MS, 250,
+                "Precondition: waiting for the History tab of Switcher Beta to open");
         String betaAddress = DriverPool.getPage().url();
         DriverPool.getPage().evaluate("mark => { window[mark] = true; }", PAGE_MARK);
         assertThat(trail.narrowProjectSwitcher(BETA))
                 .as("Typing the name of the project shown must find it in the list")
                 .containsExactly(BETA);
         trail.chooseInOpenSwitcher(BETA);
-        assertThat(DriverPool.getPage().url()).as("Picking the project shown must keep its page").isEqualTo(betaAddress);
+        assertThat(DriverPool.getPage().url()).as("Picking the project shown must keep its page and its tab")
+                .isEqualTo(betaAddress);
+        assertThat(beta.isHistoryTabSelected())
+                .as("Picking the project shown must leave the History tab open")
+                .isTrue();
         assertThat(DriverPool.getPage().evaluate("mark => window[mark] === true", PAGE_MARK))
                 .as("Picking the project shown must not load its page again")
                 .isEqualTo(true);
