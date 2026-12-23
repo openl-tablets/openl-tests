@@ -33,6 +33,7 @@ public class ProjectsMethod extends AuthorizedApiMethod {
                 true);
     }
 
+    /** Closes the project for the current user (releases the workspace claim). */
     public Response closeProject(String projectId) {
         return callApi(Method.PATCH,
                 authorizedJsonRequest(Map.of("status", "CLOSED")),
@@ -40,6 +41,7 @@ public class ProjectsMethod extends AuthorizedApiMethod {
                 true);
     }
 
+    /** Same as {@link #openProject(String)} but as a specific user (per-user workspace). */
     public Response openProject(String projectId, UserData asUser) {
         RequestSpecification spec = RestAssured.given()
                 .header("Accept", "application/json")
@@ -68,20 +70,6 @@ public class ProjectsMethod extends AuthorizedApiMethod {
         return callApi(Method.POST,
                 authorizedJsonRequest(request),
                 fullApiUrl + "/" + projectId + "/tables",
-                true);
-    }
-
-    public Response updateTable(String projectId, String tableId, Object request) {
-        return callApi(Method.PUT,
-                authorizedJsonRequest(request),
-                fullApiUrl + "/" + projectId + "/tables/" + tableId,
-                true);
-    }
-
-    public Response getRawTable(String projectId, String tableId) {
-        return callApi(Method.GET,
-                authorizedRequest(),
-                fullApiUrl + "/" + projectId + "/tables/" + tableId + "?raw=true",
                 true);
     }
 }

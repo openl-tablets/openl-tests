@@ -25,6 +25,7 @@ public class ProblemsPanelComponent extends BaseComponent {
     private WebElement header;
     private WebElement errorsCounter;
     private WebElement warningsCounter;
+    private WebElement infosCounter;
     private WebElement body;
     private WebElement compileState;
     private WebElement compilingScreen;
@@ -46,6 +47,7 @@ public class ProblemsPanelComponent extends BaseComponent {
         header = new WebElement(page, PANEL + "//button[@data-testid='compile-problems-header']", "problemsPanelHeader");
         errorsCounter = new WebElement(page, PANEL + "//span[@data-testid='compile-problems-errors']", "errorsCounter");
         warningsCounter = new WebElement(page, PANEL + "//span[@data-testid='compile-problems-warnings']", "warningsCounter");
+        infosCounter = new WebElement(page, PANEL + "//span[@data-testid='compile-problems-infos']", "infosCounter");
         body = new WebElement(page, BODY, "problemsPanelBody");
         compileState = new WebElement(page, "xpath=//span[@data-testid='module-compile-state']", "compileStateIndicator");
         compilingScreen = new WebElement(page, "xpath=//div[@data-testid='module-compiling']", "moduleCompilingScreen");
@@ -87,6 +89,11 @@ public class ProblemsPanelComponent extends BaseComponent {
     public int getWarningsCount() {
         waitForCompilationToComplete();
         return counterValue(warningsCounter);
+    }
+
+    public int getInfosCount() {
+        waitForCompilationToComplete();
+        return counterValue(infosCounter);
     }
 
     private int counterValue(WebElement counter) {
@@ -188,6 +195,22 @@ public class ProblemsPanelComponent extends BaseComponent {
 
     public List<String> getAllWarnings() {
         return readMessages(false);
+    }
+
+    public List<String> getAllInfos() {
+        waitForCompilationToComplete();
+        waitUntilThePanelHasSettled();
+        if (!panel.isVisible(PROBE_MS)) {
+            return List.of();
+        }
+        showProblemsPanel();
+        expandAllPages();
+        int infoCount = counterValue(infosCounter);
+        if (infoCount == 0 || !messageList.isVisible(PROBE_MS)) {
+            return List.of();
+        }
+        return CompileMessageReader.textsOf(messageList.getLocator(),
+                counterValue(errorsCounter) + counterValue(warningsCounter), infoCount);
     }
 
     private List<String> readMessages(boolean errors) {

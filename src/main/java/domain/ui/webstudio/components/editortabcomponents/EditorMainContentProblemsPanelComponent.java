@@ -20,6 +20,7 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
     private WebElement markedParts;
     private WebElement errorsCounter;
     private WebElement warningsCounter;
+    private WebElement infosCounter;
     private WebElement messageList;
     private List<WebElement> messageRows;
 
@@ -39,17 +40,14 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
         toggle = new WebElement(page, PANEL + "//button[@data-testid='table-problems-toggle']", "tableProblemsToggle");
         errorsCounter = new WebElement(page, PANEL + "//span[@data-testid='table-problems-errors']", "tableProblemsErrors");
         warningsCounter = new WebElement(page, PANEL + "//span[@data-testid='table-problems-warnings']", "tableProblemsWarnings");
+        infosCounter = new WebElement(page, PANEL + "//span[@data-testid='table-problems-infos']", "tableProblemsInfos");
         markedParts = new WebElement(page, BODY + "//span[contains(@data-testid,'-code-marked')]", "tableProblemsMarkedParts");
         messageList = new WebElement(page, BODY + "/ul[1]", "tableMessageList");
         messageRows = createElementList(BODY + "/ul[1]/li", "tableMessageRows");
     }
 
     private void openPanel() {
-        if (problemsPanel.isVisible(PROBE_MS) && !warningsCounter.isVisible(PROBE_MS / 4)
-                && !errorsCounter.isVisible(PROBE_MS / 4)) {
-            return;
-        }
-        if (problemsPanel.isVisible(PROBE_MS) && !body.isVisible(PROBE_MS / 2)) {
+        if (problemsPanel.isVisible(PROBE_MS) && !"true".equals(toggle.getAttribute("aria-expanded"))) {
             toggle.click();
         }
     }
@@ -167,6 +165,24 @@ public class EditorMainContentProblemsPanelComponent extends BaseComponent {
                 "Waiting for the warnings of the table to be listed");
         return CompileMessageReader.textsOf(messageList.getLocator(), countOf(errorsCounter),
                 countOf(warningsCounter));
+    }
+
+    public List<String> getInfoMessages() {
+        openPanel();
+        return CompileMessageReader.textsOf(messageList.getLocator(), countOf(errorsCounter) + countOf(warningsCounter),
+                countOf(infosCounter));
+    }
+
+    public int getErrorsCount() {
+        return countOf(errorsCounter);
+    }
+
+    public int getWarningsCount() {
+        return countOf(warningsCounter);
+    }
+
+    public int getInfosCount() {
+        return countOf(infosCounter);
     }
 
     public List<String> getMarkedParts() {
