@@ -6,6 +6,9 @@ import configuration.driver.ExecutionMode;
 import domain.ui.webstudio.components.BaseComponent;
 import helpers.utils.WaitUtil;
 
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+
 public class CreateTableDialogComponent extends BaseComponent {
 
     private static final String MODAL =
@@ -26,6 +29,8 @@ public class CreateTableDialogComponent extends BaseComponent {
     private WebElement sheetInput;
     private WebElement resultTypeInput;
     private WebElement datatypeInput;
+    private WebElement extendsInput;
+    private WebElement columnTitles;
     private WebElement testedTableInput;
     private WebElement headerPreview;
     private WebElement createButton;
@@ -72,6 +77,11 @@ public class CreateTableDialogComponent extends BaseComponent {
         datatypeInput = new WebElement(page,
                 "xpath=//*[@data-testid='create-table-datatype']//input | //input[@data-testid='create-table-datatype']",
                 "createTableDatatype");
+        extendsInput = new WebElement(page,
+                "xpath=//*[@data-testid='create-table-extends']//input | //input[@data-testid='create-table-extends']",
+                "createTableExtends");
+        columnTitles = new WebElement(page,
+                "xpath=//*[@data-testid='create-table-skeleton']//thead/tr[last()]/th", "createTableColumnTitles");
         testedTableInput = new WebElement(page,
                 "xpath=//*[@data-testid='create-table-target']//input | //input[@data-testid='create-table-target']",
                 "createTableTestedTable");
@@ -247,6 +257,64 @@ public class CreateTableDialogComponent extends BaseComponent {
                 "createTableSuggestCell").exists();
     }
 
+    public List<String> getColumnTitles() {
+        waitUntilTheDialogTakesInput();
+        AtomicReference<List<String>> previous = new AtomicReference<>(List.of());
+        WaitUtil.requireCondition(() -> {
+            List<String> current = readColumnTitles();
+            return !current.isEmpty() && current.equals(previous.getAndSet(current));
+        }, DEFAULT_TIMEOUT_MS, SETTLE_MS, "Waiting for the create table grid to settle on its column titles");
+        return previous.get();
+    }
+
+    private List<String> readColumnTitles() {
+        return columnTitles.getLocator().allInnerTexts().stream()
+                .map(String::trim)
+                .filter(title -> !title.isEmpty())
+                .toList();
+    }
+
+    public List<String> getDatatypeOptions() {
+        return readOptions(datatypeInput, datatypeInput::click);
+    }
+
+    public List<String> getExtendsOptions() {
+        return readOptions(extendsInput, extendsInput::click);
+    }
+
+    public List<String> getCellOptions(int row, int column) {
+        WebElement cell = cellTemplate.format(String.valueOf(row), String.valueOf(column));
+        return readOptions(cell, cell::click);
+    }
+
+    public List<String> getCellSuggestions(int row, int column, String typed) {
+        WebElement cell = cellTemplate.format(String.valueOf(row), String.valueOf(column));
+        return readOptions(cell, () -> {
+            clearWithoutLeaving(cell);
+            cell.fillSequentially(typed);
+        });
+    }
+
+    private List<String> readOptions(WebElement field, Runnable openList) {
+        waitUntilTheDialogTakesInput();
+        field.waitForVisible(DEFAULT_TIMEOUT_MS);
+        openList.run();
+        String list = openListOf(field);
+        WebElement items = new WebElement(page, "xpath=" + list
+                + "//div[contains(concat(' ',normalize-space(@class),' '),' ant-select-item-option ')]",
+                "createTableDropdownOptions");
+        AtomicReference<List<String>> previous = new AtomicReference<>(List.of());
+        WaitUtil.requireCondition(() -> {
+            List<String> current = items.getLocator().allInnerTexts().stream().map(String::trim).toList();
+            return !current.isEmpty() && current.equals(previous.getAndSet(current));
+        }, DEFAULT_TIMEOUT_MS, SETTLE_MS, "Waiting for the create table dropdown to settle on its options");
+        headerPreview.click();
+        WebElement openDropdown = new WebElement(page, "xpath=" + list, "createTableOpenDropdown");
+        WaitUtil.requireCondition(() -> !openDropdown.exists(), DEFAULT_TIMEOUT_MS, 100,
+                "Waiting for the create table dropdown to close");
+        return previous.get();
+    }
+
     public String getCellValue(int row, int column) {
         return cellTemplate.format(String.valueOf(row), String.valueOf(column)).getCurrentInputValue();
     }
@@ -381,13 +449,16 @@ public class CreateTableDialogComponent extends BaseComponent {
     }
 
     private WebElement openDropdownOption(WebElement field, String text) {
+        return new WebElement(page,
+                "xpath=" + openListOf(field) + "//div[contains(@class,'ant-select-item-option')][@title='" + text + "']",
+                "createTableDropdownOption");
+    }
+
+    private String openListOf(WebElement field) {
         String owned = field.getAttribute("aria-controls");
         String list = owned != null && !owned.isEmpty() ? owned : field.getAttribute("id") + "_list";
-        return new WebElement(page,
-                "xpath=//div[contains(@class,'ant-select-dropdown')][not(contains(@class,'ant-select-dropdown-hidden'))]"
-                        + "[.//*[@id='" + list + "']]"
-                        + "//div[contains(@class,'ant-select-item-option')][@title='" + text + "']",
-                "createTableDropdownOption");
+        return "//div[contains(@class,'ant-select-dropdown')][not(contains(@class,'ant-select-dropdown-hidden'))]"
+                + "[.//*[@id='" + list + "']]";
     }
 
     private void clearWithoutLeaving(WebElement field) {
