@@ -1,0 +1,737 @@
+2026-12-15 09:20:44.578 [main] [INFO] BaseTest - Initializing test with Playwright Docker: copyingAnOpenProjectIntoANewBranchTakesItsDependencies
+2026-12-15 09:20:44.586 [main] [INFO] BaseTest - [user.mode] -> [multi]
+2026-12-15 09:20:44.587 [main] [INFO] BaseTest - [security.administrators] -> [admin]
+2026-12-15 09:20:44.587 [main] [INFO] BaseTest - [JAVA_OPTS] -> [-Xms32m -XX:MaxRAMPercentage=50.0]
+2026-12-15 09:20:44.611 [main] [INFO] AppContainerFactory - Starting app container: appcontainer-660200 (startup timeout: PT10M)
+2026-12-15 09:20:58.353 [main] [INFO] AppContainerFactory - App Localhost accessible url for appcontainer-660200: http://localhost:32772
+2026-12-15 09:20:58.354 [main] [INFO] AppContainerFactory - App Url accessible from the Browser container: http://appcontainer-660200:8080
+2026-12-15 09:20:58.355 [main] [INFO] WaitUtil - Sleeping for 3000ms: Wait 3 seconds for DNS propagation in Docker's embedded DNS server
+2026-12-15 09:21:01.356 [main] [INFO] WaitUtil - Waiting for condition (timeout: 10000ms, polling: 250ms): Waiting for the app container to be running before Playwright container starts
+2026-12-15 09:21:01.359 [main] [INFO] WaitUtil - Condition met after 2ms: Waiting for the app container to be running before Playwright container starts
+2026-12-15 09:21:01.360 [main] [INFO] WaitUtil - Sleeping for 1000ms: Letting Docker DNS propagate the app container hostname across the network
+2026-12-15 09:21:02.361 [main] [INFO] DockerDriverPool - Initializing Playwright Docker container with browser: chrome
+2026-12-15 09:21:02.364 [main] [INFO] DockerDriverPool - npm cache of the Playwright Server container is shared from /home/runner/work/_temp/playwright-npm-cache
+2026-12-15 09:21:02.364 [main] [INFO] DockerDriverPool - Creating Playwright Server Docker container with image: mcr.microsoft.com/playwright:v1.64.0-noble
+2026-12-15 09:21:02.364 [main] [INFO] DockerDriverPool - Volume mapping configured: src/test/resources (host) -> /test_resources (container)
+2026-12-15 09:21:02.364 [main] [INFO] DockerDriverPool - Starting container and waiting for Playwright Server (startup timeout 300 s)...
+2026-12-15 09:21:03.391 [main] [INFO] DockerDriverPool - Playwright Server container started in 1026 ms
+2026-12-15 09:21:03.391 [main] [INFO] DockerDriverPool - Container started - ID: a592d3a352f41a65bc8cf38a7f6df8b73c76c6810337fac198d6feec4ef2dd6a
+2026-12-15 09:21:03.392 [main] [INFO] DockerDriverPool - Mapped Playwright Server port: localhost:32773 -> 3000
+2026-12-15 09:21:03.392 [main] [INFO] DockerDriverPool - Container is attached to network for service discovery
+2026-12-15 09:21:03.395 [main] [INFO] DockerDriverPool - Container startup logs:
+Listening on ws://0.0.0.0:3000/
+
+2026-12-15 09:21:03.395 [main] [INFO] DockerDriverPool - Playwright Server ready: http://localhost:32773
+2026-12-15 09:21:04.496 [main] [INFO] DockerDriverPool - Created Playwright instance for server connection
+2026-12-15 09:21:04.639 [main] [INFO] DockerDriverPool - Connected to Playwright Server via WebSocket on attempt 1: ws://localhost:32773/
+2026-12-15 09:21:04.643 [main] [INFO] DockerDriverPool - Video recording enabled for Docker container with temp directory: /tmp/playwright-videos
+2026-12-15 09:21:04.675 [main] [INFO] PlaywrightTracing - Playwright tracing started (DOM snapshots, network, console, sources)
+2026-12-15 09:21:04.714 [main] [INFO] DockerDriverPool - Browser container initialized successfully for thread: main
+2026-12-15 09:21:04.715 [main] [INFO] DriverPool - Playwright initialized in PLAYWRIGHT_DOCKER mode
+2026-12-15 09:21:05.284 [main] [WARN] RestAssuredFilter - 
+
+
+-=HTTP REQUEST=-
+GET http://localhost:32772/web/public/info/openl.json
+Header: Accept : */*
+
+2026-12-15 09:21:05.284 [main] [WARN] RestAssuredFilter - 
+
+
+-=HTTP RESPONSE=-
+200 HTTP/1.1 200 OKHeader: Server : Jetty(12.1.16)
+Header: Date : Tue, 15 Dec 2026 09:21:05 GMT
+Header: Content-Type : text/html;charset=utf-8
+Header: Cache-Control : no-store
+Header: X-Content-Type-Options : nosniff
+Header: X-XSS-Protection : 0
+Header: X-Frame-Options : DENY
+Header: Content-Length : 1701
+Body: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>OpenL Studio</title>
+    <meta name="description" content="For creation, editing, testing and deploying of OpenL Tablets rules"/>
+    <base href="/"/>
+    <link rel="icon" href="favicon.ico?v=studio" sizes="48x48"/>
+    <link rel="icon" href="favicon.svg?v=studio" sizes="any" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=studio"/>
+    <link rel="manifest" href="icons/site.webmanifest?v=studio"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script>
+        // Paints the page in the remembered appearance before the bundle arrives, so a dark reader sees no
+        // white flash. The key mirrors THEME_MODE_KEY in src/utils/themeMode.ts; the bundle takes over from here.
+        (function () {
+            try {
+                var mode = localStorage.getItem('openl.theme.mode') || 'auto'
+                var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+                document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+            } catch (e) {
+                // a browser that refuses storage is painted by the bundle alone
+            }
+        })()
+    </script>
+  <script type="module" crossorigin src="./assets/index-CVY9-7nv.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-DzmWZRIl.js">
+</head>
+<body>
+<div id="appRoot" style="min-height: 48.5px"></div>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+</body>
+</html>
+
+
+2026-12-15 09:21:05.304 [main] [INFO] BaseTest - Application info unavailable: Failed to parse the JSON document
+2026-12-15 09:21:05.310 [main] [INFO] DriverPool - App URL (DOCKER): http://appcontainer-660200:8080
+2026-12-15 09:21:05.310 [main] [INFO] LoginService - Logging in with user: admin
+2026-12-15 09:21:05.310 [main] [INFO] WaitUtil - Sleeping for 500ms: Waiting for possible redirects to finish
+2026-12-15 09:21:06.177 [main] [INFO] LoginService - Navigated to login page: http://appcontainer-660200:8080
+2026-12-15 09:21:06.180 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.LoginPage was opened.
+2026-12-15 09:21:06.187 [main] [INFO] WebElement - Waiting for usernameField to be visible (timeout: 15000ms)
+2026-12-15 09:21:06.266 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:06.286 [main] [INFO] WaitUtil - Condition met after 20ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:06.286 [main] [INFO] WebElement - Waiting for usernameField to be visible (timeout: 250ms)
+2026-12-15 09:21:06.310 [main] [INFO] WebElement - Filling usernameField with text: 'admin'
+2026-12-15 09:21:06.333 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:06.338 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:06.338 [main] [INFO] WebElement - Waiting for passwordField to be visible (timeout: 250ms)
+2026-12-15 09:21:06.346 [main] [INFO] WebElement - Filling passwordField with text: 'admin'
+2026-12-15 09:21:06.365 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:06.370 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:06.370 [main] [INFO] WebElement - Waiting for loginButton to be visible (timeout: 250ms)
+2026-12-15 09:21:06.375 [main] [INFO] WebElement - Clicking loginButton 
+2026-12-15 09:21:07.290 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 20000ms)
+2026-12-15 09:21:07.301 [main] [INFO] CorePage - Filling the Complete Your Profile modal, attempt 1
+2026-12-15 09:21:07.446 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.472 [main] [INFO] WaitUtil - Condition met after 26ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.472 [main] [INFO] WebElement - Waiting for firstNameField to be visible (timeout: 250ms)
+2026-12-15 09:21:07.485 [main] [INFO] WebElement - Filling firstNameField with text: 'Lacresha'
+2026-12-15 09:21:07.509 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.531 [main] [INFO] WaitUtil - Condition met after 22ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.531 [main] [INFO] WebElement - Waiting for lastNameField to be visible (timeout: 250ms)
+2026-12-15 09:21:07.554 [main] [INFO] WebElement - Filling lastNameField with text: 'Howell'
+2026-12-15 09:21:07.618 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.630 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.631 [main] [INFO] WebElement - Waiting for emailField to be visible (timeout: 250ms)
+2026-12-15 09:21:07.650 [main] [INFO] WebElement - Filling emailField with text: 'delfina.bashirian@hotmail.com'
+2026-12-15 09:21:07.693 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.709 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.710 [main] [INFO] WebElement - Waiting for displayNameField to be visible (timeout: 250ms)
+2026-12-15 09:21:07.721 [main] [INFO] WebElement - Filling displayNameField with text: 'Bill D'Amore IV'
+2026-12-15 09:21:07.776 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.787 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:07.788 [main] [INFO] WebElement - Waiting for saveBtn to be visible (timeout: 250ms)
+2026-12-15 09:21:07.799 [main] [INFO] WebElement - Clicking saveBtn 
+2026-12-15 09:21:07.881 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the Complete Your Profile modal to close
+2026-12-15 09:21:07.882 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 500ms)
+2026-12-15 09:21:07.961 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the Complete Your Profile modal to close
+2026-12-15 09:21:08.212 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 500ms)
+2026-12-15 09:21:08.721 [main] [INFO] WaitUtil - Condition met after 839ms: Waiting for the Complete Your Profile modal to close
+2026-12-15 09:21:08.721 [main] [INFO] WebElement - Waiting for completeProfileModal to be visible (timeout: 3000ms)
+2026-12-15 09:21:11.726 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.EditorPage was opened.
+2026-12-15 09:21:11.738 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Going to 'Projects'
+2026-12-15 09:21:11.738 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-15 09:21:13.249 [main] [INFO] WebElement - Waiting for selectedTabLabel to be visible (timeout: 1500ms)
+2026-12-15 09:21:13.254 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.257 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.257 [main] [INFO] WebElement - Waiting for selectedTabLabel to be visible (timeout: 3000ms)
+2026-12-15 09:21:13.261 [main] [INFO] WebElement - Clicking with increased timeout selectedTabLabel 
+2026-12-15 09:21:13.280 [main] [INFO] WebElement - Waiting for projectsList to be visible (timeout: 1500ms)
+2026-12-15 09:21:13.701 [main] [INFO] WaitUtil - Condition met after 1962ms: Going to 'Projects'
+2026-12-15 09:21:13.701 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:21:13.747 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.768 [main] [INFO] WaitUtil - Condition met after 21ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.770 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.RepositoryPage was opened.
+2026-12-15 09:21:13.775 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.783 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.783 [main] [INFO] WebElement - Waiting for createProjectLink to be visible (timeout: 250ms)
+2026-12-15 09:21:13.792 [main] [INFO] WebElement - Clicking createProjectLink 
+2026-12-15 09:21:13.906 [main] [INFO] WaitUtil - Retrying action with polling (timeout: 40000ms, polling: 250ms): Opening the 'From archive' step of the Create project wizard
+2026-12-15 09:21:13.907 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.920 [main] [INFO] WaitUtil - Condition met after 13ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:13.921 [main] [INFO] WebElement - Waiting for methodArchive to be visible (timeout: 250ms)
+2026-12-15 09:21:13.933 [main] [INFO] WebElement - Clicking methodArchive 
+2026-12-15 09:21:14.392 [main] [INFO] WaitUtil - Waiting for condition (timeout: 3000ms, polling: 250ms): Waiting for the 'From archive' step to render
+2026-12-15 09:21:14.401 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the 'From archive' step to render
+2026-12-15 09:21:14.401 [main] [INFO] WaitUtil - Action succeeded after 494ms: Opening the 'From archive' step of the Create project wizard
+2026-12-15 09:21:14.434 [main] [INFO] WebElement - Setting input files [/home/runner/work/openl-tests/openl-tests/src/test/resources/test_data/TestProjectDependenciesAcrossBranchesUi/DependenciesAcrossBranches_Consumer.zip] to archiveUpload
+2026-12-15 09:21:14.530 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 300ms): Waiting for the name field to hold only the requested project name
+2026-12-15 09:21:14.530 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:14.590 [main] [INFO] WaitUtil - Condition met after 60ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:14.590 [main] [INFO] WebElement - Waiting for newProjectName to be visible (timeout: 250ms)
+2026-12-15 09:21:14.603 [main] [INFO] WebElement - Filling newProjectName with text: 'Consumer'
+2026-12-15 09:21:14.631 [main] [INFO] WebElement - Getting current input value from newProjectName: 'Consumer'
+2026-12-15 09:21:14.631 [main] [INFO] WaitUtil - Condition met after 101ms: Waiting for the name field to hold only the requested project name
+2026-12-15 09:21:14.631 [main] [INFO] WebElement - Waiting for newProjectBranch to be visible (timeout: 4000ms)
+2026-12-15 09:21:14.639 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:14.649 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:14.650 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:14.907 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:14.908 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:15.166 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:15.166 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:15.424 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:15.424 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:15.683 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:15.684 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:15.943 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:15.944 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:16.199 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:16.200 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:16.454 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:16.454 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:16.710 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:16.710 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:16.966 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:16.967 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:17.222 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:17.223 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:17.479 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:17.479 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:17.736 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:17.736 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:17.992 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:17.993 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:18.249 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:18.249 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:18.508 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:18.509 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:18.764 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:18.765 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:19.021 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:19.021 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:19.278 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:19.278 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:19.534 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:19.534 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:19.790 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:19.790 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:20.046 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:20.047 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:20.303 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:20.303 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:20.560 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:20.560 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:20.817 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:20.817 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:21.073 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:21.074 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:21.330 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:21.330 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:21.591 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:21.592 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:21.848 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:21.848 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:22.105 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:22.105 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:22.361 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:22.361 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:22.616 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:22.616 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:22.872 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:22.872 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:23.130 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:23.131 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:23.387 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:23.387 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:23.644 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:23.644 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:23.900 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:23.900 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:24.157 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:24.157 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:24.414 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:24.414 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:24.670 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:24.670 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:24.926 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:24.927 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:25.184 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:25.184 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:25.440 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:25.441 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:25.697 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:25.697 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:25.954 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:25.954 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:26.211 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:26.211 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:26.467 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:26.467 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:26.724 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:26.724 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:26.980 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:26.981 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:27.237 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:27.237 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:27.493 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:27.494 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:27.749 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:27.749 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:28.005 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:28.005 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:28.261 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:28.262 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:28.518 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:28.518 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:28.774 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:28.774 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:29.030 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:29.030 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:29.286 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:29.286 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:29.554 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:29.555 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:29.811 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:29.811 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:30.067 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:30.067 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:30.323 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:30.324 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:30.579 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:30.580 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:30.835 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:30.836 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:31.092 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:31.092 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:31.348 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:31.349 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:31.604 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:31.604 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:31.859 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:31.860 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:32.117 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:32.118 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:32.374 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:32.375 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:32.632 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:32.632 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:32.889 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:32.889 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:33.146 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:33.146 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:33.402 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:33.402 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:33.658 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:33.659 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:33.914 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:33.914 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:34.171 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:34.171 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:34.427 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:34.427 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:34.677 [main] [WARN] WaitUtil - Condition not met after 20000ms timeout: Waiting for the wizard to fill in the branch
+2026-12-15 09:21:34.678 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:34.683 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:34.683 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 250ms)
+2026-12-15 09:21:34.687 [main] [INFO] WebElement - Clicking newProjectSubmit 
+2026-12-15 09:21:34.739 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the wizard to close on what it was given
+2026-12-15 09:21:34.739 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:21:34.771 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:21:35.022 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:21:35.053 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:21:35.304 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:21:35.316 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:21:35.566 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:21:35.849 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:21:36.100 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:21:40.108 [main] [INFO] WaitUtil - Condition met after 5369ms: Waiting for the wizard to close on what it was given
+2026-12-15 09:21:40.109 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:21:40.121 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:40.133 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:40.133 [main] [INFO] WebElement - Waiting for modalShade to be visible (timeout: 3000ms)
+2026-12-15 09:21:43.139 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:21:43.144 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:43.147 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:43.491 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:21:43.619 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:43.632 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:43.633 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 500ms): Waiting for 'Consumer' to be listed among the projects
+2026-12-15 09:21:43.633 [main] [INFO] WebElement - Waiting for projectRow to be visible (timeout: 1000ms)
+2026-12-15 09:21:43.639 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for 'Consumer' to be listed among the projects
+2026-12-15 09:21:43.640 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for project row actions
+2026-12-15 09:21:43.643 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for project row actions
+2026-12-15 09:21:43.658 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 4000ms)
+2026-12-15 09:21:43.662 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:43.665 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:43.665 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 250ms)
+2026-12-15 09:21:43.668 [main] [INFO] WebElement - Clicking projectRowMoreBtn 
+2026-12-15 09:21:43.709 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the row overflow menu
+2026-12-15 09:21:43.715 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the row overflow menu
+2026-12-15 09:21:43.981 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:21:44.106 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.117 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.118 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.124 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.124 [main] [INFO] WebElement - Waiting for createProjectLink to be visible (timeout: 250ms)
+2026-12-15 09:21:44.129 [main] [INFO] WebElement - Clicking createProjectLink 
+2026-12-15 09:21:44.212 [main] [INFO] WaitUtil - Retrying action with polling (timeout: 40000ms, polling: 250ms): Opening the 'From archive' step of the Create project wizard
+2026-12-15 09:21:44.212 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.221 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.221 [main] [INFO] WebElement - Waiting for methodArchive to be visible (timeout: 250ms)
+2026-12-15 09:21:44.230 [main] [INFO] WebElement - Clicking methodArchive 
+2026-12-15 09:21:44.671 [main] [INFO] WaitUtil - Waiting for condition (timeout: 3000ms, polling: 250ms): Waiting for the 'From archive' step to render
+2026-12-15 09:21:44.680 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the 'From archive' step to render
+2026-12-15 09:21:44.681 [main] [INFO] WaitUtil - Action succeeded after 469ms: Opening the 'From archive' step of the Create project wizard
+2026-12-15 09:21:44.693 [main] [INFO] WebElement - Setting input files [/home/runner/work/openl-tests/openl-tests/src/test/resources/test_data/TestProjectDependenciesAcrossBranchesUi/DependenciesAcrossBranches_Provider.zip] to archiveUpload
+2026-12-15 09:21:44.736 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 300ms): Waiting for the name field to hold only the requested project name
+2026-12-15 09:21:44.736 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.824 [main] [INFO] WaitUtil - Condition met after 88ms: Waiting for the loading overlay to disappear
+2026-12-15 09:21:44.825 [main] [INFO] WebElement - Waiting for newProjectName to be visible (timeout: 250ms)
+2026-12-15 09:21:44.869 [main] [INFO] WebElement - Filling newProjectName with text: 'Provider'
+2026-12-15 09:21:44.925 [main] [INFO] WebElement - Getting current input value from newProjectName: 'Provider'
+2026-12-15 09:21:44.926 [main] [INFO] WaitUtil - Condition met after 190ms: Waiting for the name field to hold only the requested project name
+2026-12-15 09:21:44.926 [main] [INFO] WebElement - Waiting for newProjectBranch to be visible (timeout: 4000ms)
+2026-12-15 09:21:44.937 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:44.945 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:44.945 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:45.202 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:45.203 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:45.461 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:45.461 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:45.719 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:45.719 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:45.997 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:45.998 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:46.257 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:46.257 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:46.513 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:46.513 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:46.770 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:46.770 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:47.026 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:47.026 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:47.283 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:47.284 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:47.540 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:47.540 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:47.797 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:47.797 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:48.053 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:48.054 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:48.310 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:48.310 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:48.566 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:48.566 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:48.823 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:48.823 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:49.079 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:49.080 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:49.336 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:49.336 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:49.593 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:49.593 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:49.849 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:49.849 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:50.105 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:50.105 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:50.362 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:50.362 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:50.619 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:50.619 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:50.875 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:50.876 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:51.133 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:51.133 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:51.389 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:51.390 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:51.646 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:51.646 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:51.902 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:51.903 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:52.158 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:52.159 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:52.415 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:52.415 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:52.672 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:52.672 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:52.932 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:52.932 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:53.189 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:53.189 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:53.446 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:53.446 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:53.703 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:53.703 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:53.959 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:53.959 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:54.215 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:54.215 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:54.471 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:54.472 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:54.727 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:54.728 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:54.984 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:54.984 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:55.240 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:55.240 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:55.497 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:55.497 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:55.765 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:55.765 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:56.021 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:56.022 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:56.277 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:56.278 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:56.534 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:56.534 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:56.790 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:56.791 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:57.047 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:57.048 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:57.304 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:57.304 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:57.560 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:57.560 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:57.816 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:57.817 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:58.073 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:58.073 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:58.329 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:58.330 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:58.586 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:58.586 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:58.842 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:58.842 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:59.098 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:59.099 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:59.354 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:59.355 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:59.611 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:59.611 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:21:59.867 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:21:59.867 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:00.123 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:00.125 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:00.380 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:00.381 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:00.637 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:00.638 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:00.894 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:00.894 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:01.150 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:01.150 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:01.406 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:01.406 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:01.662 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:01.663 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:01.919 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:01.919 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:02.176 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:02.176 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:02.433 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:02.433 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:02.690 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:02.691 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:02.951 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:02.952 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:03.208 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:03.209 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:03.465 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:03.465 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:03.722 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:03.722 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:03.978 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:03.978 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:04.234 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:04.234 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:04.490 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:04.491 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:04.746 [main] [INFO] WebElement - Getting current input value from newProjectBranch: ''
+2026-12-15 09:22:04.747 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to fill in the branch
+2026-12-15 09:22:04.997 [main] [WARN] WaitUtil - Condition not met after 20000ms timeout: Waiting for the wizard to fill in the branch
+2026-12-15 09:22:04.997 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:05.003 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:05.003 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 250ms)
+2026-12-15 09:22:05.007 [main] [INFO] WebElement - Clicking newProjectSubmit 
+2026-12-15 09:22:05.068 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the wizard to close on what it was given
+2026-12-15 09:22:05.068 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:22:05.096 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:22:05.346 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:22:05.408 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:22:05.659 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:22:05.749 [main] [INFO] WaitUtil - Sleeping for 250ms: Polling for condition (attempt): Waiting for the wizard to close on what it was given
+2026-12-15 09:22:06.000 [main] [INFO] WebElement - Waiting for newProjectSubmit to be visible (timeout: 4000ms)
+2026-12-15 09:22:10.008 [main] [INFO] WaitUtil - Condition met after 4940ms: Waiting for the wizard to close on what it was given
+2026-12-15 09:22:10.009 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:10.017 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:10.024 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:10.024 [main] [INFO] WebElement - Waiting for modalShade to be visible (timeout: 3000ms)
+2026-12-15 09:22:13.030 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:13.034 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.037 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.136 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:13.325 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.443 [main] [INFO] WaitUtil - Condition met after 118ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.444 [main] [INFO] WaitUtil - Waiting for condition (timeout: 90000ms, polling: 500ms): Waiting for 'Provider' to be listed among the projects
+2026-12-15 09:22:13.444 [main] [INFO] WebElement - Waiting for projectRow to be visible (timeout: 1000ms)
+2026-12-15 09:22:13.455 [main] [INFO] WaitUtil - Condition met after 11ms: Waiting for 'Provider' to be listed among the projects
+2026-12-15 09:22:13.455 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for project row actions
+2026-12-15 09:22:13.459 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for project row actions
+2026-12-15 09:22:13.470 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 4000ms)
+2026-12-15 09:22:13.474 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.476 [main] [INFO] WaitUtil - Condition met after 2ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.476 [main] [INFO] WebElement - Waiting for projectRowMoreBtn to be visible (timeout: 250ms)
+2026-12-15 09:22:13.479 [main] [INFO] WebElement - Clicking projectRowMoreBtn 
+2026-12-15 09:22:13.505 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the row overflow menu
+2026-12-15 09:22:13.511 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the row overflow menu
+2026-12-15 09:22:13.777 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:13.881 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.909 [main] [INFO] WaitUtil - Condition met after 28ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.910 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the list of projects to be drawn
+2026-12-15 09:22:13.917 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the list of projects to be drawn
+2026-12-15 09:22:13.917 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 90000ms)
+2026-12-15 09:22:13.922 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.924 [main] [INFO] WaitUtil - Condition met after 2ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.925 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 250ms)
+2026-12-15 09:22:13.928 [main] [INFO] WebElement - Clicking projectNameInRow 
+2026-12-15 09:22:13.961 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.ProjectDetailPage was opened.
+2026-12-15 09:22:13.964 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.967 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:13.967 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:14.225 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:14.298 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:14.303 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.311 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.311 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 20000ms)
+2026-12-15 09:22:14.316 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.321 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.321 [main] [INFO] WebElement - Waiting for overviewEditBtn to be visible (timeout: 250ms)
+2026-12-15 09:22:14.328 [main] [INFO] WebElement - Clicking overviewEditBtn 
+2026-12-15 09:22:14.537 [main] [INFO] WebElement - Waiting for overviewDescriptionInput to be visible (timeout: 20000ms)
+2026-12-15 09:22:14.548 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.556 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.556 [main] [INFO] WebElement - Waiting for overviewDescriptionInput to be visible (timeout: 250ms)
+2026-12-15 09:22:14.564 [main] [INFO] WebElement - Filling overviewDescriptionInput with text: 'Changed before the copy'
+2026-12-15 09:22:14.631 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 20000ms)
+2026-12-15 09:22:14.659 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.683 [main] [INFO] WaitUtil - Condition met after 24ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.683 [main] [INFO] WebElement - Waiting for overviewSaveBtn to be visible (timeout: 250ms)
+2026-12-15 09:22:14.696 [main] [INFO] WebElement - Clicking overviewSaveBtn 
+2026-12-15 09:22:14.803 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:14.819 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.831 [main] [INFO] WaitUtil - Condition met after 12ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.831 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project status In Editing
+2026-12-15 09:22:14.832 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.847 [main] [INFO] WaitUtil - Condition met after 15ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:14.847 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:15.086 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:15.253 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:15.277 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.283 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.283 [main] [INFO] WebElement - Waiting for overviewRight to be visible (timeout: 250ms)
+2026-12-15 09:22:15.301 [main] [INFO] WebElement - Getting text from overviewRight: 'StatusIn EditingRepositoryDesignPathConsumerBranchmasterRevision IDc107d3ModifiedBill D'Amore IV12/15/2026 4:21:35 AMCommentProject Consumer is created.TagsNot tagged'
+2026-12-15 09:22:15.302 [main] [INFO] WaitUtil - Condition met after 471ms: Waiting for the project status In Editing
+2026-12-15 09:22:15.302 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.309 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.309 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:15.317 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:15.364 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:15.389 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.396 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.396 [main] [INFO] WebElement - Waiting for overviewRight to be visible (timeout: 250ms)
+2026-12-15 09:22:15.409 [main] [INFO] WebElement - Getting text from overviewRight: 'StatusIn EditingRepositoryDesignPathConsumerBranchmasterRevision IDc107d3ModifiedBill D'Amore IV12/15/2026 4:21:35 AMCommentProject Consumer is created.TagsNot tagged'
+2026-12-15 09:22:15.439 [main] [INFO] WebElement - Waiting for headerAction to be visible (timeout: 4000ms)
+2026-12-15 09:22:15.450 [main] [INFO] CoreComponent - Header action 'Copy' clicked on the bar
+2026-12-15 09:22:15.450 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.459 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.459 [main] [INFO] WebElement - Waiting for headerAction to be visible (timeout: 250ms)
+2026-12-15 09:22:15.467 [main] [INFO] WebElement - Clicking headerAction 
+2026-12-15 09:22:15.648 [main] [INFO] WebElement - Waiting for copyProjectSubmit to be visible (timeout: 20000ms)
+2026-12-15 09:22:15.683 [main] [INFO] WebElement - Waiting for copyProjectBranch to be visible (timeout: 20000ms)
+2026-12-15 09:22:15.697 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 200ms): Waiting for the copy dialog's suggested branch name
+2026-12-15 09:22:15.705 [main] [INFO] WebElement - Getting current input value from copyProjectBranch: 'Consumer/admin/20261215'
+2026-12-15 09:22:15.706 [main] [INFO] WaitUtil - Condition met after 9ms: Waiting for the copy dialog's suggested branch name
+2026-12-15 09:22:15.706 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.713 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.713 [main] [INFO] WebElement - Waiting for copyProjectBranch to be visible (timeout: 250ms)
+2026-12-15 09:22:15.721 [main] [INFO] WebElement - Filling copyProjectBranch with text: 'follow'
+2026-12-15 09:22:15.746 [main] [INFO] CopyProjectDialogComponent - Clicking Copy button
+2026-12-15 09:22:15.747 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.754 [main] [INFO] WaitUtil - Condition met after 7ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:15.754 [main] [INFO] WebElement - Waiting for copyProjectSubmit to be visible (timeout: 250ms)
+2026-12-15 09:22:15.764 [main] [INFO] WebElement - Clicking copyProjectSubmit 
+2026-12-15 09:22:16.039 [main] [INFO] WebElement - Waiting for configureCommitInfoShade to be visible (timeout: 4000ms)
+2026-12-15 09:22:20.056 [main] [INFO] CopyProjectDialogComponent - Confirming that the unsaved changes are discarded
+2026-12-15 09:22:20.056 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.060 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.060 [main] [INFO] WebElement - Waiting for copyProjectDiscardConfirm to be visible (timeout: 250ms)
+2026-12-15 09:22:20.065 [main] [INFO] WebElement - Clicking copyProjectDiscardConfirm 
+2026-12-15 09:22:20.101 [main] [INFO] WebElement - Waiting for copyProjectSubmit to be hidden
+2026-12-15 09:22:20.690 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:20.722 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.730 [main] [INFO] WaitUtil - Condition met after 8ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.731 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 500ms): Waiting for the project to land on branch follow
+2026-12-15 09:22:20.731 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.736 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.736 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:20.742 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:20.782 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:20.788 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.794 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.794 [main] [INFO] WebElement - Waiting for branchLabel to be visible (timeout: 250ms)
+2026-12-15 09:22:20.805 [main] [INFO] WebElement - Getting text from branchLabel: 'follow'
+2026-12-15 09:22:20.806 [main] [INFO] WaitUtil - Condition met after 75ms: Waiting for the project to land on branch follow
+2026-12-15 09:22:20.806 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the project status No Changes
+2026-12-15 09:22:20.806 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.811 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.811 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:20.817 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:20.862 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:20.869 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.874 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.874 [main] [INFO] WebElement - Waiting for overviewRight to be visible (timeout: 250ms)
+2026-12-15 09:22:20.888 [main] [INFO] WebElement - Getting text from overviewRight: 'StatusNo ChangesRepositoryDesignPathConsumerBranchfollowRevision ID577f1dModifiedBill D'Amore IV12/15/2026 4:21:35 AMCommentProject Consumer is created.TagsNot tagged'
+2026-12-15 09:22:20.888 [main] [INFO] WaitUtil - Condition met after 82ms: Waiting for the project status No Changes
+2026-12-15 09:22:20.888 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.893 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.893 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:20.897 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:20.932 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:20.938 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.944 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:20.944 [main] [INFO] WebElement - Waiting for overviewRight to be visible (timeout: 250ms)
+2026-12-15 09:22:20.954 [main] [INFO] WebElement - Getting text from overviewRight: 'StatusNo ChangesRepositoryDesignPathConsumerBranchfollowRevision ID577f1dModifiedBill D'Amore IV12/15/2026 4:21:35 AMCommentProject Consumer is created.TagsNot tagged'
+2026-12-15 09:22:21.196 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:21.325 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.332 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.332 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the list of projects to be drawn
+2026-12-15 09:22:21.336 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the list of projects to be drawn
+2026-12-15 09:22:21.336 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 90000ms)
+2026-12-15 09:22:21.340 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.342 [main] [INFO] WaitUtil - Condition met after 2ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.342 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 250ms)
+2026-12-15 09:22:21.346 [main] [INFO] WebElement - Clicking projectNameInRow 
+2026-12-15 09:22:21.376 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.ProjectDetailPage was opened.
+2026-12-15 09:22:21.376 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.380 [main] [INFO] WaitUtil - Condition met after 4ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.380 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:21.631 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:21.716 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:21.724 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.731 [main] [INFO] WaitUtil - Condition met after 6ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:21.852 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:22.023 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.103 [main] [INFO] WaitUtil - Condition met after 79ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.104 [main] [INFO] WaitUtil - Waiting for condition (timeout: 20000ms, polling: 250ms): Waiting for the list of projects to be drawn
+2026-12-15 09:22:22.132 [main] [INFO] WaitUtil - Condition met after 28ms: Waiting for the list of projects to be drawn
+2026-12-15 09:22:22.132 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 90000ms)
+2026-12-15 09:22:22.149 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.187 [main] [INFO] WaitUtil - Condition met after 38ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.187 [main] [INFO] WebElement - Waiting for projectNameInRow to be visible (timeout: 250ms)
+2026-12-15 09:22:22.199 [main] [INFO] WebElement - Clicking projectNameInRow 
+2026-12-15 09:22:22.226 [main] [INFO] CorePage - domain.ui.webstudio.pages.mainpages.ProjectDetailPage was opened.
+2026-12-15 09:22:22.227 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.230 [main] [INFO] WaitUtil - Condition met after 3ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.230 [main] [INFO] WebElement - Waiting for overviewTab to be visible (timeout: 250ms)
+2026-12-15 09:22:22.481 [main] [INFO] WebElement - Clicking overviewTab 
+2026-12-15 09:22:22.566 [main] [INFO] WebElement - Waiting for contentLoadingSpinner to be hidden
+2026-12-15 09:22:22.572 [main] [INFO] WaitUtil - Waiting for condition (timeout: 60000ms, polling: 150ms): Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.577 [main] [INFO] WaitUtil - Condition met after 5ms: Waiting for the loading overlay to disappear
+2026-12-15 09:22:22.577 [main] [INFO] WebElement - Waiting for branchLabel to be visible (timeout: 250ms)
+2026-12-15 09:22:22.590 [main] [INFO] WebElement - Getting text from branchLabel: 'follow'
+2026-12-15 09:22:22.606 [main] [INFO] DockerDriverPool - Closing Playwright Docker for thread: main
+2026-12-15 09:22:23.000 [main] [INFO] WaitUtil - Sleeping for 2000ms: Waiting for Docker daemon to complete resource cleanup
