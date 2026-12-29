@@ -81,7 +81,8 @@ public class CreateTableDialogComponent extends BaseComponent {
                 "xpath=//*[@data-testid='create-table-extends']//input | //input[@data-testid='create-table-extends']",
                 "createTableExtends");
         columnTitles = new WebElement(page,
-                "xpath=//*[@data-testid='create-table-skeleton']//thead/tr[last()]/th", "createTableColumnTitles");
+                "xpath=//*[@data-testid='create-table-skeleton']//thead/tr[not(.//*[@data-testid='create-table-header'])]/th",
+                "createTableColumnTitles");
         testedTableInput = new WebElement(page,
                 "xpath=//*[@data-testid='create-table-target']//input | //input[@data-testid='create-table-target']",
                 "createTableTestedTable");
