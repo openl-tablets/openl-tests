@@ -24,9 +24,14 @@ public class ProjectsFilterRailComponent extends BaseComponent {
     private static final int DRAG_STEPS = 20;
     private static final double TITLE_X_SHARE = 0.35;
     private static final String GROUP_ID_PREFIX = "filter-group-";
+    private static final String PICK_ALL_ID_PREFIX = "filter-all-";
+    private static final String VALUE_BOX = "xpath=.//input[@type='checkbox']"
+            + "[not(starts-with(@data-testid,'" + PICK_ALL_ID_PREFIX + "'))]";
     private static final String RAIL_MODE = "//*[@data-testid='projects-rail-mode']//label[contains(@class,'ant-segmented-item')]";
 
     private final WebElement filterGroupToggle;
+    private final WebElement filterGroupPickAll;
+    private final WebElement clearFiltersButton;
     private final WebElement filterGroupShow;
     private final WebElement filterGroupHandle;
     private final WebElement filterGroup;
@@ -51,6 +56,9 @@ public class ProjectsFilterRailComponent extends BaseComponent {
     public ProjectsFilterRailComponent(WebElement rootLocator) {
         super(rootLocator);
         filterGroupToggle = createScopedElement("xpath=.//*[@data-testid='filter-toggle-%s']", "filterGroupToggle");
+        filterGroupPickAll = createScopedElement("xpath=.//input[@data-testid='" + PICK_ALL_ID_PREFIX + "%s']",
+                "filterGroupPickAll");
+        clearFiltersButton = createScopedElement("xpath=.//*[@data-testid='projects-filter-clear']", "clearFiltersButton");
         filterGroupShow = createScopedElement("xpath=.//*[@data-testid='filter-show-%s']", "filterGroupShow");
         filterGroup = createScopedElement("xpath=.//*[@data-testid='filter-group-%s']", "filterGroup");
         filterGroupHandle = createScopedElement("xpath=.//*[@data-testid='filter-drag-%s']", "filterGroupHandle");
@@ -127,7 +135,54 @@ public class ProjectsFilterRailComponent extends BaseComponent {
     }
 
     public int countFilterValues() {
-        return getRootLocator().getLocator().locator("xpath=.//input[@type='checkbox']").count();
+        return getRootLocator().getLocator().locator(VALUE_BOX).count();
+    }
+
+    public int countGroupPickBoxes() {
+        return readTestIdSuffixes("input", PICK_ALL_ID_PREFIX).size();
+    }
+
+    public void clickGroupPickBox(String groupId) {
+        showFilters();
+        filterGroupPickAll.format(groupId).click();
+        waitUntilSpinnerLoaded();
+    }
+
+    public GroupPick getGroupPick(String groupId) {
+        showFilters();
+        String state = (String) filterGroupPickAll.format(groupId).waitForVisible(DEFAULT_TIMEOUT_MS).getLocator()
+                .evaluate("box => box.indeterminate ? 'PARTIAL' : box.checked ? 'CHECKED' : 'EMPTY'");
+        return GroupPick.valueOf(state);
+    }
+
+    public String getGroupPickLabel(String groupId) {
+        showFilters();
+        return filterGroupPickAll.format(groupId).getAttribute("aria-label");
+    }
+
+    public boolean isClearFiltersShown() {
+        return clearFiltersButton.isVisible(PROBE_MS);
+    }
+
+    public void collapseFilterGroup(String groupId) {
+        showFilters();
+        setFilterGroupExpanded(groupId, false);
+    }
+
+    public boolean isFilterGroupExpanded(String groupId) {
+        return "true".equals(filterGroupToggle.format(groupId).getAttribute("aria-expanded"));
+    }
+
+    public int countFilterValuesOf(String groupId) {
+        return filterGroup.format(groupId).getLocator().locator(VALUE_BOX).count();
+    }
+
+    public boolean isStatusFilterChecked(String status) {
+        return filterStatusCheckbox.format(status).isChecked();
+    }
+
+    public boolean isRepoFilterChecked(String repositoryNameLower) {
+        return filterRepoCheckbox.format(repositoryNameLower).isChecked();
     }
 
     public boolean waitForFilterValues(boolean shown) {
@@ -162,8 +217,12 @@ public class ProjectsFilterRailComponent extends BaseComponent {
         if (showBtn.isVisible(PROBE_MS)) {
             showBtn.click();
         }
+        setFilterGroupExpanded(groupId, true);
+    }
+
+    private void setFilterGroupExpanded(String groupId, boolean expanded) {
         WebElement toggle = filterGroupToggle.format(groupId);
-        if (toggle.isVisible(PROBE_MS) && "false".equals(toggle.getAttribute("aria-expanded"))) {
+        if (toggle.isVisible(PROBE_MS) && String.valueOf(!expanded).equals(toggle.getAttribute("aria-expanded"))) {
             toggle.click();
         }
     }
@@ -220,5 +279,11 @@ public class ProjectsFilterRailComponent extends BaseComponent {
             checkbox.click();
             waitUntilSpinnerLoaded();
         }
+    }
+
+    public enum GroupPick {
+        CHECKED,
+        PARTIAL,
+        EMPTY
     }
 }

@@ -31,10 +31,12 @@ public class TestProjectsFilterRailArrangeUi extends BaseTest {
     private static final int DROPPED_MS = 5000;
 
     @Test
-    @TestCaseId("EPBDS-16753")
+    @TestCaseId({"EPBDS-16753", "EPBDS-17312"})
     @Description("EPBDS-16753: in the arrange mode of the Filters view every group shows only its header, and a group "
             + "is dragged with the mouse by the middle of its header, not by its grip, to the last place, to the first "
-            + "place and to the middle of the rail; the Done button brings the values back and the order stays.")
+            + "place and to the middle of the rail; the Done button brings the values back and the order stays. "
+            + "EPBDS-17312: the header of a group shows no check box of its values while the filters are arranged, "
+            + "and shows it again after Done.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
     public void filterGroupsAreDraggedByTheWholeHeaderToAnyPlaceOfTheRail() {
         EditorPage editorPage = new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
@@ -52,6 +54,9 @@ public class TestProjectsFilterRailArrangeUi extends BaseTest {
         assertThat(rail.countFilterValues())
                 .as("Precondition: the groups list their values before the arrange mode")
                 .isPositive();
+        assertThat(rail.countGroupPickBoxes())
+                .as("Precondition: every group header has a check box of its values before the arrange mode")
+                .isEqualTo(initialOrder.size());
 
         rail.startArranging();
         assertThat(rail.getGroupOrder())
@@ -60,6 +65,9 @@ public class TestProjectsFilterRailArrangeUi extends BaseTest {
         rail.waitForFilterValues(false);
         assertThat(rail.countFilterValues())
                 .as("EPBDS-16753: in the arrange mode no group lists its values")
+                .isZero();
+        assertThat(rail.countGroupPickBoxes())
+                .as("EPBDS-17312: in the arrange mode no group header shows the check box of its values")
                 .isZero();
 
         dragAndExpect(rail, REPOSITORY_FILTER_GROUP, STATUS_FILTER_GROUP,
@@ -79,6 +87,9 @@ public class TestProjectsFilterRailArrangeUi extends BaseTest {
         assertThat(rail.countFilterValues())
                 .as("EPBDS-16753: after Done the groups list their values again")
                 .isPositive();
+        assertThat(rail.countGroupPickBoxes())
+                .as("EPBDS-17312: after Done every group header shows the check box of its values again")
+                .isEqualTo(initialOrder.size());
     }
 
     private void dragAndExpect(ProjectsFilterRailComponent rail, String group, String target, List<String> expected,
