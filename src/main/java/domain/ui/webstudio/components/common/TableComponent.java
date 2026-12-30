@@ -158,6 +158,17 @@ public class TableComponent extends BaseComponent {
                 "Waiting for the cell '" + text + "' to be picked");
     }
 
+    public void waitForCellText(int rowIndex, int columnIndex, String text) {
+        WaitUtil.requireCondition(() -> {
+            try {
+                WebElement cell = cellIfDrawn(rowIndex, columnIndex);
+                return cell != null && text.equals(cell.getInnerText().trim());
+            } catch (PlaywrightException beingRedrawn) {
+                return false;
+            }
+        }, DEFAULT_TIMEOUT_MS, 250, "Waiting for cell [" + rowIndex + "," + columnIndex + "] to read '" + text + "'");
+    }
+
     public void pressKeyOnPage(String key) {
         page.keyboard().press(key);
     }
