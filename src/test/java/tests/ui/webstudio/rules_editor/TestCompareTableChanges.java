@@ -301,9 +301,10 @@ public class TestCompareTableChanges extends BaseTest {
                 .as("Side by side: the earlier version holds an empty row against each insert")
                 .containsExactly(RATE_TEST, leftOut(2), "truck | 2", "", "bus | 2.5", leftOut(6), "bike | 0.5", "",
                         "car | 1.5", leftOut(5), "truck | 2", "", "bus | 2.5", leftOut(2));
-        assertThat(compareDialog.getEqualRowsLeftOut(2))
-                .as("Side by side: the counted rows stand at the same places in the later version")
-                .containsExactly(leftOut(2), leftOut(6), leftOut(5), leftOut(2));
+        assertThat(compareDialog.getRowTexts(2))
+                .as("Side by side: the later version holds each insert against an empty row, the counted rows at the same places")
+                .containsExactly(RATE_TEST, leftOut(2), "truck | 2", "car | 1.5", "bus | 2.5", leftOut(6), "bike | 0.5",
+                        "van | 1.8", "car | 1.5", leftOut(5), "truck | 2", "bus | 2.5", "bus | 2.5", leftOut(2));
 
         compareDialog.setShowEqualRows(true);
         List<String> earlier = compareDialog.getRowTexts(1);

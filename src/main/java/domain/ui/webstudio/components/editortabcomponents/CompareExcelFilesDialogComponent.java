@@ -23,7 +23,6 @@ public class CompareExcelFilesDialogComponent extends CompareLocalChangesDialogC
         compareBtn = new WebElement(getPage(), "xpath=//*[@data-testid='compare-start']", "compareFilesBtn");
     }
 
-    /** Whether the window opened on the comparison of two workbooks a reader uploads, which is what it is for. */
     public boolean offersWorkbooksToUpload() {
         return WaitUtil.waitForCondition(() -> filesToUpload.getLocator().count() > 0, DEFAULT_TIMEOUT_MS, 250,
                 "Waiting for the window to offer workbooks to be uploaded");
@@ -50,7 +49,6 @@ public class CompareExcelFilesDialogComponent extends CompareLocalChangesDialogC
         return this;
     }
 
-    /** Draws the elements that read the same on both sides as well, which the window offers to leave out. */
     public CompareExcelFilesDialogComponent setShowEqualElements(boolean shown) {
         setEqualElementsShown(shown);
         return this;

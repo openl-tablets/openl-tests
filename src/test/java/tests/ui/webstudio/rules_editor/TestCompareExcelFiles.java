@@ -240,20 +240,20 @@ public class TestCompareExcelFiles extends BaseTest {
         for (boolean equalRows : List.of(false, true)) {
             compareDialog.setShowEqualRows(equalRows);
             compareDialog.showCombined();
-            assertThat(compareDialog.getHighlightedCellCount(COMBINED))
-                    .as("Combined (equal rows %s): no cell of the moved table is marked", equalRows)
-                    .isZero();
             assertThat(compareDialog.getRowTexts(COMBINED))
                     .as("Combined (equal rows %s): no row of the moved table is marked", equalRows)
                     .containsExactly(CORE_LIMIT, "Kind | Limit", "car | 100", "truck | 200");
-            compareDialog.showSideBySide();
-            assertThat(compareDialog.getHighlightedCellCount(1) + compareDialog.getHighlightedCellCount(2))
-                    .as("Side by side (equal rows %s): no cell of the moved table is marked", equalRows)
+            assertThat(compareDialog.getHighlightedCellCount(COMBINED))
+                    .as("Combined (equal rows %s): no cell of the moved table is marked", equalRows)
                     .isZero();
+            compareDialog.showSideBySide();
             assertThat(List.of(compareDialog.getCellAddress(1, CORE_LIMIT), compareDialog.getCellAddress(2, CORE_LIMIT)))
                     .as("Side by side (equal rows %s): the table stands at A1 on the left and at D10 on the right",
                             equalRows)
                     .containsExactly("A1", "D10");
+            assertThat(compareDialog.getHighlightedCellCount(1) + compareDialog.getHighlightedCellCount(2))
+                    .as("Side by side (equal rows %s): no cell of the moved table is marked", equalRows)
+                    .isZero();
         }
 
         compareDialog.backToFilePicking();

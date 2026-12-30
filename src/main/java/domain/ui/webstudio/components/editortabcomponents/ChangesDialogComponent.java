@@ -26,11 +26,6 @@ public class ChangesDialogComponent extends BaseComponent {
                 return last ? last.searchParams.get('module') : null;
             }
             """;
-    /**
-     * Forgets the requests made so far. What the screen asks for is read from the requests the page has
-     * made, and only the reading asked for now answers the question — a reading from a moment ago would
-     * answer for the module it was opened on.
-     */
     private static final String FORGET_REQUESTS_SCRIPT = "() => performance.clearResourceTimings()";
 
     private WebElement view;
@@ -91,10 +86,6 @@ public class ChangesDialogComponent extends BaseComponent {
         return this;
     }
 
-    /**
-     * Closes the history if it stands open. It is shown in a window over the module screen, which cannot be
-     * worked on again — another table opened, another module chosen — until it is out of the way.
-     */
     public ChangesDialogComponent closeIfOpen() {
         if (!view.isVisible(CLOSE_PROBE_MS)) {
             return this;
@@ -105,7 +96,6 @@ public class ChangesDialogComponent extends BaseComponent {
         return this;
     }
 
-    /** Clears what the page has asked for so far, so the next reading is told apart from the last. */
     public void forgetRequests() {
         page.evaluate(FORGET_REQUESTS_SCRIPT);
     }
@@ -118,11 +108,6 @@ public class ChangesDialogComponent extends BaseComponent {
         return view.isVisible(timeoutInMillis);
     }
 
-    /**
-     * The module the screen asked the history for, read from the request it made. The history of a module
-     * is not named anywhere on the screen, so the only way to tell which one was asked for — which is what
-     * the defect was about — is the request itself.
-     */
     public String getRequestedModuleName() {
         WaitUtil.requireCondition(() -> lastHistoryRequestModule() != null, DEFAULT_TIMEOUT_MS, 200,
                 "Waiting for the local history to be asked for");

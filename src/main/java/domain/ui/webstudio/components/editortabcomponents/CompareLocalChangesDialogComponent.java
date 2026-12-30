@@ -391,20 +391,21 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
     }
 
     public int getRowSpanOf(int fragment, String text) {
-        String rowSpan = firstCellReading(fragment, text).getAttribute("rowspan");
+        String rowSpan = onlyCellReading(fragment, text).getAttribute("rowspan");
         return rowSpan == null ? 1 : Integer.parseInt(rowSpan);
     }
 
     public String getCellAddress(int fragment, String text) {
-        return firstCellReading(fragment, text).getAttribute("data-cell");
+        return onlyCellReading(fragment, text).getAttribute("data-cell");
     }
 
-    private Locator firstCellReading(int fragment, String text) {
+    private Locator onlyCellReading(int fragment, String text) {
         Locator cell = cellsReading(pane(fragment), text);
-        if (cell.count() == 0) {
-            throw new AssertionError(pane(fragment) + " draws no cell reading '" + text + "'");
+        int found = cell.count();
+        if (found != 1) {
+            throw new AssertionError(pane(fragment) + " draws " + found + " cells reading '" + text + "', not one");
         }
-        return cell.first();
+        return cell;
     }
 
     public List<String> getLegend() {
