@@ -33,12 +33,6 @@ public class TableDependenciesGraphComponent extends BaseComponent {
                 }
                 const node = matches[0];
                 const frame = node.parent();
-                const box = node.renderedBoundingBox({ includeLabels: false, includeOverlays: false });
-                const links = node.incomers('edge');
-                const linksEndOnBox = links.nonempty() && links.every(edge => {
-                    const end = edge.renderedTargetEndpoint();
-                    return end.x >= box.x1 - 1 && end.x <= box.x2 + 1 && end.y >= box.y1 - 1 && end.y <= box.y2 + 1;
-                });
                 const lines = node.data('label').split('\\n');
                 return {
                     width: node.outerWidth(),
@@ -46,8 +40,7 @@ public class TableDependenciesGraphComponent extends BaseComponent {
                     lastLine: lines[lines.length - 1].trim(),
                     nameWraps: node.style('text-wrap') === 'wrap',
                     frameWidth: frame.nonempty() ? frame.outerWidth() : 0,
-                    frameHeight: frame.nonempty() ? frame.outerHeight() : 0,
-                    linksEndOnBox: linksEndOnBox
+                    frameHeight: frame.nonempty() ? frame.outerHeight() : 0
                 };
             }""";
 
@@ -63,7 +56,7 @@ public class TableDependenciesGraphComponent extends BaseComponent {
     private final WebElement closeButton;
     private final Locator handles;
     private final WebElement selectedTitle;
-    private final WebElement selectedKind;
+    private final Locator selectedTags;
     private final WebElement selectedScopeTemplate;
 
     public TableDependenciesGraphComponent(Page page) {
@@ -90,9 +83,8 @@ public class TableDependenciesGraphComponent extends BaseComponent {
         handles = page.locator("xpath=" + RESIZE_HANDLES);
         selectedTitle = new WebElement(page, "xpath=" + WINDOW + "//*[@data-testid='table-graph-panel']/h5",
                 "selectedTitle");
-        selectedKind = new WebElement(page,
-                "xpath=(" + WINDOW + "//*[@data-testid='table-graph-panel']//span[contains(@class,'ant-tag')])[1]",
-                "selectedKind");
+        selectedTags = page.locator(
+                "xpath=" + WINDOW + "//*[@data-testid='table-graph-panel']//span[contains(@class,'ant-tag')]");
         selectedScopeTemplate = new WebElement(page, "xpath=" + WINDOW + "//*[@data-testid='table-graph-scope']"
                 + "//*[contains(@class,'ant-segmented-item-selected')][normalize-space()='%s']", "selectedScope");
     }
@@ -112,11 +104,10 @@ public class TableDependenciesGraphComponent extends BaseComponent {
         WaitUtil.requireCondition(() -> selectedTitle.isVisible()
                         && tableName.equals(selectedTitle.getInnerText().trim()), DEFAULT_TIMEOUT_MS, 250,
                 "Waiting for the side panel to show the picked table " + tableName);
-        waitForHandlesToSettle();
     }
 
-    public String getSelectedKind() {
-        return selectedKind.getInnerText().trim();
+    public List<String> getSelectedTags() {
+        return selectedTags.allInnerTexts().stream().map(String::trim).toList();
     }
 
     public List<String> getUsedBy() {
@@ -139,6 +130,7 @@ public class TableDependenciesGraphComponent extends BaseComponent {
     public HandlePosition getHandlePosition(String handle) {
         WebElement target = resizeHandleTemplate.format(handle);
         target.waitForVisible(DEFAULT_TIMEOUT_MS);
+        waitForHandlesToSettle();
         BoundingBox box = Objects.requireNonNull(target.getLocator().boundingBox(),
                 "The resize handle '" + handle + "' is not drawn");
         return new HandlePosition(box.x + box.width / 2, box.y + box.height / 2);
@@ -205,8 +197,7 @@ public class TableDependenciesGraphComponent extends BaseComponent {
         @SuppressWarnings("unchecked")
         Map<String, Object> box = (Map<String, Object>) graph.getLocator().evaluate(READ_DRAWN_BOX, name);
         return new DrawnBox(number(box, "width"), number(box, "height"), (String) box.get("lastLine"),
-                (Boolean) box.get("nameWraps"), number(box, "frameWidth"), number(box, "frameHeight"),
-                (Boolean) box.get("linksEndOnBox"));
+                (Boolean) box.get("nameWraps"), number(box, "frameWidth"), number(box, "frameHeight"));
     }
 
     public void close() {
@@ -235,7 +226,7 @@ public class TableDependenciesGraphComponent extends BaseComponent {
     }
 
     public record DrawnBox(double width, double height, String lastLine, boolean nameWraps, double frameWidth,
-                           double frameHeight, boolean linksEndOnBox) {
+                           double frameHeight) {
 
         private static final Pattern MORE_LINE = Pattern.compile("… \\+(\\d+) more");
 

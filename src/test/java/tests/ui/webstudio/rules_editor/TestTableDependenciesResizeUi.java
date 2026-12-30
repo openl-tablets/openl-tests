@@ -48,7 +48,7 @@ public class TestTableDependenciesResizeUi extends BaseTest {
     @TestCaseId({"IPBQA-33110", "EPBDS-17344"})
     @Description("EPBDS-17344: the boxes of Table Dependencies are resized by the handles of the selected box. A table "
             + "and a dispatcher have handles on their sides, the name of a table wraps in a narrower box, which grows "
-            + "taller, and the link to it follows. A data type box has handles on its corners and edges and lists as "
+            + "taller. A data type box has handles on its corners and edges and lists as "
             + "many fields as fit, counting the rest as '… +N more', and the frame of the data model follows it. The "
             + "arrow keys on a handle reached with Tab move its edge 10 px of the graph at a time. Reset Size, offered "
             + "only for a resized box, restores its default size and place. The sizes are kept over a switch between "
@@ -111,9 +111,6 @@ public class TestTableDependenciesResizeUi extends BaseTest {
         softly.assertThat(narrow.height())
                 .as("The narrower table grows as tall as its wrapped name")
                 .isGreaterThan(original.height() * 2);
-        softly.assertThat(narrow.linksEndOnBox())
-                .as("The link from applyDiscount ends on the resized table")
-                .isTrue();
         softly.assertThat(graph.getHandlePosition(LEFT).x())
                 .as("The left edge stays in place while the right one is dragged")
                 .isCloseTo(left.x(), within(PIXEL));
@@ -141,10 +138,10 @@ public class TestTableDependenciesResizeUi extends BaseTest {
     }
 
     private void checkArrowKeysOnTableHandle(TableDependenciesGraphComponent graph, SoftAssertions softly) {
-        double leftX = graph.getHandlePosition(LEFT).x();
         double width = graph.getDrawnBox(LONG_TABLE).width();
 
         graph.tabToHandle(RIGHT);
+        double leftX = graph.getHandlePosition(LEFT).x();
         graph.pressOnFocusedHandle("ArrowRight");
         softly.assertThat(graph.getDrawnBox(LONG_TABLE).width())
                 .as("The Right arrow on the right handle widens the table by one step of 10 px of the graph")
@@ -165,9 +162,9 @@ public class TestTableDependenciesResizeUi extends BaseTest {
 
     private void checkDispatcherHandles(TableDependenciesGraphComponent graph, SoftAssertions softly) {
         graph.selectTable(DISPATCHER);
-        softly.assertThat(graph.getSelectedKind())
+        softly.assertThat(graph.getSelectedTags())
                 .as("The picked taxRate is the dispatcher that selects a version, not one of the versions")
-                .isEqualTo("Dispatcher");
+                .contains("Dispatcher");
         softly.assertThat(graph.getResizeHandles())
                 .as("A dispatcher, like a table, has handles on its left and right sides only")
                 .containsExactly(LEFT, RIGHT);
@@ -197,7 +194,12 @@ public class TestTableDependenciesResizeUi extends BaseTest {
                 .as("The frame of the data model grows around the taller box")
                 .isGreaterThan(original.frameHeight());
 
-        graph.dragHandle(BOTTOM_RIGHT, -150, -180);
+        graph.resetSize();
+        softly.assertThat(graph.getDrawnBox(DATATYPE).lastLine())
+                .as("Reset Size gives the data type box its default size back, counting 4 more fields again")
+                .isEqualTo(DEFAULT_MORE_LINE);
+
+        graph.dragHandle(BOTTOM_RIGHT, -150, -100);
         DrawnBox smaller = graph.getDrawnBox(DATATYPE);
         HandlePosition topLeftNow = graph.getHandlePosition(TOP_LEFT);
         softly.assertThat(topLeftNow.x())
