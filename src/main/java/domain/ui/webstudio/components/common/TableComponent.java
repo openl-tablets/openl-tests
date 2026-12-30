@@ -277,9 +277,24 @@ public class TableComponent extends BaseComponent {
     }
 
     public void editCellIn(int rowIndex, int columnIndex, String editor, String text) {
+        openCellEditorIn(rowIndex, columnIndex, editor);
+        writeIntoOpenEditor(rowIndex, columnIndex, text, true);
+    }
+
+    public WebElement openCellEditorIn(int rowIndex, int columnIndex, String editor) {
         openEditorSwitch(rowIndex, columnIndex, "[normalize-space()='" + editor + "']").click();
         waitUntilTheEditorIsDrawn();
-        writeIntoOpenEditor(rowIndex, columnIndex, text, true);
+        return cellEditor;
+    }
+
+    public CellCheckBox getOpenCheckBox() {
+        if (!WaitUtil.waitForCondition(() -> "checkbox".equals(cellEditor.getAttribute("type")), DEFAULT_TIMEOUT_MS, 200,
+                "Waiting for the cell to be edited with a check box")) {
+            return CellCheckBox.ABSENT;
+        }
+        String state = (String) cellEditor.getLocator().evaluate(
+                "box => box.indeterminate ? 'PARTLY_SELECTED' : box.checked ? 'SELECTED' : 'CLEARED'");
+        return CellCheckBox.valueOf(state);
     }
 
     private Locator openEditorSwitch(int rowIndex, int columnIndex, String itemPredicate) {
@@ -444,6 +459,10 @@ public class TableComponent extends BaseComponent {
     public List<String> getHeaders() {
         WebElement headerRow = createScopedElement("xpath=.//thead/tr", "headerRow");
         return headerRow.getLocator().locator("xpath=./th").allTextContents();
+    }
+
+    public enum CellCheckBox {
+        SELECTED, CLEARED, PARTLY_SELECTED, ABSENT
     }
 
     public static class PlaywrightTableRowComponent extends BaseComponent {
