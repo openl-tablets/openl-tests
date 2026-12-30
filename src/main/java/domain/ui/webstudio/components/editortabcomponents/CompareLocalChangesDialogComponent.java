@@ -6,8 +6,10 @@ import configuration.core.ui.WebElement;
 import domain.ui.webstudio.components.BaseComponent;
 import helpers.utils.WaitUtil;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public class CompareLocalChangesDialogComponent extends BaseComponent {
 
@@ -18,17 +20,35 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
     private static final String PANE = "//div[@data-testid='compare-pane-%s']";
     private static final String ANY_PANE = "//div[starts-with(@data-testid,'compare-pane-')]";
     private static final String ROWS = "//table//tbody[not(@aria-hidden='true')]/tr";
-    private static final String ADDRESSED = "td[@data-cell][not(starts-with(@data-cell,'#'))]";
+    private static final String ADDRESSED = "td[string-length(@data-cell) > 0]"
+            + "[contains('ABCDEFGHIJKLMNOPQRSTUVWXYZ', substring(@data-cell, 1, 1))]";
     private static final String VERSION_ROW = ROWS + "[" + ADDRESSED + "]";
     private static final String LEFT_OUT_ROW = ROWS + "[not(" + ADDRESSED + ")][contains(normalize-space(),'equal row')]";
+    private static final String COLUMN_MARK = "td[starts-with(@data-cell,'^')]";
+    private static final String TABLE_ROW = ROWS + "[not(" + COLUMN_MARK + ")]";
+    private static final String ROW_TEXTS = "rows => rows.map(row => {"
+            + " const cells = [...row.querySelectorAll('td')];"
+            + " const mark = cells.find(cell => (cell.dataset.cell || '').startsWith('#'));"
+            + " const texts = cells.filter(cell => cell !== mark).map(cell => cell.innerText.replace(/\\s+/g, ' ').trim());"
+            + " const text = texts.every(value => !value) ? '' : texts.join(' | ');"
+            + " const sign = mark ? mark.innerText.trim() : '';"
+            + " return sign ? sign + ' ' + text : text; })";
+    private static final String TREE_STATUSES = "nodes => nodes.map(node => {"
+            + " const title = node.querySelector('.ant-tree-title');"
+            + " const icon = title && title.querySelector('span[role=img][title]');"
+            + " return [title ? title.innerText.trim() : '', icon ? icon.getAttribute('title') : '']; })"
+            + ".filter(entry => entry[0])";
     private static final String VIEW_OPTION = "//*[@data-testid='%s']//label[contains(@class,'ant-segmented-item')]";
     private static final String SIDE_BY_SIDE = "Side by side";
+    private static final String COMBINED_VIEW = "Combined";
+    private static final String ADDED_PAINT = "rgb(246, 255, 237)";
+    private static final String REMOVED_PAINT = "rgb(255, 242, 240)";
     private static final String ALL_VERSIONS = "All Versions";
     private static final String CHANGED_FRAME = "rgb(250, 173, 20)";
     private static final String CONFLICT_FRAME = "rgb(255, 77, 79)";
     private static final String RESTYLED = ANY_PANE + "//*[@data-testid='compare-restyled']";
     private static final String ALL_DASHED = "frames => frames.length > 0 && frames.every(frame => getComputedStyle(frame).outlineStyle === 'dashed')";
-    private static final List<String> ADDED_OR_REMOVED = List.of("rgb(246, 255, 237)", "rgb(255, 242, 240)");
+    private static final List<String> ADDED_OR_REMOVED = List.of(ADDED_PAINT, REMOVED_PAINT);
     private static final String COUNT_MARKED = "(cells, marks) => cells.filter(cell => {"
             + " const style = getComputedStyle(cell);"
             + " return marks.frames.some(colour => style.boxShadow.includes(colour))"
@@ -49,6 +69,9 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
     private final WebElement backBtn;
     private final WebElement treeNodeTemplate;
     private final WebElement treeSwitcherTemplate;
+    private final WebElement hideTreeBtn;
+    private final WebElement showTreeBtn;
+    private final WebElement legend;
 
     private final Page comparePopup;
 
@@ -70,6 +93,9 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
         conflictText = new WebElement(getPage(), "xpath=//*[@data-testid='compare-conflict-text']", "compareConflictText");
         backBtn = new WebElement(getPage(), "xpath=//button[@data-testid='compare-back']", "compareBackBtn");
         errorNotice = new WebElement(getPage(), "xpath=//*[@data-testid='compare-error']", "compareError");
+        hideTreeBtn = new WebElement(getPage(), "xpath=//button[@data-testid='compare-tree-hide']", "compareTreeHide");
+        showTreeBtn = new WebElement(getPage(), "xpath=//button[@data-testid='compare-tree-show']", "compareTreeShow");
+        legend = new WebElement(getPage(), "xpath=//*[@data-testid='compare-legend']", "compareLegend");
         String named = "[.//span[contains(@class,'ant-tree-title')]"
                 + "[normalize-space()=\"%1$s\" or starts-with(normalize-space(),\"%1$s\")]]";
         treeNodeTemplate = new WebElement(getPage(),
@@ -162,19 +188,31 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
 
     public boolean isDrawnAsOneTable() {
         return getPage().locator("xpath=" + pane(COMBINED)).count() > 0
-                && "Combined".equals(selectedOption("compare-view"));
+                && COMBINED_VIEW.equals(selectedOption("compare-view"));
     }
 
     public void showSideBySide() {
-        if (SIDE_BY_SIDE.equals(selectedOption("compare-view"))) {
+        selectView(SIDE_BY_SIDE, () -> getPage().locator("xpath=" + pane(COMBINED)).count() == 0
+                        && (getPage().locator("xpath=" + pane(1)).count() > 0 || getPage().locator("xpath=" + pane(2)).count() > 0),
+                "Waiting for the two versions to stand side by side");
+    }
+
+    public void showCombined() {
+        selectView(COMBINED_VIEW, () -> getPage().locator("xpath=" + pane(COMBINED)).count() > 0,
+                "Waiting for the two versions to be drawn as one table");
+    }
+
+    private void selectView(String view, Supplier<Boolean> drawn, String waitMessage) {
+        if (view.equals(selectedOption("compare-view"))) {
             return;
         }
-        Locator option = getPage().locator("xpath=" + String.format(VIEW_OPTION, "compare-view")
-                + "[normalize-space()='" + SIDE_BY_SIDE + "']");
-        option.click();
-        WaitUtil.requireCondition(() -> getPage().locator("xpath=" + pane(COMBINED)).count() == 0
-                        && (getPage().locator("xpath=" + pane(1)).count() > 0 || getPage().locator("xpath=" + pane(2)).count() > 0),
-                DEFAULT_TIMEOUT_MS, 250, "Waiting for the two versions to stand side by side");
+        getPage().locator("xpath=" + String.format(VIEW_OPTION, "compare-view")
+                + "[normalize-space()='" + view + "']").click();
+        WaitUtil.requireCondition(drawn, DEFAULT_TIMEOUT_MS, 250, waitMessage);
+    }
+
+    public String getSelectedView() {
+        return selectedOption("compare-view");
     }
 
     public String getConflictView() {
@@ -202,6 +240,30 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
     public String getTreeItemStatus(String name) {
         return treeNodeTemplate.format(asShown(name)).waitForVisible(DEFAULT_TIMEOUT_MS)
                 .child("xpath=.//span[contains(@class,'ant-tree-title')]//span[@role='img'][@title]").getAttribute("title");
+    }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, String> getTreeStatuses() {
+        WaitUtil.waitForListNotEmpty(this::treeTitles, COMPARISON_TIMEOUT_MS, 250,
+                "Waiting for the comparison to list its elements");
+        List<List<String>> entries = (List<List<String>>) getPage().locator("xpath=" + TREE_NODE).evaluateAll(TREE_STATUSES);
+        Map<String, String> statuses = new LinkedHashMap<>();
+        entries.forEach(entry -> statuses.put(entry.get(0), entry.get(1)));
+        return statuses;
+    }
+
+    public void hideTree() {
+        hideTreeBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();
+        tree.waitForHidden(DEFAULT_TIMEOUT_MS);
+    }
+
+    public void showTree() {
+        showTreeBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();
+        tree.waitForVisible(DEFAULT_TIMEOUT_MS);
+    }
+
+    public boolean isTreeShown() {
+        return tree.getLocator().isVisible();
     }
 
     public void waitForCellReading(String text) {
@@ -301,6 +363,59 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
                 .map(text -> text.replaceAll("\\s+", " ").trim()).toList();
     }
 
+    @SuppressWarnings("unchecked")
+    public List<String> getRowTexts(int fragment) {
+        return (List<String>) settled(getPage().locator("xpath=" + pane(fragment) + TABLE_ROW), fragment)
+                .evaluateAll(ROW_TEXTS);
+    }
+
+    public List<String> getColumnMarks(int fragment) {
+        return getPage().locator("xpath=" + pane(fragment) + ROWS + "/" + COLUMN_MARK).allInnerTexts().stream()
+                .map(String::trim).toList();
+    }
+
+    public boolean isCellAdded(int fragment, String text) {
+        return isMarked(fragment, text, List.of(), List.of(ADDED_PAINT));
+    }
+
+    public boolean isCellRemoved(int fragment, String text) {
+        return isMarked(fragment, text, List.of(), List.of(REMOVED_PAINT));
+    }
+
+    public boolean isCellFramedAsChanged(int fragment, String text) {
+        return isMarked(fragment, text, List.of(CHANGED_FRAME), List.of());
+    }
+
+    private boolean isMarked(int fragment, String text, List<String> frames, List<String> paints) {
+        return countMarked(cellsReading(pane(fragment), text), frames, paints) > 0;
+    }
+
+    public int getRowSpanOf(int fragment, String text) {
+        String rowSpan = firstCellReading(fragment, text).getAttribute("rowspan");
+        return rowSpan == null ? 1 : Integer.parseInt(rowSpan);
+    }
+
+    public String getCellAddress(int fragment, String text) {
+        return firstCellReading(fragment, text).getAttribute("data-cell");
+    }
+
+    private Locator firstCellReading(int fragment, String text) {
+        Locator cell = cellsReading(pane(fragment), text);
+        if (cell.count() == 0) {
+            throw new AssertionError(pane(fragment) + " draws no cell reading '" + text + "'");
+        }
+        return cell.first();
+    }
+
+    public List<String> getLegend() {
+        return legend.waitForVisible(DEFAULT_TIMEOUT_MS).getInnerText().lines()
+                .map(String::trim).filter(line -> !line.isEmpty()).toList();
+    }
+
+    public boolean isShowEqualRowsSelected() {
+        return showEqualRowsCheckbox.waitForVisible(DEFAULT_TIMEOUT_MS).isChecked();
+    }
+
     private Locator cellsReading(String pane, String text) {
         return getPage().locator("xpath=" + pane + "//" + ADDRESSED + "[normalize-space()=\"" + text + "\"]");
     }
@@ -343,12 +458,15 @@ public class CompareLocalChangesDialogComponent extends BaseComponent {
     }
 
     public int getNumberOfRows(int fragment) {
-        Locator rows = versionRows(pane(fragment));
+        return settled(versionRows(pane(fragment)), fragment).count();
+    }
+
+    private static Locator settled(Locator rows, int fragment) {
         WaitUtil.waitForCondition(() -> rows.count() > 0, DEFAULT_TIMEOUT_MS, 250,
                 "Waiting for the rows of version " + fragment);
         WaitUtil.waitForStableSize(rows::count, DEFAULT_TIMEOUT_MS, 250,
                 "Waiting for the rows of version " + fragment + " to settle");
-        return rows.count();
+        return rows;
     }
 
     public int getNumberOfColumns(int fragment) {

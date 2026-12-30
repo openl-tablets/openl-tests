@@ -17,8 +17,15 @@ import helpers.utils.WaitUtil;
 import org.testng.annotations.Test;
 import tests.BaseTest;
 
+import java.util.List;
+import java.util.Map;
+
 import static domain.ui.webstudio.components.editortabcomponents.CompareLocalChangesDialogComponent.COMBINED;
 import static org.assertj.core.api.Assertions.assertThat;
+import static tests.ui.webstudio.rules_editor.CompareRowTexts.CHANGED_MARK;
+import static tests.ui.webstudio.rules_editor.CompareRowTexts.changed;
+import static tests.ui.webstudio.rules_editor.CompareRowTexts.marked;
+import static tests.ui.webstudio.rules_editor.CompareRowTexts.openTable;
 
 public class TestCompareExcelFiles extends BaseTest {
 
@@ -32,12 +39,33 @@ public class TestCompareExcelFiles extends BaseTest {
     private static final String RATE = "SimpleRules Double Rate(String kind)";
     private static final String LIMIT = "SimpleRules Integer Limit(String kind)";
     private static final String CHANGED = "Changed";
+    private static final String ADDED = "Added";
+    private static final String REMOVED = "Removed";
+    private static final String MOVED = "Moved";
+    private static final String EQUAL = "Equal";
+    private static final String CORE = "Compare_core.xlsx";
+    private static final String CORE_MOVED = "Compare_core_moved.xlsx";
+    private static final String CORE_MOVED_CHANGED = "Compare_core_moved_changed.xlsx";
+    private static final String PUSH_BASE = "Push_base.xlsx";
+    private static final String KINDS_BASE = "Kinds_base.xlsx";
+    private static final String KINDS_CHANGED = "Kinds_changed.xlsx";
+    private static final String CORE_RATE = "SmartRules Double Rate(String kind)";
+    private static final String CORE_DISCOUNT = "SmartRules Double Discount(String tier)";
+    private static final String CORE_COVERAGE = "SmartRules Integer Coverage(String plan, String benefit)";
+    private static final String CORE_PRICE = "SmartRules Double Price(String product)";
+    private static final String CORE_RATE_TEST = "Test Rate RateTest";
+    private static final String CORE_LIMIT = "SmartRules Integer Limit(String kind)";
+    private static final String KINDS_LABEL = "SmartRules String Label(String code)";
+    private static final String MOVED_LINE = "Moved from A1:B4 to D10:E13";
 
     @Test
-    @TestCaseId({"IPBQA-28380", "EPBDS-16578"})
+    @TestCaseId({"IPBQA-28380", "EPBDS-16578", "IPBQA-33105", "IPBQA-33106", "EPBDS-12415"})
     @Description("Compare Excel files: the action opens the comparison of two workbooks a reader uploads, "
             + "which lists the sheets that differ and marks the cells that changed, "
-            + "including the cells of a table that changed both its width and its height (EPBDS-16578).")
+            + "including the cells of a table that changed both its width and its height (EPBDS-16578); "
+            + "a cell is Changed when the kind of its value, its comment or its merging differs (IPBQA-33105); "
+            + "the tree marks sheets and tables Added, Removed, Changed, Moved or Equal, names the old and new place "
+            + "of a moved table, and can be hidden (IPBQA-33106).")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
     public void testCompareExcelFiles() {
         String projectName = WorkflowService.loginCreateProjectFromTemplate(User.ADMIN, "Sample Project");
@@ -168,6 +196,114 @@ public class TestCompareExcelFiles extends BaseTest {
         assertThat(compareDialog.getHighlightedCellCount(2))
                 .as("The second version marks the renamed field, the added row and the added column")
                 .isEqualTo(7);
+
+        compareDialog.backToFilePicking();
+        compareDialog.setShowEqualElements(false);
+        compareFiles(compareDialog, KINDS_BASE, KINDS_CHANGED);
+        assertThat(compareDialog.getTreeStatuses())
+                .as("The tree lists the Label table under Rules as Changed")
+                .containsExactly(Map.entry("Rules", CHANGED), Map.entry(KINDS_LABEL, CHANGED));
+
+        openTable(compareDialog, KINDS_LABEL);
+        compareDialog.showCombined();
+        assertThat(compareDialog.getRowTexts(COMBINED))
+                .as("Combined: A changed its value type, B its comment, D and E their merging; C is not marked")
+                .containsExactly(KINDS_LABEL, "Code | Label",
+                        marked(CHANGED_MARK, "A | " + changed("100", "100") + " Value type: " + changed("text", "number")),
+                        marked(CHANGED_MARK, "B | " + changed("Basic", "Basic") + " Comment: " + changed("none", "Checked by the actuary")),
+                        "C | Gold", marked(CHANGED_MARK, "D | " + changed("Silver", "Silver")), marked(CHANGED_MARK, "E"));
+        assertThat(compareDialog.isCellFramedAsChanged(COMBINED, changed("Silver", "Silver")))
+                .as("Combined: the cell of D is framed as changed")
+                .isTrue();
+        assertThat(compareDialog.isCellFramedAsChanged(COMBINED, "Gold"))
+                .as("Combined: the cell of C is not framed")
+                .isFalse();
+
+        compareDialog.showSideBySide();
+        assertThat(compareDialog.getRowSpanOf(2, "Silver"))
+                .as("Side by side: the later version shows Silver as one cell over the rows of D and E")
+                .isEqualTo(2);
+        assertThat(compareDialog.isCellFramedAsChanged(2, "Silver"))
+                .as("Side by side: the merged Silver cell is framed as changed")
+                .isTrue();
+        assertThat(compareDialog.isCellFramedAsChanged(2, "Gold"))
+                .as("Side by side: the row of C is not framed")
+                .isFalse();
+
+        compareDialog.backToFilePicking();
+        compareFiles(compareDialog, CORE, CORE_MOVED);
+        assertThat(compareDialog.getTreeStatuses())
+                .as("Only the sheet Limits is listed: Changed, its table Moved with the old and the new place")
+                .containsExactly(Map.entry("Limits", CHANGED), Map.entry(CORE_LIMIT, MOVED), Map.entry(MOVED_LINE, MOVED));
+
+        openTable(compareDialog, CORE_LIMIT);
+        for (boolean equalRows : List.of(false, true)) {
+            compareDialog.setShowEqualRows(equalRows);
+            compareDialog.showCombined();
+            assertThat(compareDialog.getHighlightedCellCount(COMBINED))
+                    .as("Combined (equal rows %s): no cell of the moved table is marked", equalRows)
+                    .isZero();
+            assertThat(compareDialog.getRowTexts(COMBINED))
+                    .as("Combined (equal rows %s): no row of the moved table is marked", equalRows)
+                    .containsExactly(CORE_LIMIT, "Kind | Limit", "car | 100", "truck | 200");
+            compareDialog.showSideBySide();
+            assertThat(compareDialog.getHighlightedCellCount(1) + compareDialog.getHighlightedCellCount(2))
+                    .as("Side by side (equal rows %s): no cell of the moved table is marked", equalRows)
+                    .isZero();
+            assertThat(List.of(compareDialog.getCellAddress(1, CORE_LIMIT), compareDialog.getCellAddress(2, CORE_LIMIT)))
+                    .as("Side by side (equal rows %s): the table stands at A1 on the left and at D10 on the right",
+                            equalRows)
+                    .containsExactly("A1", "D10");
+        }
+
+        compareDialog.backToFilePicking();
+        compareFiles(compareDialog, CORE, CORE_MOVED_CHANGED);
+        assertThat(compareDialog.getTreeStatuses())
+                .as("A moved table that also changed is Changed and still names both places")
+                .containsExactly(Map.entry("Limits", CHANGED), Map.entry(CORE_LIMIT, CHANGED), Map.entry(MOVED_LINE, MOVED));
+        openTable(compareDialog, CORE_LIMIT);
+        compareDialog.showCombined();
+        assertThat(compareDialog.getRowTexts(COMBINED))
+                .as("Combined: the row of car is Changed from 100 to 150")
+                .containsExactly(CORE_LIMIT, "Kind | Limit", marked(CHANGED_MARK, "car | " + changed("100", "150")),
+                        "truck | 200");
+
+        compareDialog.backToFilePicking();
+        compareDialog.setShowEqualElements(true);
+        compareFiles(compareDialog, CORE, CORE_MOVED);
+        Map<String, String> allElements = compareDialog.getTreeStatuses();
+        assertThat(allElements)
+                .as("With Show equal elements every sheet and table is listed, the sheet Limits Changed and Limit Moved")
+                .containsEntry("Limits", CHANGED)
+                .containsEntry(CORE_LIMIT, MOVED)
+                .containsKeys("Rules", "Plans", "Prices", "Tests", "Datatype Vehicle", CORE_RATE, CORE_DISCOUNT,
+                        CORE_COVERAGE, CORE_PRICE, CORE_RATE_TEST);
+        assertThat(allElements.entrySet().stream()
+                .filter(element -> !List.of("Limits", CORE_LIMIT, MOVED_LINE).contains(element.getKey()))
+                .map(Map.Entry::getValue).distinct().toList())
+                .as("With Show equal elements every other sheet and table is Equal")
+                .containsExactly(EQUAL);
+
+        compareDialog.backToFilePicking();
+        compareDialog.setShowEqualElements(false);
+        compareFiles(compareDialog, PUSH_BASE, KINDS_BASE);
+        assertThat(compareDialog.getTreeStatuses())
+                .as("Tables only in the first workbook are Removed, the table only in the second is Added")
+                .containsEntry("Rules", CHANGED)
+                .containsEntry("Datatype Vehicle", REMOVED)
+                .containsEntry(CORE_RATE, REMOVED)
+                .containsEntry(CORE_DISCOUNT, REMOVED)
+                .containsEntry(KINDS_LABEL, ADDED)
+                .hasSize(5);
+
+        compareDialog.hideTree();
+        assertThat(compareDialog.isTreeShown())
+                .as("The button at the top right of the tree hides it")
+                .isFalse();
+        compareDialog.showTree();
+        assertThat(compareDialog.isTreeShown())
+                .as("The second click shows the tree again")
+                .isTrue();
 
         compareDialog.close();
     }
@@ -301,6 +437,10 @@ public class TestCompareExcelFiles extends BaseTest {
                 .as("The comparison of revisions frames the table with a dashed line")
                 .isTrue();
         revisionsDialog.close();
+    }
+
+    private static void compareFiles(CompareExcelFilesDialogComponent dialog, String first, String second) {
+        dialog.compare(TestDataUtil.getFilePathFromResources(first), TestDataUtil.getFilePathFromResources(second));
     }
 
     private void compareWithBase(CompareExcelFilesDialogComponent dialog, String secondFile) {

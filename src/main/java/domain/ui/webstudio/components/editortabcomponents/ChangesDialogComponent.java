@@ -196,6 +196,12 @@ public class ChangesDialogComponent extends BaseComponent {
         return new CompareLocalChangesDialogComponent(comparePopup);
     }
 
+    public CompareLocalChangesDialogComponent compare(int firstRow, int secondRow) {
+        setCompareCheckbox(firstRow, true);
+        setCompareCheckbox(secondRow, true);
+        return clickCompare().waitForDialogToAppear();
+    }
+
     public void clickRestoreAtRow(int rowIndex) {
         rowRestoreLinkTemplate.format(String.valueOf(rowIndex)).waitForVisible(DEFAULT_TIMEOUT_MS).click();
         confirmRestoreBtn.waitForVisible(DEFAULT_TIMEOUT_MS).click();

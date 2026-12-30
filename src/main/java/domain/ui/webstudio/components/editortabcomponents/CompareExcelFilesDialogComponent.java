@@ -69,4 +69,8 @@ public class CompareExcelFilesDialogComponent extends CompareLocalChangesDialogC
         waitForDialogToAppear();
         return this;
     }
+
+    public CompareExcelFilesDialogComponent compare(String firstFilePath, String secondFilePath) {
+        return clearPickedFiles().uploadFile(firstFilePath).uploadFile(secondFilePath).clickCompareExcel();
+    }
 }
