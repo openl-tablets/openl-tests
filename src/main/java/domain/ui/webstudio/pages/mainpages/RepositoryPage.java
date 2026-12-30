@@ -22,6 +22,7 @@ public class RepositoryPage extends BasePage {
     private WebElement createProjectLink;
     private ProjectsTableComponent projectsListTable;
     private ProjectsFilterRailComponent filterRail;
+    private ProjectsTreeComponent projectsTree;
     private WebElement discardCloseConfirmBtn;
     private WebElement mergeSummaryCloseBtn;
     private WebElement mergeSummaryResult;
@@ -50,6 +51,7 @@ public class RepositoryPage extends BasePage {
         refreshBtn = new WebElement(page, "xpath=//a[@id='designRepoRefresh']", "refreshBtn");
         projectsListTable = new ProjectsTableComponent(page);
         filterRail = new ProjectsFilterRailComponent(page);
+        projectsTree = new ProjectsTreeComponent(page);
         discardCloseConfirmBtn = new WebElement(page, "xpath=//*[@data-testid='discard-close-confirm']", "discardCloseConfirmBtn");
         mergeSummaryCloseBtn = new WebElement(page, "xpath=//*[@data-testid='merge-summary-close']", "mergeSummaryCloseBtn");
         mergeSummaryResult = new WebElement(page, "xpath=//*[@data-testid='merge-summary-result']", "mergeSummaryResult");

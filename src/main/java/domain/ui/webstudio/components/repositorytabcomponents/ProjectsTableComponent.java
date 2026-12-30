@@ -11,6 +11,8 @@ import java.util.List;
 
 public class ProjectsTableComponent extends BaseComponent {
 
+    public static final String REMOVED_MARK_COLOUR = "rgb(250, 173, 20)";
+    public static final String NEW_MARK_COLOUR = "rgb(82, 196, 26)";
     private static final String OVERFLOW_TRIGGER_LABEL = "Actions";
     private static final int PROBE_MS = DEFAULT_TIMEOUT_MS / 5;
     private static final int ACTION_CLICK_TIMEOUT_MS = DEFAULT_TIMEOUT_MS / 2;
@@ -28,6 +30,8 @@ public class ProjectsTableComponent extends BaseComponent {
     private final WebElement rowActionButtons;
     private final WebElement overflowMenuItem;
     private final WebElement overflowMenuItems;
+    private final WebElement nameText;
+    private final WebElement markedName;
 
     public ProjectsTableComponent(Page page) {
         this(new WebElement(page, "xpath=//*[@data-testid='projects-table']", "projectsTable"));
@@ -49,6 +53,8 @@ public class ProjectsTableComponent extends BaseComponent {
         rowActionButtons = createScopedElement("xpath=.//tr[starts-with(@data-testid,'project-row')][.//span[normalize-space()='%s']]//button[@aria-label]", "projectRowActionButtons");
         overflowMenuItem = new WebElement(page, "xpath=//div[contains(@class,'ant-dropdown')][not(contains(@class,'ant-dropdown-hidden'))]//li[contains(@class,'ant-dropdown-menu-item')][normalize-space()='%s']", "overflowMenuItem");
         overflowMenuItems = new WebElement(page, "xpath=//div[contains(@class,'ant-dropdown')][not(contains(@class,'ant-dropdown-hidden'))]//li[contains(@class,'ant-dropdown-menu-item')]", "overflowMenuItems");
+        nameText = createScopedElement("xpath=(.//tr[starts-with(@data-testid,'project-row')]//span[normalize-space()='%s'][not(.//span)])[1]", "projectNameText");
+        markedName = createScopedElement("xpath=(.//tr[starts-with(@data-testid,'project-row')]//span[starts-with(@data-testid,'row-origin-')][normalize-space()='%s'])[1]", "markedProjectName");
     }
 
     public boolean isProjectPresent(String projectName) {
@@ -150,5 +156,19 @@ public class ProjectsTableComponent extends BaseComponent {
             }
         }
         return projectNames;
+    }
+
+    public boolean isNameMarked(String projectName) {
+        waitUntilTheListIsDrawn();
+        return markedName.format(projectName).exists();
+    }
+
+    public String getNameColour(String projectName) {
+        waitUntilTheListIsDrawn();
+        return nameText.format(projectName).waitForVisible(DEFAULT_TIMEOUT_MS).getCssValue("color");
+    }
+
+    public String getMarkedNameTooltip(String projectName) {
+        return readTooltipOf(markedName.format(projectName).waitForVisible(DEFAULT_TIMEOUT_MS));
     }
 }

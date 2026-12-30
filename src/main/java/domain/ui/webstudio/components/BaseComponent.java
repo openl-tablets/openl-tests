@@ -25,6 +25,7 @@ public abstract class BaseComponent extends CoreComponent {
     @Getter
     private WebElement modalOkBtn;
     private WebElement notificationPanel;
+    private WebElement shownTooltip;
 
     public BaseComponent(Page page) {
         super(page);
@@ -41,6 +42,8 @@ public abstract class BaseComponent extends CoreComponent {
         messages = createComponentList(MessageComponent.class, "xpath=//div[contains(@class,'ant-notification-notice-wrapper')]", "Studio Messages");
         modalOkBtn = new WebElement(page, "xpath=//div[contains(@class,'ant-modal-container')]//button[./span[contains(text(),'OK')]]", "applyChangesBtn");
         notificationPanel = new WebElement(page, "xpath=//div[@data-show='true' and contains(@class, 'ant-alert-banner')]", "Notification Panel");
+        shownTooltip = new WebElement(page, "xpath=(//div[@role='tooltip'][contains(@class,'ant-tooltip-container')]"
+                + "[not(ancestor::div[contains(@class,'ant-tooltip-hidden')])])[last()]", "shownTooltip");
     }
 
     public void waitUntilSpinnerLoaded() {
@@ -76,6 +79,14 @@ public abstract class BaseComponent extends CoreComponent {
      */
     protected void movePointerAway() {
         page.mouse().move(2, 2);
+    }
+
+    protected String readTooltipOf(WebElement target) {
+        target.hover();
+        String text = shownTooltip.waitForVisible(DEFAULT_TIMEOUT_MS).getInnerText().trim();
+        movePointerAway();
+        shownTooltip.waitForHidden(DEFAULT_TIMEOUT_MS);
+        return text;
     }
 
     /**
