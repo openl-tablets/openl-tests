@@ -43,6 +43,7 @@ public class TestProjectDependenciesAcrossBranchesUi extends BaseTest {
     private static final String DESIGN = "Design";
     private static final String IN_EDITING = "In Editing";
     private static final String NO_CHANGES = "No Changes";
+    private static final String CLOSED = "Closed";
     private static final String DEPENDS_ON = "Depends on";
     private static final String USED_BY = "Used by";
     private static final String NOT_FOUND = "Not Found";
@@ -165,9 +166,10 @@ public class TestProjectDependenciesAcrossBranchesUi extends BaseTest {
     }
 
     @Test
-    @TestCaseId("EPBDS-8462")
+    @TestCaseId({"EPBDS-8462", "EPBDS-10985", "IPBQA-30700", "EPBDS-10490"})
     @Description("EPBDS-8462: a dependency of another design repository keeps its branch when the project moves to "
-            + "a new branch, and opening the project does not offer to move it.")
+            + "a new branch, and opening the project does not offer to move it. EPBDS-10490: the closed dependency "
+            + "is opened together with the project.")
     @AppContainerConfig(startParams = AppContainerStartParameters.STUDIO_REF_REPOSITORIES_PARAMS)
     public void dependencyOfAnotherRepositoryKeepsItsBranch() {
         EditorPage editorPage = new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
@@ -194,6 +196,34 @@ public class TestProjectDependenciesAcrossBranchesUi extends BaseTest {
                 .as("Opening Consumer on " + SIDE + " does not offer to move Provider of another repository")
                 .isFalse();
         openConsumer.cancel();
+
+        repositoryPage.openProjectsList().openProjectDetail(PROVIDER).clickHeaderAction("Close").waitForStatus(CLOSED);
+        ProjectDetailPage consumer = repositoryPage.openProjectsList().openProjectDetail(CONSUMER);
+        assertThat(consumer.getOverviewRepository())
+                .as("Consumer is the project of " + DESIGN)
+                .isEqualTo(DESIGN);
+        assertThat(consumer.waitForStatus(CLOSED))
+                .as("Consumer is closed before it is opened together with Provider")
+                .isEqualTo(CLOSED);
+        consumer.clickHeaderAction("Open");
+        openConsumer.waitForVisible();
+        assertThat(openConsumer.isOpenDependenciesChecked())
+                .as("Opening Consumer offers, checked by default, to open the closed Provider of another repository")
+                .isTrue();
+        openConsumer.open();
+        assertThat(consumer.waitForStatus(NO_CHANGES))
+                .as("Consumer is opened")
+                .isEqualTo(NO_CHANGES);
+        ProjectDetailPage provider = repositoryPage.openProjectsList().openProjectDetail(PROVIDER);
+        assertThat(provider.waitForStatus(NO_CHANGES))
+                .as("Provider of " + OPENL_RATING + " is opened together with Consumer")
+                .isEqualTo(NO_CHANGES);
+        assertThat(provider.getOverviewRepository())
+                .as("Provider is the project of another repository")
+                .isEqualTo(OPENL_RATING);
+        assertThat(provider.getCurrentBranch())
+                .as("Provider is opened on its own branch")
+                .isEqualTo(DEVELOPMENT);
     }
 
     private void assertSyncBranchListSpinsWhileBranchesAreRead(ProjectDetailPage detail) {

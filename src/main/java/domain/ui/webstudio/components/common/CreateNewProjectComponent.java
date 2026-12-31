@@ -259,6 +259,11 @@ public class CreateNewProjectComponent extends BaseComponent {
         return this;
     }
 
+    public CreateNewProjectComponent uploadExcelFile(String fileName) {
+        excelUpload.setInputFiles(TestDataUtil.getFilePathFromResources(fileName));
+        return this;
+    }
+
     public CreateNewProjectComponent uploadOpenApiSpec(String fileName) {
         openApiUpload.setInputFiles(TestDataUtil.getFilePathFromResources(fileName));
         return this;

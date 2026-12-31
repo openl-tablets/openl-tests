@@ -29,6 +29,10 @@ public class OpenProjectDialogComponent extends BaseComponent {
         return this;
     }
 
+    public boolean isOpenDependenciesChecked() {
+        return openDependenciesCheckbox.isChecked();
+    }
+
     public boolean isSwitchDependenciesShown() {
         return switchDependenciesCheckbox.isVisible();
     }

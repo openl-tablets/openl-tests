@@ -8,10 +8,14 @@ import configuration.driver.DriverPool;
 import domain.serviceclasses.constants.User;
 import domain.ui.webstudio.components.admincomponents.RepositoriesPageComponent;
 import domain.ui.webstudio.components.common.CreateNewProjectComponent;
+import domain.ui.webstudio.components.common.CreateNewProjectComponent.TabName;
 import domain.ui.webstudio.components.common.TabSwitcherComponent;
 import domain.ui.webstudio.components.editortabcomponents.EditProjectDialogComponent;
 import domain.ui.webstudio.components.repositorytabcomponents.CopyProjectDialogComponent;
+import domain.ui.webstudio.components.repositorytabcomponents.DeployModalComponent;
+import domain.ui.webstudio.components.repositorytabcomponents.OpenProjectDialogComponent;
 import domain.ui.webstudio.pages.mainpages.AdminPage;
+import domain.ui.webstudio.pages.mainpages.DeploymentsHomePage;
 import domain.ui.webstudio.pages.mainpages.EditorPage;
 import domain.ui.webstudio.pages.mainpages.ProjectDetailPage;
 import domain.ui.webstudio.pages.mainpages.RepositoryPage;
@@ -33,15 +37,27 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Ticket: IPBQA-30859 — Multiple Design Repositories (Git flat + Git non-flat + JDBC security DB).
- *
- * React repository (build 032c60a664ce+): create/copy target a specific repository via the wizard/copy-dialog
- * repository selector + path field; status lives in the project detail ("No Changes"/"Closed");
- * two same-name projects across repos are disambiguated by open/closed state (openProjectDetailByState). The
- * legacy branch/separate-project copy options were removed.
- */
 public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
+
+    private static final String DESIGN = "Design";
+    private static final String DESIGN1 = "Design1";
+    private static final String DESIGN2 = "Design2";
+    private static final String DEPLOYMENT_REPOSITORY = "Deployment";
+    private static final String DEPLOYMENT_DATABASE_URL =
+            "jdbc:h2:/opt/openl/local/repositories/deployment/db;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=20";
+    private static final String NO_CHANGES = "No Changes";
+    private static final String IN_EDITING = "In Editing";
+    private static final String CLOSED = "Closed";
+    private static final String TEMPLATE = "Sample Project";
+    private static final String TWIN = "TwinProject";
+    private static final String FIRST_WORKBOOK = "TestRepositoryTableActions.Main.xls";
+    private static final String SECOND_WORKBOOK = "TestRepositoryTableActions.rules.xls";
+    private static final String PROVIDER = "Provider";
+    private static final String PROVIDER_ARCHIVE = "DependenciesAcrossBranches_Provider.zip";
+    private static final String CONSUMER = "DatabaseConsumer";
+    private static final String CONSUMER_ARCHIVE = "DependenciesAcrossBranches_Consumer.zip";
+    private static final String SAME_NAME_REFUSAL =
+            "Cannot open two projects with the same name. Close the currently opened project and try again.";
 
     private static final Map<String, String> additionalContainerConfig = new HashMap<>();
 
@@ -69,6 +85,10 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
         deployInfra = DeployInfrastructureService.builder().withPostgresAsSecurityDb().build();
         deployInfra.start();
         additionalContainerConfig.putAll(deployInfra.getContainerConfig());
+        additionalContainerConfig.put("production-repository-configs", "production");
+        additionalContainerConfig.put("repository.production.name", DEPLOYMENT_REPOSITORY);
+        additionalContainerConfig.put("repository.production.factory", "repo-jdbc");
+        additionalContainerConfig.put("repository.production.uri", DEPLOYMENT_DATABASE_URL);
         additionalContainerFiles.putAll(deployInfra.getFilesToCopy());
         super.beforeMethod(result);
     }
@@ -83,20 +103,23 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
     }
 
     @Test
-    @TestCaseId("IPBQA-30859")
-    @Description("Multiple Design Repositories: create/copy across Git repos with JDBC security DB")
+    @TestCaseId({"IPBQA-30859", "EPBDS-10985", "IPBQA-30700", "EPBDS-10973", "EPBDS-10293", "EPBDS-10490"})
+    @Description("Multiple Design Repositories: create/copy across Git repos with JDBC security DB. Projects keep their "
+            + "statuses when a repository is added, projects of the same name created in Git and database repositories "
+            + "stay apart, and a project of a database repository opens its dependency of a Git one.")
     @AppContainerConfig(startParams = AppContainerStartParameters.DEFAULT_STUDIO_PARAMS)
     public void testMultipleDesignRepositoriesWithPostgres() {
-        // Step 0: Login and verify PostgreSQL is used as the security DB
         EditorPage editorPage = new LoginService(DriverPool.getPage()).login(UserService.getUser(User.ADMIN));
         verifyPostgresContainsOpenLTables();
 
-        // Step 1: Create a project in the default Design repository
         editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
         RepositoryPage repositoryPage = new RepositoryPage();
         repositoryPage.createProject(CreateNewProjectComponent.TabName.TEMPLATE, nameProjectDesign, "Example 1 - Bank Rating");
+        String nameEditedProject = "EditedProject";
+        repositoryPage.createProject(TabName.TEMPLATE, nameEditedProject, TEMPLATE);
+        repositoryPage.openProjectDetail(nameEditedProject)
+                .editOverviewDescriptionAndSave("Not saved yet").waitForStatus(IN_EDITING);
 
-        // Step 2: Add a second design repository (Design1) and check its defaults
         AdminPage adminPage = editorPage.openUserMenu().navigateToAdministration();
         RepositoriesPageComponent reposPage = adminPage.navigateToRepositoriesPage();
         reposPage.addDesignRepository();
@@ -105,9 +128,11 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
         assertThat(reposPage.getDesignRepositoryLocalPath()).contains("repositories/design1");
         reposPage.applyChangesAndRelogin(User.ADMIN);
 
-        // Step 3: Create-project wizard shows a repository selector + path field once >1 repo exists
         editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
         repositoryPage = new RepositoryPage();
+        assertProject(repositoryPage.openProjectsList().openProjectDetail(nameProjectDesign), DESIGN, NO_CHANGES);
+        assertProject(repositoryPage.openProjectsList().openProjectDetail(nameEditedProject), DESIGN, IN_EDITING);
+        repositoryPage.openProjectsList();
         repositoryPage.createProject(CreateNewProjectComponent.TabName.TEMPLATE, nameProjectDesign + "_check", "", false);
         CreateNewProjectComponent wizard = repositoryPage.getCreateNewProjectComponent();
         wizard.selectRepository("Design");
@@ -116,23 +141,17 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
         assertThat(wizard.isPathInRepositoryVisible()).as("Path field should be shown for the Design1 repo").isTrue();
         repositoryPage.getCreateNewProjectComponent().cancelCreation();
 
-        // Step 4: Create ProjectDesign1Repo in Design1 at path /new/
         repositoryPage.createProject(CreateNewProjectComponent.TabName.TEMPLATE, nameProjectDesign1, "Example 2 - Corporate Rating", false);
         wizard = repositoryPage.getCreateNewProjectComponent();
         wizard.selectRepository("Design1").setPathInRepository("new").clickCreate();
         repositoryPage.fillCommitInfo();
         repositoryPage.waitUntilSpinnerLoaded();
-        // 6.4.0 lists a project under its own name wherever it lives; the path is a field of its own, not a
-        // prefix on the row name as the 6.3.1 React build showed it. Both repos' projects are listed by
-        // default (repo filters unchecked = show-all), so no filter toggling.
         String design1RowName = nameProjectDesign1;
         ProjectDetailPage detail = repositoryPage.openProjectsList().openProjectDetail(design1RowName);
         assertThat(detail.getOverviewPath()).as("ProjectDesign1Repo path").contains("new");
         assertThat(detail.getOverviewRepository()).as("ProjectDesign1Repo repository").isEqualTo("Design1");
         repositoryPage.openProjectsList();
 
-        // Step 5: Copy ProjectDesignRepo (flat) to Design1 at "copied" as nameCopiedProjectToDesign1
-        // COPY into a path yields a BARE row name (just the new name), unlike CREATE (which path-prefixes).
         String nameCopiedProjectToDesign1 = "nameCopiedProjectToDesign1";
         CopyProjectDialogComponent copyDialog = repositoryPage.clickCopyAction(nameProjectDesign);
         copyDialog.setAsNewProject().setNewProjectName(nameCopiedProjectToDesign1).selectRepository("Design1").setProjectFolder("copied").clickCopyButton();
@@ -142,7 +161,6 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
         assertThat(detail.getOverviewRepository()).isEqualTo("Design1");
         repositoryPage.openProjectsList();
 
-        // Step 6: Copy ProjectDesign1Repo to Design (flat) as nameCopiedProjectFromDesign1
         String nameCopiedProjectFromDesign1 = "nameCopiedProjectFromDesign1";
         copyDialog = repositoryPage.clickCopyAction(design1RowName);
         copyDialog.setAsNewProject().setNewProjectName(nameCopiedProjectFromDesign1).selectRepository("Design").clickCopyButton();
@@ -152,35 +170,27 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
         assertThat(detail.getOverviewRepository()).isEqualTo("Design");
         repositoryPage.openProjectsList();
 
-        // Step 7: Copy ProjectDesignRepo to Design1 at "step7" with the SAME name. COPY yields a BARE row name,
-        // so there are now TWO rows named "ProjectDesignRepo" (Design original = Opened, Design1 copy = Closed) —
-        // disambiguate by state.
         copyDialog = repositoryPage.clickCopyAction(nameProjectDesign);
         copyDialog.setAsNewProject().setNewProjectName(nameProjectDesign).selectRepository("Design1").setProjectFolder("step7").clickCopyButton();
         repositoryPage.fillCommitInfo();
         repositoryPage.waitUntilSpinnerLoaded();
 
-        // The opened original (Design) still shows Opened
         detail = repositoryPage.openProjectsList().openProjectDetailByState(nameProjectDesign, true);
         assertThat(detail.getStatus()).as("Opened original status").isEqualTo("No Changes");
-        // The closed copy (Design1)
         detail = repositoryPage.openProjectsList().openProjectDetailByState(nameProjectDesign, false);
         assertThat(detail.getOverviewRepository()).isEqualTo("Design1");
         assertThat(detail.getStatus()).isEqualTo("Closed");
 
-        // Step 7.1: Opening the closed same-name copy is blocked with a duplicate-name error notification
         repositoryPage.openProjectsList().openProjectByState(nameProjectDesign, false);
         assertThat(waitForDuplicateNameError())
                 .as("Opening a second project with the same name must be blocked").isTrue();
         repositoryPage.closeAllMessages();
 
-        // Step 8: Copy the opened original again to Design1 at "copied" with the same name → duplicate error
         copyDialog = repositoryPage.clickCopyActionByState(nameProjectDesign, true);
         copyDialog.setAsNewProject().setNewProjectName(nameProjectDesign).selectRepository("Design1").setProjectFolder("copied").clickCopyButton(false);
         assertThat(copyDialog.waitForErrors(5000)).anyMatch(e -> e.contains("already exists"));
         copyDialog.clickCancelButton();
 
-        // Step 11: Permanently delete the opened ProjectDesignRepo original (a same-name closed copy also exists)
         repositoryPage.openProjectsList();
         repositoryPage.deleteProjectByState(nameProjectDesign, true)
                 .enterDeletionComment("Removed by automated regression test")
@@ -188,11 +198,184 @@ public class TestMultipleDesignRepositoriesWithPostgres extends BaseTest {
                 .clickDelete();
         repositoryPage.openProjectsList();
 
-        // Step 12: Permanently delete ProjectDesign1Repo (Design1 at path → row name is path-prefixed)
         repositoryPage.deleteProject(design1RowName)
                 .enterDeletionComment("Removed by automated regression test")
                 .acknowledgePermanentDeletion()
                 .clickDelete();
+        repositoryPage.openProjectsList();
+
+        checkProjectsOfTheSameNameInGitRepositories(repositoryPage);
+        addDatabaseRepository(editorPage);
+        repositoryPage = editorPage.getTabSwitcherComponent().selectTab(TabSwitcherComponent.TabName.REPOSITORY);
+        checkProjectOfTheSameNameInDatabaseRepository(repositoryPage);
+        checkDeploymentNextToACopyOfTheSameName(repositoryPage);
+        checkDependencyIsOpenedWithProjectOfDatabaseRepository(repositoryPage);
+    }
+
+    private void checkProjectsOfTheSameNameInGitRepositories(RepositoryPage repositoryPage) {
+        ProjectDetailPage first = createFromExcel(repositoryPage, FIRST_WORKBOOK, TWIN, DESIGN, "test");
+        assertProject(first, DESIGN, NO_CHANGES);
+        assertPath(first, "test/" + TWIN);
+        assertOnlyWorkbook(first, FIRST_WORKBOOK);
+
+        ProjectDetailPage second = createFromExcel(repositoryPage, SECOND_WORKBOOK, TWIN, DESIGN1, "test");
+        assertProject(second, DESIGN1, CLOSED);
+        assertPath(second, "test/" + TWIN);
+        assertOnlyWorkbook(second, SECOND_WORKBOOK);
+
+        first = repositoryPage.openProjectsList().openProjectDetailByState(TWIN, true);
+        assertProject(first, DESIGN, NO_CHANGES);
+        first.clickHeaderAction("Close").waitForStatus(CLOSED);
+
+        repositoryPage.openProjectsList().ensureRepoFilterChecked(DESIGN1.toLowerCase());
+        WaitUtil.requireCondition(
+                () -> repositoryPage.getAllVisibleProjectsInTable().stream().filter(TWIN::equals).count() == 1,
+                15_000, 250, "Waiting for the list to hold only the project of the second repository");
+        second = repositoryPage.openProjectDetail(TWIN);
+        assertProject(second, DESIGN1, CLOSED);
+        second.clickHeaderAction("Open").waitForStatus(NO_CHANGES);
+        second.editOverviewDescriptionAndSave("Edited in the second repository");
+        assertProject(second, DESIGN1, IN_EDITING);
+
+        repositoryPage.openProjectsList().ensureRepoFilterChecked(DESIGN.toLowerCase());
+        assertProject(repositoryPage.openProjectDetailByState(TWIN, false), DESIGN, CLOSED);
+    }
+
+    private void checkProjectOfTheSameNameInDatabaseRepository(RepositoryPage repositoryPage) {
+        repositoryPage.openProjectsList();
+        List.of(DESIGN, DESIGN1, DESIGN2).forEach(name -> repositoryPage.ensureRepoFilterChecked(name.toLowerCase()));
+        repositoryPage.createProject(TabName.TEMPLATE, TWIN, TEMPLATE, false);
+        CreateNewProjectComponent wizard = repositoryPage.getCreateNewProjectComponent().selectRepository(DESIGN2);
+        assertThat(wizard.isPathInRepositoryVisible())
+                .as("A database repository has no folders, so the wizard does not ask for a path")
+                .isFalse();
+        ProjectDetailPage inDatabase = submitNewProject(repositoryPage);
+        assertProject(inDatabase, DESIGN2, CLOSED);
+
+        repositoryPage.closeAllMessages();
+        inDatabase.clickHeaderAction("Open");
+        assertThat(inDatabase.getErrorNotification())
+                .as("A project is not opened while its namesake of another repository is opened")
+                .contains(SAME_NAME_REFUSAL);
+        assertProject(inDatabase, DESIGN2, CLOSED);
+        assertProject(repositoryPage.openProjectsList().openProjectDetailByState(TWIN, true), DESIGN1, IN_EDITING);
+    }
+
+    private void checkDeploymentNextToACopyOfTheSameName(RepositoryPage repositoryPage) {
+        String deployed = "DeployedProject";
+        repositoryPage.openProjectsList().createProject(TabName.TEMPLATE, deployed, TEMPLATE);
+        repositoryPage.openProjectsList().clickCopyAction(deployed)
+                .setAsNewProject()
+                .setNewProjectName(deployed)
+                .selectRepository(DESIGN2)
+                .clickCopyButton();
+        repositoryPage.fillCommitInfo();
+        assertProject(repositoryPage.openProjectsList().openProjectDetailByState(deployed, false), DESIGN2, CLOSED);
+        ProjectDetailPage original = repositoryPage.openProjectsList().openProjectDetailByState(deployed, true);
+        assertProject(original, DESIGN, NO_CHANGES);
+
+        original.clickHeaderAction("Deploy");
+        DeployModalComponent deployModal = new DeployModalComponent();
+        deployModal.deployWithAllFields(DEPLOYMENT_REPOSITORY, deployed, "Deployed next to its copy");
+        assertThat(deployModal.getSuccessNotificationText())
+                .as("The project with a copy of the same name is deployed")
+                .contains("Project \"" + deployed + "\" has been deployed.");
+        DeploymentsHomePage deployments = new DeploymentsHomePage();
+        assertThat(WaitUtil.waitForCondition(() -> deployments.open().getVisibleDeploymentNames().contains(deployed),
+                15_000, 500, "Waiting for the deployment to be listed"))
+                .as("The deployment is listed in the deployment repository")
+                .isTrue();
+    }
+
+    private void checkDependencyIsOpenedWithProjectOfDatabaseRepository(RepositoryPage repositoryPage) {
+        ProjectDetailPage provider = createFromArchive(repositoryPage, PROVIDER_ARCHIVE, PROVIDER, DESIGN);
+        assertProject(provider, DESIGN, NO_CHANGES);
+        createFromArchive(repositoryPage, CONSUMER_ARCHIVE, CONSUMER, DESIGN2)
+                .clickHeaderAction("Close").waitForStatus(CLOSED);
+        repositoryPage.openProjectsList().openProjectDetail(PROVIDER).clickHeaderAction("Close").waitForStatus(CLOSED);
+
+        ProjectDetailPage consumer = repositoryPage.openProjectsList().openProjectDetail(CONSUMER);
+        assertProject(consumer, DESIGN2, CLOSED);
+        consumer.clickHeaderAction("Open");
+        OpenProjectDialogComponent openConsumer = new OpenProjectDialogComponent().waitForVisible();
+        assertThat(openConsumer.isOpenDependenciesChecked())
+                .as("Opening a project of a database offers, checked by default, to open its dependency of Git")
+                .isTrue();
+        openConsumer.open();
+        assertProject(consumer, DESIGN2, NO_CHANGES);
+        assertProject(repositoryPage.openProjectsList().openProjectDetail(PROVIDER), DESIGN, NO_CHANGES);
+    }
+
+    private void addDatabaseRepository(EditorPage editorPage) {
+        PostgreSQLContainer<?> postgres = deployInfra.getPostgresContainer();
+        String jdbcUrl = "jdbc:postgresql://postgres:5432/" + postgres.getDatabaseName();
+        RepositoriesPageComponent repositories = editorPage.openUserMenu().navigateToAdministration()
+                .navigateToRepositoriesPage();
+        repositories.addDesignRepository(DESIGN2);
+        repositories.setDesignRepositoryType("Database JDBC");
+        WaitUtil.requireCondition(() -> repositories.getDesignRepositoryUrl().startsWith("jdbc:"), 15_000, 250,
+                "Waiting for the form to be filled with the defaults of a database repository");
+        repositories.setDesignRepositoryJdbcUrl(jdbcUrl);
+        assertThat(repositories.getDesignRepositoryUrl())
+                .as("The URL field holds only the address of the database")
+                .isEqualTo(jdbcUrl);
+        repositories.setSecureConnection(true);
+        repositories.setDesignRepositoryLogin(postgres.getUsername());
+        repositories.setDesignRepositoryPassword(postgres.getPassword());
+        repositories.applyChangesAndRelogin(User.ADMIN);
+    }
+
+    private ProjectDetailPage createFromExcel(RepositoryPage repositoryPage, String workbook, String projectName,
+                                              String repositoryName, String path) {
+        repositoryPage.openProjectsList().getCreateProjectLink().click();
+        repositoryPage.getCreateNewProjectComponent()
+                .selectMethod(TabName.EXCEL_FILES)
+                .uploadExcelFile(workbook)
+                .setProjectName(projectName)
+                .selectRepository(repositoryName)
+                .setPathInRepository(path);
+        return submitNewProject(repositoryPage);
+    }
+
+    private ProjectDetailPage createFromArchive(RepositoryPage repositoryPage, String archive, String projectName,
+                                                String repositoryName) {
+        repositoryPage.openProjectsList().getCreateProjectLink().click();
+        repositoryPage.getCreateNewProjectComponent().createProjectFromZip(archive, projectName, repositoryName);
+        return waitForCreatedProject(repositoryPage);
+    }
+
+    private ProjectDetailPage submitNewProject(RepositoryPage repositoryPage) {
+        repositoryPage.getCreateNewProjectComponent().clickCreate();
+        return waitForCreatedProject(repositoryPage);
+    }
+
+    private ProjectDetailPage waitForCreatedProject(RepositoryPage repositoryPage) {
+        repositoryPage.fillCommitInfo();
+        ProjectDetailPage created = new ProjectDetailPage();
+        created.getProjectId();
+        repositoryPage.waitUntilSpinnerLoaded();
+        return created;
+    }
+
+    private void assertProject(ProjectDetailPage project, String repositoryName, String status) {
+        assertThat(project.getOverviewRepository())
+                .as("The project shown is the one of the repository")
+                .isEqualTo(repositoryName);
+        assertThat(project.waitForStatus(status))
+                .as("Status of the project of %s", repositoryName)
+                .isEqualTo(status);
+    }
+
+    private void assertPath(ProjectDetailPage project, String path) {
+        assertThat(project.getOverviewPath())
+                .as("The project is created at the chosen path")
+                .isEqualTo(path);
+    }
+
+    private void assertOnlyWorkbook(ProjectDetailPage project, String workbook) {
+        assertThat(project.getListedFilePaths())
+                .as("The project holds only the workbook it was created from, and no file of its namesake")
+                .containsExactly("rules/" + workbook);
     }
 
     private boolean waitForDuplicateNameError() {
