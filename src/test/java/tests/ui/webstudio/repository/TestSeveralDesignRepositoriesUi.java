@@ -98,8 +98,8 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
         addGitRepository(editorPage, DESIGN1);
 
         repositoryPage = openRepositoryTab(editorPage);
-        assertProject(repositoryPage.openProjectDetailInRepository(opened, DESIGN), DESIGN, NO_CHANGES);
-        assertProject(repositoryPage.openProjectDetailInRepository(edited, DESIGN), DESIGN, IN_EDITING);
+        assertProject(repositoryPage.openProjectsList().openProjectDetail(opened), DESIGN, NO_CHANGES);
+        assertProject(repositoryPage.openProjectsList().openProjectDetail(edited), DESIGN, IN_EDITING);
     }
 
     @Test
@@ -123,15 +123,20 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
         assertPath(second, "test/" + twin);
         assertOnlyWorkbook(second, SECOND_WORKBOOK);
 
-        first = repositoryPage.openProjectDetailInRepository(twin, DESIGN);
+        first = repositoryPage.openProjectsList().openProjectDetailByState(twin, true);
         assertProject(first, DESIGN, NO_CHANGES);
         first.clickHeaderAction("Close").waitForStatus(CLOSED);
 
-        second = repositoryPage.openProjectDetailInRepository(twin, DESIGN1);
+        repositoryPage.openProjectsList().ensureRepoFilterChecked(DESIGN1.toLowerCase());
+        WaitUtil.requireCondition(() -> repositoryPage.countVisibleProjectsInTable() == 1, 15_000, 250,
+                "Waiting for the list to hold only the project of the second repository");
+        second = repositoryPage.openProjectDetail(twin);
+        assertProject(second, DESIGN1, CLOSED);
         second.clickHeaderAction("Open").waitForStatus(NO_CHANGES);
         second.editOverviewDescriptionAndSave("Edited in the second repository");
         assertProject(second, DESIGN1, IN_EDITING);
-        assertProject(repositoryPage.openProjectDetailInRepository(twin, DESIGN), DESIGN, CLOSED);
+        repositoryPage.openProjectsList().ensureRepoFilterChecked(DESIGN.toLowerCase());
+        assertProject(repositoryPage.openProjectDetailByState(twin, false), DESIGN, CLOSED);
     }
 
     @Test
@@ -149,11 +154,12 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
         repositoryPage.createProject(TabName.TEMPLATE, twin, TEMPLATE);
         repositoryPage.createProject(TabName.TEMPLATE, deployed, TEMPLATE);
 
-        CreateNewProjectComponent wizard = repositoryPage.fillNewProject(TabName.TEMPLATE, TEMPLATE, twin, DESIGN1);
+        repositoryPage.openProjectsList().createProject(TabName.TEMPLATE, twin, TEMPLATE, false);
+        CreateNewProjectComponent wizard = repositoryPage.getCreateNewProjectComponent().selectRepository(DESIGN1);
         assertThat(wizard.isPathInRepositoryVisible())
                 .as("A database repository has no folders, so the wizard does not ask for a path")
                 .isFalse();
-        ProjectDetailPage inDatabase = repositoryPage.submitNewProject();
+        ProjectDetailPage inDatabase = submitNewProject(repositoryPage);
         assertProject(inDatabase, DESIGN1, CLOSED);
         repositoryPage.closeAllMessages();
         inDatabase.clickHeaderAction("Open");
@@ -161,17 +167,16 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
                 .as("A project is not opened while its namesake of another repository is opened")
                 .contains(SAME_NAME_REFUSAL);
         assertProject(inDatabase, DESIGN1, CLOSED);
-        assertProject(repositoryPage.openProjectDetailInRepository(twin, DESIGN), DESIGN, NO_CHANGES);
+        assertProject(repositoryPage.openProjectsList().openProjectDetailByState(twin, true), DESIGN, NO_CHANGES);
 
-        repositoryPage.openProjectsList().getFilterRail().showOnlyRepository(DESIGN.toLowerCase());
-        repositoryPage.clickCopyAction(deployed)
+        repositoryPage.openProjectsList().clickCopyAction(deployed)
                 .setAsNewProject()
                 .setNewProjectName(deployed)
                 .selectRepository(DESIGN1)
                 .clickCopyButton();
         repositoryPage.fillCommitInfo();
-        assertProject(repositoryPage.openProjectDetailInRepository(deployed, DESIGN1), DESIGN1, CLOSED);
-        ProjectDetailPage original = repositoryPage.openProjectDetailInRepository(deployed, DESIGN);
+        assertProject(repositoryPage.openProjectsList().openProjectDetailByState(deployed, false), DESIGN1, CLOSED);
+        ProjectDetailPage original = repositoryPage.openProjectsList().openProjectDetailByState(deployed, true);
         assertProject(original, DESIGN, NO_CHANGES);
 
         original.clickHeaderAction("Deploy");
@@ -197,20 +202,19 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
         addGitRepository(editorPage, DESIGN1);
         addDatabaseRepository(editorPage, DESIGN2);
         RepositoryPage repositoryPage = openRepositoryTab(editorPage);
-        repositoryPage.fillNewProject(TabName.ZIP_ARCHIVE, PROVIDER_ARCHIVE, PROVIDER, DESIGN);
-        assertProject(repositoryPage.submitNewProject(), DESIGN, NO_CHANGES);
+        assertProject(createFromArchive(repositoryPage, PROVIDER_ARCHIVE, PROVIDER, DESIGN), DESIGN, NO_CHANGES);
 
         assertDependencyIsOpenedWith(repositoryPage, "GitConsumer", DESIGN1);
         assertDependencyIsOpenedWith(repositoryPage, "DatabaseConsumer", DESIGN2);
     }
 
     private void assertDependencyIsOpenedWith(RepositoryPage repositoryPage, String consumerName, String consumerRepository) {
-        repositoryPage.fillNewProject(TabName.ZIP_ARCHIVE, CONSUMER_ARCHIVE, consumerName, consumerRepository);
-        repositoryPage.submitNewProject().clickHeaderAction("Close").waitForStatus(CLOSED);
-        ProjectDetailPage provider = repositoryPage.openProjectDetailInRepository(PROVIDER, DESIGN);
+        createFromArchive(repositoryPage, CONSUMER_ARCHIVE, consumerName, consumerRepository)
+                .clickHeaderAction("Close").waitForStatus(CLOSED);
+        ProjectDetailPage provider = repositoryPage.openProjectsList().openProjectDetail(PROVIDER);
         provider.clickHeaderAction("Close").waitForStatus(CLOSED);
 
-        ProjectDetailPage consumer = repositoryPage.openProjectDetailInRepository(consumerName, consumerRepository);
+        ProjectDetailPage consumer = repositoryPage.openProjectsList().openProjectDetail(consumerName);
         assertProject(consumer, consumerRepository, CLOSED);
         consumer.clickHeaderAction("Open");
         OpenProjectDialogComponent openConsumer = new OpenProjectDialogComponent().waitForVisible();
@@ -221,7 +225,7 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
         openConsumer.open();
 
         assertProject(consumer, consumerRepository, NO_CHANGES);
-        assertProject(repositoryPage.openProjectDetailInRepository(PROVIDER, DESIGN), DESIGN, NO_CHANGES);
+        assertProject(repositoryPage.openProjectsList().openProjectDetail(PROVIDER), DESIGN, NO_CHANGES);
     }
 
     private EditorPage login() {
@@ -262,9 +266,34 @@ public class TestSeveralDesignRepositoriesUi extends BaseTest {
 
     private ProjectDetailPage createFromExcel(RepositoryPage repositoryPage, String workbook, String projectName,
                                               String repositoryName, String path) {
-        repositoryPage.fillNewProject(TabName.EXCEL_FILES, workbook, projectName, repositoryName)
+        repositoryPage.openProjectsList().getCreateProjectLink().click();
+        repositoryPage.getCreateNewProjectComponent()
+                .selectMethod(TabName.EXCEL_FILES)
+                .uploadExcelFile(workbook)
+                .setProjectName(projectName)
+                .selectRepository(repositoryName)
                 .setPathInRepository(path);
-        return repositoryPage.submitNewProject();
+        return submitNewProject(repositoryPage);
+    }
+
+    private ProjectDetailPage createFromArchive(RepositoryPage repositoryPage, String archive, String projectName,
+                                                String repositoryName) {
+        repositoryPage.openProjectsList().getCreateProjectLink().click();
+        repositoryPage.getCreateNewProjectComponent().createProjectFromZip(archive, projectName, repositoryName);
+        return waitForCreatedProject(repositoryPage);
+    }
+
+    private ProjectDetailPage submitNewProject(RepositoryPage repositoryPage) {
+        repositoryPage.getCreateNewProjectComponent().clickCreate();
+        return waitForCreatedProject(repositoryPage);
+    }
+
+    private ProjectDetailPage waitForCreatedProject(RepositoryPage repositoryPage) {
+        repositoryPage.fillCommitInfo();
+        ProjectDetailPage created = new ProjectDetailPage();
+        created.getProjectId();
+        repositoryPage.waitUntilSpinnerLoaded();
+        return created;
     }
 
     private void assertProject(ProjectDetailPage project, String repositoryName, String status) {

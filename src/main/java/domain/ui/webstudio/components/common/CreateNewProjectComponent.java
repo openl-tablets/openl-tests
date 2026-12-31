@@ -248,22 +248,6 @@ public class CreateNewProjectComponent extends BaseComponent {
         submitAndExpectTheWizardToClose();
     }
 
-    public CreateNewProjectComponent fillProject(TabName method, String sourceName, String projectName) {
-        switch (method) {
-            case TEMPLATE -> createProjectFromTemplate(sourceName, projectName, false);
-            case EXCEL_FILES -> uploadAndName(method, excelUpload, sourceName, projectName);
-            case ZIP_ARCHIVE -> uploadAndName(method, archiveUpload, sourceName, projectName);
-            default -> throw new IllegalArgumentException("Unsupported create method: " + method);
-        }
-        return this;
-    }
-
-    private void uploadAndName(TabName method, WebElement upload, String fileName, String projectName) {
-        selectMethod(method);
-        upload.setInputFiles(TestDataUtil.getFilePathFromResources(fileName));
-        typeProjectName(projectName);
-    }
-
     public CreateNewProjectComponent selectMethod(TabName method) {
         switch (method) {
             case TEMPLATE -> chooseMethod(methodTemplate, templateGroups, "From template");
@@ -272,6 +256,11 @@ public class CreateNewProjectComponent extends BaseComponent {
             case OPEN_API -> chooseMethod(methodOpenApi, openApiUpload, "From OpenAPI");
             default -> throw new IllegalArgumentException("Unsupported create method: " + method);
         }
+        return this;
+    }
+
+    public CreateNewProjectComponent uploadExcelFile(String fileName) {
+        excelUpload.setInputFiles(TestDataUtil.getFilePathFromResources(fileName));
         return this;
     }
 

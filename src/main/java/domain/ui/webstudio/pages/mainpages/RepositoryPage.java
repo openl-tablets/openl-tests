@@ -144,28 +144,6 @@ public class RepositoryPage extends BasePage {
         openIfClosed(projectName);
     }
 
-    public CreateNewProjectComponent fillNewProject(CreateNewProjectComponent.TabName method, String sourceName,
-                                                    String projectName, String repositoryName) {
-        openProjectsList();
-        createProjectLink.click();
-        return createNewProjectComponent.fillProject(method, sourceName, projectName).selectRepository(repositoryName);
-    }
-
-    public ProjectDetailPage submitNewProject() {
-        createNewProjectComponent.clickCreate();
-        fillCommitInfo();
-        ProjectDetailPage created = new ProjectDetailPage();
-        created.getProjectId();
-        waitUntilSpinnerLoaded();
-        return created;
-    }
-
-    public ProjectDetailPage openProjectDetailInRepository(String projectName, String repositoryName) {
-        openProjectsList();
-        filterRail.showOnlyRepository(repositoryName.toLowerCase());
-        return openProjectDetail(projectName);
-    }
-
     public void fillCommitInfo() {
         waitUntilSpinnerLoaded();
         if (configureCommitInfoComponentShade.isVisible(3000))
