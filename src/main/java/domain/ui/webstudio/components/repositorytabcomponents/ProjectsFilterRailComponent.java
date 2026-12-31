@@ -91,11 +91,15 @@ public class ProjectsFilterRailComponent extends BaseComponent {
         }
     }
 
-    public List<String> getGroupingLevelOptions() {
+    public void showTree() {
         if (treeMode.isVisible(PROBE_MS) && !treeModeSelected.exists()) {
             treeMode.click();
             treeModeSelected.waitForVisible(DEFAULT_TIMEOUT_MS);
         }
+    }
+
+    public List<String> getGroupingLevelOptions() {
+        showTree();
         groupBtn.click();
         firstLevelSelect.click();
         levelOptions.getLocator().first().waitFor();
