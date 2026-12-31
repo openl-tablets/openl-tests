@@ -24,6 +24,7 @@ public class ProjectsFilterRailComponent extends BaseComponent {
     private static final int DRAG_STEPS = 20;
     private static final double TITLE_X_SHARE = 0.35;
     private static final String GROUP_ID_PREFIX = "filter-group-";
+    private static final String REPOSITORY_ID_PREFIX = "filter-repo-";
     private static final String PICK_ALL_ID_PREFIX = "filter-all-";
     private static final String VALUE_BOX = "xpath=.//input[@type='checkbox']"
             + "[not(starts-with(@data-testid,'" + PICK_ALL_ID_PREFIX + "'))]";
@@ -64,7 +65,7 @@ public class ProjectsFilterRailComponent extends BaseComponent {
         filterGroupHandle = createScopedElement("xpath=.//*[@data-testid='filter-drag-%s']", "filterGroupHandle");
         arrangeButton = createScopedElement("xpath=.//*[@data-testid='projects-filter-arrange']", "arrangeButton");
         arrangeDoneButton = createScopedElement("xpath=.//*[@data-testid='projects-filter-arrange-done']", "arrangeDoneButton");
-        filterRepoCheckbox = createScopedElement("xpath=.//*[@data-testid='filter-repo-%s']", "filterRepoCheckbox");
+        filterRepoCheckbox = createScopedElement("xpath=.//*[@data-testid='" + REPOSITORY_ID_PREFIX + "%s']", "filterRepoCheckbox");
         filterStatusCheckbox = createScopedElement("xpath=.//*[@data-testid='filter-status-%s']", "filterStatusCheckbox");
         filterBranchCheckbox = createScopedElement("xpath=.//*[@data-testid='filter-branch-%s']", "filterBranchCheckbox");
         filtersMode = new WebElement(page, "xpath=" + RAIL_MODE + "[normalize-space()='Filters']", "projectsRailFiltersMode");
@@ -233,6 +234,20 @@ public class ProjectsFilterRailComponent extends BaseComponent {
         if (checkbox.isVisible(PROBE_MS) && !checkbox.isChecked()) {
             checkbox.click();
             waitUntilSpinnerLoaded();
+        }
+    }
+
+    public void showOnlyRepository(String repositoryNameLower) {
+        expandFilterGroup(REPOSITORY_FILTER_GROUP);
+        filterRepoCheckbox.format(repositoryNameLower).waitForVisible(DEFAULT_TIMEOUT_MS);
+        Locator boxes = filterGroup.format(REPOSITORY_FILTER_GROUP).getLocator().locator(VALUE_BOX);
+        for (int i = 0; i < boxes.count(); i++) {
+            Locator box = boxes.nth(i);
+            boolean wanted = (REPOSITORY_ID_PREFIX + repositoryNameLower).equals(box.getAttribute("data-testid"));
+            if (box.isChecked() != wanted) {
+                box.click();
+                waitUntilSpinnerLoaded();
+            }
         }
     }
 
